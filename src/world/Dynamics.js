@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { mulberry32 } from '../utils.js';
+const poisSafe = (p) => p || [];
 
 export class Dynamics {
   constructor(scene, modelLib, nav, mapData, pois, poiMap) {
@@ -26,6 +27,7 @@ export class Dynamics {
     this._buildCableCarSystem();
     this._populateAnimals();
     this._populateSwansAndBirdsAndBoats();
+    this._populateVisitors();
   }
 
   _placeStaticMerged(name, placements) {
@@ -239,6 +241,28 @@ export class Dynamics {
       this.group.add(inst);
       this.cableCars.push({ mesh: inst, u: i / count });
     }
+  }
+
+
+  _populateVisitors() {
+    const rng = mulberry32(20270206);
+    const targets = poisSafe(this.pois).filter(p => ['gate', 'animal', 'ride', 'show'].includes(p.category));
+    const spots = [];
+    let tries = 0;
+    while (spots.length < 52 && tries < 1200) {
+      tries++;
+      const p = targets[Math.floor(rng() * targets.length)];
+      if (!p) continue;
+      const a = rng() * Math.PI * 2;
+      const r = 4 + rng() * 18;
+      const x = p.x + Math.cos(a) * r, z = p.z + Math.sin(a) * r;
+      if (!this.nav.isWalkable(x, z, 0)) continue;
+      // keep clear of POI center markers slightly
+      if (Math.hypot(x - p.x, z - p.z) < 3.2) continue;
+      if (spots.some(s => Math.hypot(s.x - x, s.z - z) < 7)) continue;
+      spots.push({ x, z, scale: 1.28 + rng() * 0.12, yaw: rng() * Math.PI * 2 });
+    }
+    this._placeStaticMerged('visitor_family', spots);
   }
 
   _populateAnimals() {

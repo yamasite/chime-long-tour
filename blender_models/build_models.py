@@ -1557,14 +1557,15 @@ builders = [
     lambda: build_theatre_flat_ride('ufo_building.glb', True),
 ]
 
-clean_scene()
-for b in builders:
-    try:
-        clean_scene()
-        b()
-    except Exception as ex:
-        import traceback
-        print('MODEL ERROR in', getattr(b, '__name__', str(b)), ':', ex, flush=True)
-        traceback.print_exc()
+if __name__ == '__main__':
+    clean_scene()
+    for b in builders:
+        try:
+            clean_scene()
+            b()
+        except Exception as ex:
+            import traceback
+            print('MODEL ERROR in', getattr(b, '__name__', str(b)), ':', ex, flush=True)
+            traceback.print_exc()
 
-print('ALL BLENDER MODELS FINISHED. Total GLBs:', len([f for f in os.listdir(OUT_DIR) if f.endswith('.glb')]), flush=True)
+    print('ALL BLENDER MODELS FINISHED. Total GLBs:', len([f for f in os.listdir(OUT_DIR) if f.endswith('.glb')]), flush=True)

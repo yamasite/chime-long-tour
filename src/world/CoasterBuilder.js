@@ -340,6 +340,7 @@ export class CoasterBuilder {
     const curve = this._createTrackMesh(world, true, {
       railColor: 0xe3262e, spineColor: 0x1d4ed8, supportColor: 0x1d4ed8, tieColor: 0xf8fafc, supportStep: 13
     });
+    this._buildStationDecor(world, p, 0xdc2626, '火箭过山车');
     this._spawnTrain(curve, 4, 3.7, 'coaster_car', null, 21, 0.05);
     this._spawnTrain(curve, 4, 3.7, 'coaster_car', null, 21, 0.58);
   }
@@ -369,6 +370,7 @@ export class CoasterBuilder {
     const curve = this._createTrackMesh(world, true, {
       rainbow: true, spineColor: 0xffffff, supportColor: 0xbe123c, tieColor: 0xffffff, supportStep: 12
     });
+    this._buildStationDecor(world, p, 0xe11d48, '马戏过山车');
     this._spawnTrain(curve, 5, 3.7, 'coaster_car', null, 19.5, 0.12);
   }
 
@@ -394,6 +396,7 @@ export class CoasterBuilder {
       const inst = this.modelLib.instantiate('coaster_car');
       if (inst) { inst.scale.setScalar(1.15); this.group.add(inst); tr.cars.push(inst); }
     }
+    this._buildStationDecor(world, p, 0xd97706, '弹射过山车');
     this.trains.push(tr);
   }
 
@@ -411,6 +414,7 @@ export class CoasterBuilder {
     const curve = this._createTrackMesh(world, true, {
       railColor: 0xf97316, spineColor: 0x16a34a, supportColor: 0x2f6f3e, tieColor: 0xfef3c7, supportStep: 12
     });
+    this._buildStationDecor(world, p, 0x16a34a, '飞马家庭过山车');
     this._spawnTrain(curve, 3, 3.5, 'coaster_car', null, 11.5, 0.3);
   }
 
@@ -568,6 +572,105 @@ export class CoasterBuilder {
     });
     // Construction hoarding + crane from ModelLibrary
     this.modelLib.addConstructionHoarding(cx, cz, 62, '升级改造施工区域');
+  }
+
+  _makeSignBoardTexture(text, bgHex) {
+    const c = document.createElement('canvas');
+    c.width = 640; c.height = 160;
+    const ctx = c.getContext('2d');
+    const col = '#' + new THREE.Color(bgHex).getHexString();
+    ctx.fillStyle = col; ctx.fillRect(0, 0, 640, 160);
+    ctx.strokeStyle = '#fde047'; ctx.lineWidth = 10; ctx.strokeRect(8, 8, 624, 144);
+    ctx.fillStyle = '#ffffff';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '900 64px "PingFang SC", sans-serif';
+    ctx.fillText(text, 320, 72);
+    ctx.font = '700 26px "PingFang SC", sans-serif';
+    ctx.fillStyle = '#fef08a';
+    ctx.fillText('CHIMELONG PARADISE · 欢乐世界', 320, 128);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }
+
+  _buildStationDecor(worldPts, poi, accentHex, label) {
+    // Find low-altitude point on track closest to POI marker for station canopy placement
+    let best = worldPts[0], bestScore = Infinity;
+    for (const pt of worldPts) {
+      if (pt.y > 6.5) continue;
+      const d = Math.hypot(pt.x - poi.x, pt.z - poi.z) + Math.abs(pt.y - 2) * 4;
+      if (d < bestScore) { bestScore = d; best = pt; }
+    }
+    const i = worldPts.indexOf(best);
+    const next = worldPts[(i + 4) % worldPts.length];
+    const prev = worldPts[(i - 4 + worldPts.length) % worldPts.length];
+    const tx = next.x - prev.x, tz = next.z - prev.z;
+    const yaw = Math.atan2(tx, tz);
+
+    const st = new THREE.Group();
+    st.position.set(best.x, 0, best.z);
+    st.rotation.y = yaw;
+    const accentMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.5 });
+    const steelMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, roughness: 0.45, metalness: 0.35 });
+    const plat = new THREE.Mesh(new THREE.BoxGeometry(7, 0.5, 26), new THREE.MeshStandardMaterial({ color: 0xd6d3d1, roughness: 0.85 }));
+    plat.position.set(0, 0.25, 0); plat.receiveShadow = true;
+    st.add(plat);
+    const roof = new THREE.Mesh(new THREE.BoxGeometry(10.5, 0.55, 27), accentMat);
+    roof.position.set(0, 7.4, 0); roof.castShadow = true;
+    st.add(roof);
+    const roofTop = new THREE.Mesh(new THREE.ConeGeometry(7.8, 2.4, 4), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.5 }));
+    roofTop.rotation.y = Math.PI / 4; roofTop.scale.set(0.95, 1, 2.4);
+    roofTop.position.set(0, 8.8, 0); roofTop.castShadow = true;
+    st.add(roofTop);
+    for (const sx of [-4.5, 4.5]) {
+      for (const zz of [-12, -6, 0, 6, 12]) {
+        const col = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 7.4, 8), steelMat);
+        col.position.set(sx, 3.7, zz);
+        st.add(col);
+      }
+    }
+    // Queue switchback railings along side of station
+    const railMat = new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.4, roughness: 0.4 });
+    for (let lane = 0; lane < 4; lane++) {
+      const lx = 7.2 + lane * 1.6;
+      const bar = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 16), railMat);
+      bar.position.set(lx, 1.0, 0);
+      st.add(bar);
+      for (let pz = -8; pz <= 8; pz += 4) {
+        const post = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 1.0, 6), railMat);
+        post.position.set(lx, 0.5, pz);
+        st.add(post);
+      }
+    }
+    this.group.add(st);
+
+    // Grand entrance arch sign facing POI marker (placed 16m toward spawn from station canopy)
+    const dx = poi.x - best.x, dz = poi.z - best.z;
+    const dl = Math.hypot(dx, dz) || 1;
+    const ax = best.x + dx / dl * 16, az = best.z + dz / dl * 16;
+    const arch = new THREE.Group();
+    arch.position.set(ax, 0, az);
+    arch.rotation.y = Math.atan2(poi.x - ax, poi.z - az);
+    const colMat = new THREE.MeshStandardMaterial({ color: accentHex, roughness: 0.5 });
+    for (const sx of [-4.8, 4.8]) {
+      const pillar = new THREE.Mesh(new THREE.BoxGeometry(0.9, 7.6, 0.9), colMat);
+      pillar.position.set(sx, 3.8, 0); pillar.castShadow = true;
+      arch.add(pillar);
+      const fin = new THREE.Mesh(new THREE.SphereGeometry(0.65, 14, 10), new THREE.MeshStandardMaterial({ color: 0xfbbf24, metalness: 0.3, roughness: 0.4 }));
+      fin.position.set(sx, 7.9, 0);
+      arch.add(fin);
+    }
+    const beam = new THREE.Mesh(new THREE.BoxGeometry(11.2, 0.6, 1.1), new THREE.MeshStandardMaterial({ color: 0xfbbf24 }));
+    beam.position.set(0, 7.3, 0);
+    arch.add(beam);
+    const boardTex = this._makeSignBoardTexture(label, accentHex);
+    const board = new THREE.Mesh(new THREE.PlaneGeometry(10, 2.5), new THREE.MeshBasicMaterial({ map: boardTex, side: THREE.DoubleSide }));
+    board.position.set(0, 5.85, 0.58);
+    const boardBack = board.clone();
+    boardBack.position.set(0, 5.85, -0.58);
+    boardBack.rotation.y = Math.PI;
+    arch.add(board, boardBack);
+    this.group.add(arch);
   }
 
   update(dt) {

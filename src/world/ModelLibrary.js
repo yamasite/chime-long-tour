@@ -13,7 +13,7 @@ const GLB_FILES = [
   'haunted_house', 'amphitheatre', 'panda_pavilion', 'koala_pavilion', 'tiger_mountain', 'savanna_shelter',
   'elephant_habitat', 'jurassic_gate', 'reptile_house', 'cable_station', 'train_station_safari',
   'water_funnel', 'boat_dock', 'boat', 'bird_canopy', 'hippo_pool', 'plaza_fountain', 'circus_stage',
-  'flat_ride_building', 'ufo_building'
+  'flat_ride_building', 'ufo_building', 'visitor_family', 'zodiac_goat'
 ];
 
 

@@ -1,5 +1,9 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
 import { assetUrl, PARK_NAMES, formatDist, clamp } from './utils.js';
 import { GridNav } from './world/GridNav.js';
 import { PlayerController } from './controls/PlayerController.js';
@@ -11,6 +15,8 @@ import { WeatherManager } from './weather/WeatherManager.js';
 import { AudioManager } from './audio/AudioManager.js';
 import { MapRenderer } from './ui/MapRenderer.js';
 import { UIManager } from './ui/UIManager.js';
+import { SpringFestival } from './world/SpringFestival.js';
+import { KidsFestUI } from './ui/KidsFestUI.js';
 
 function pipXY(x, z, poly) {
   let inside = false;
@@ -59,20 +65,35 @@ async function main() {
   scene.environment = pmrem.fromScene(envScene, 0.04).texture;
   scene.environmentIntensity = 0.45;
 
+  // Night lighting bloom post-processing (only active at night to keep daytime crisp & fast)
+  const composer = new EffectComposer(renderer);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.42, 0.5, 1.08);
+  composer.addPass(bloomPass);
+  composer.addPass(new OutputPass());
+  const useComposer = { active: false };
+  const renderFrame = () => {
+    if (useComposer.active) composer.render();
+    else renderer.render(scene, camera);
+  };
+
   window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
+    composer.setSize(window.innerWidth, window.innerHeight);
   });
 
   setProgress(6, '正在加载园区真实地理坐标与景点数据库…');
-  const [mapData, pois, routes, parkInfo] = await Promise.all([
+  const [mapData, pois, routes, parkInfo, kidNarrData] = await Promise.all([
     loadJSON(assetUrl('data/mapData.json')),
     loadJSON(assetUrl('data/pois.json')),
     loadJSON(assetUrl('data/routes.json')),
-    loadJSON(assetUrl('data/parkInfo.json'))
+    loadJSON(assetUrl('data/parkInfo.json')),
+    loadJSON(assetUrl('data/kidNarration.json')).catch(() => ({}))
   ]);
   const poiMap = new Map(pois.map(p => [p.id, p]));
+  window.__chimelongPOIMap = poiMap;
 
   const nav = new GridNav(mapData.grid);
   const player = new PlayerController(camera, canvas, nav);
@@ -304,7 +325,7 @@ async function main() {
       ui._syncWeatherChip(weather.getInfo());
     },
     onPhotoCapture() {
-      renderer.render(scene, camera);
+      renderFrame();
       const srcCanvas = renderer.domElement;
       const out = document.createElement('canvas');
       out.width = 1200;
@@ -337,6 +358,11 @@ async function main() {
   // In case weather data arrived before UI init, push now
   if (weather.liveData) ui.ctx.weather.onChange(weather.getInfo());
 
+  const springFest = new SpringFestival(scene, modelLib, mapData, camera, () => audio.playFireworkBoom());
+  const kidsFestUI = new KidsFestUI({ audio, player, weather, ui, poiMap, actions }, springFest, kidNarrData);
+  window.__kidsFestUI = kidsFestUI;
+  if (window.__chimelongApp) window.__chimelongApp.kidsFestUI = kidsFestUI;
+
   // Park & zone detection
   function detectLocation(x, z) {
     const parks = mapData.parks;
@@ -364,7 +390,7 @@ async function main() {
 
   // Expose debug handle for automated tests
   window.__chimelongApp = {
-    scene, camera, renderer, player, weather, audio, ui, nav, pois, poiMap, mapData, modelLib, coasterBuilder, dynamics,
+    scene, camera, renderer, player, weather, audio, ui, nav, pois, poiMap, mapData, modelLib, coasterBuilder, dynamics, springFest, kidsFestUI,
     teleportPoi: (id, openCard = false) => actions.onTeleportPoi(poiMap.get(id), openCard),
     navigatePoi: (id) => actions.onNavigateToPoi(poiMap.get(id)),
     setWeather: (mode) => weather.setMode(mode),
@@ -430,7 +456,12 @@ async function main() {
       ui.updateHUD(player.position, player.yaw, currentParkKey, window.__chimelongZoneLabel || PARK_NAMES[currentParkKey] || '', dt, elapsed);
     }
 
-    renderer.render(scene, camera);
+    springFest.update(dt, elapsed, weather.nightFactor || 0);
+    kidsFestUI.update(elapsed);
+    const nightF = weather.nightFactor || 0;
+    useComposer.active = nightF > 0.28;
+    if (useComposer.active) bloomPass.strength = 0.42 * nightF;
+    renderFrame();
   }
   animate();
 }

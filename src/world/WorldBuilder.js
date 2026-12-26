@@ -203,10 +203,23 @@ export class WorldBuilder {
       circus: 0xd0c9bf
     };
     let yi = 0.01;
+    // Theme park pavement texture for Paradise avenues
+    const pc = document.createElement('canvas');
+    pc.width = 128; pc.height = 128;
+    const pctx = pc.getContext('2d');
+    pctx.fillStyle = '#efe7d5'; pctx.fillRect(0, 0, 128, 128);
+    pctx.strokeStyle = '#d6c9b0'; pctx.lineWidth = 2;
+    pctx.strokeRect(1, 1, 62, 62); pctx.strokeRect(65, 1, 62, 62);
+    pctx.strokeRect(1, 65, 62, 62); pctx.strokeRect(65, 65, 62, 62);
+    const paverTex = new THREE.CanvasTexture(pc);
+    paverTex.wrapS = paverTex.wrapT = THREE.RepeatWrapping;
+    paverTex.repeat.set(0.16, 0.16);
+    paverTex.colorSpace = THREE.SRGBColorSpace;
+    const parkTint2 = { ...parkTint, paradise: 0xf2ead8 };
     for (const [k, obj] of Object.entries(this.mapData.parks)) {
       if (!obj || !obj.p) continue;
-      const col = parkTint[k] || 0xa4c48c;
-      const mat = new THREE.MeshStandardMaterial({ color: col, map: grassTex, roughness: 0.92 });
+      const col = parkTint2[k] || 0xa4c48c;
+      const mat = new THREE.MeshStandardMaterial({ color: col, map: k === 'paradise' ? paverTex : grassTex, roughness: 0.88 });
       this.weather.registerMaterial('ground', mat);
       const geo = flatPolygonGeo(obj.p, yi);
       yi += 0.01;
@@ -336,53 +349,65 @@ export class WorldBuilder {
   _makeTreeVariant(type) {
     const parts = [];
     if (type === 0) {
-      // Palm: trunk + 7 fronds
-      const trunk = new THREE.CylinderGeometry(0.22, 0.36, 7.5, 7);
-      trunk.translate(0, 3.75, 0);
-      trunk.rotateZ(0.06);
-      addVertexColor(trunk, 0x7b5a3b);
-      parts.push(trunk.toNonIndexed());
-      for (let i = 0; i < 7; i++) {
-        const a = (Math.PI * 2 * i) / 7;
-        const frond = new THREE.ConeGeometry(0.95, 4.6, 4);
-        frond.scale(1, 1, 0.18);
-        frond.rotateX(Math.PI / 2 - 0.38);
-        frond.rotateY(a);
-        frond.translate(Math.cos(a) * 1.4, 7.7, Math.sin(a) * 1.4);
-        addVertexColor(frond, i % 2 ? 0x3f8d34 : 0x52a642);
-        parts.push(frond.toNonIndexed());
+      // Graceful tropical palm with curved trunk and drooping V-ribbon fronds
+      const trunkPts = [[0, 0], [0.12, 2.5], [0.32, 5.2], [0.5, 7.6]];
+      const tGeos = [];
+      for (let i = 0; i < trunkPts.length - 1; i++) {
+        const a = trunkPts[i], b = trunkPts[i + 1];
+        const h = Math.hypot(b[0] - a[0], b[1] - a[1]);
+        const seg = new THREE.CylinderGeometry(0.24 - i * 0.03, 0.27 - i * 0.03, h, 7);
+        seg.translate(0, h / 2, 0);
+        seg.rotateZ(-Math.atan2(b[0] - a[0], b[1] - a[1]));
+        seg.translate(a[0], a[1], 0);
+        addVertexColor(seg, 0x7d5c3e);
+        tGeos.push(seg.toNonIndexed());
       }
-    } else if (type === 1) {
-      // Tall broadleaf subtropical tree
-      const trunk = new THREE.CylinderGeometry(0.26, 0.4, 4.6, 7);
-      trunk.translate(0, 2.3, 0);
-      addVertexColor(trunk, 0x6b4b30);
-      parts.push(trunk.toNonIndexed());
-      const c1 = new THREE.IcosahedronGeometry(3.2, 1);
-      c1.scale(1.1, 0.85, 1.1); c1.translate(0, 6.2, 0);
-      addVertexColor(c1, 0x3f8a38); parts.push(c1.toNonIndexed());
-      const c2 = new THREE.IcosahedronGeometry(2.3, 1);
-      c2.translate(2.0, 5.5, 1.2);
-      addVertexColor(c2, 0x529b44); parts.push(c2.toNonIndexed());
-      const c3 = new THREE.IcosahedronGeometry(2.2, 1);
-      c3.translate(-1.8, 5.9, -1.0);
-      addVertexColor(c3, 0x62ad4e); parts.push(c3.toNonIndexed());
+      parts.push(...tGeos);
+      for (let f = 0; f < 8; f++) {
+        const ang = (Math.PI * 2 * f) / 8 + (f % 2) * 0.15;
+        const dirX = Math.cos(ang), dirZ = Math.sin(ang);
+        const px = -dirZ, pz = dirX; // width axis
+        const segsN = 6;
+        const verts = [], idx = [];
+        for (let i = 0; i <= segsN; i++) {
+          const t = i / segsN;
+          const out = t * 4.3;
+          const yy = 7.6 + 1.7 * Math.sin(t * Math.PI * 0.72) - 3.0 * t * t;
+          const w = 0.68 * Math.sin(Math.PI * (t * 0.86 + 0.08)) * (1 - t * 0.55);
+          verts.push(0.5 + dirX * out + px * w, yy, dirZ * out + pz * w);
+          verts.push(0.5 + dirX * out - px * w, yy, dirZ * out - pz * w);
+          if (i < segsN) {
+            const b = i * 2;
+            idx.push(b, b + 1, b + 2, b + 1, b + 3, b + 2);
+          }
+        }
+        const fg = new THREE.BufferGeometry();
+        fg.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+        fg.setIndex(idx);
+        fg.computeVertexNormals();
+        addVertexColor(fg, f % 2 ? 0x3d9238 : 0x4ea944);
+        parts.push(fg.toNonIndexed());
+      }
     } else {
-      // Round lush canopy
-      const trunk = new THREE.CylinderGeometry(0.24, 0.34, 3.6, 7);
-      trunk.translate(0, 1.8, 0);
-      addVertexColor(trunk, 0x755334);
+      // Smooth lush multi-sphere canopy (high-segment spheres -> soft organic silhouette)
+      const trunkH = type === 1 ? 4.4 : 3.4;
+      const trunk = new THREE.CylinderGeometry(0.24, 0.38, trunkH, 8);
+      trunk.translate(0, trunkH / 2, 0);
+      addVertexColor(trunk, 0x6f4f34);
       parts.push(trunk.toNonIndexed());
-      const crown = new THREE.IcosahedronGeometry(3.4, 1);
-      crown.scale(1, 1.12, 1); crown.translate(0, 5.2, 0);
-      addVertexColor(crown, 0x468f3c);
-      parts.push(crown.toNonIndexed());
-    }
-    // ensure uv attribute exists consistently for merge
-    for (const p of parts) {
-      if (!p.attributes.uv) {
-        p.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(p.attributes.position.count * 2), 2));
+      const puffs = type === 1
+        ? [[0, 6.2, 0, 3.3, 0x468f3c], [1.9, 5.5, 1.1, 2.5, 0x59a449], [-1.8, 5.8, -0.9, 2.6, 0x3f8636], [0.4, 7.4, -0.6, 2.2, 0x65b053]]
+        : [[0, 5.0, 0, 3.3, 0x4c9940], [1.5, 5.9, 0.8, 2.3, 0x5fae4c], [-1.4, 5.4, -0.8, 2.3, 0x438c3a]];
+      for (const [x, y, z, r, colHex] of puffs) {
+        const s = new THREE.SphereGeometry(r, 14, 10);
+        s.scale(1, 0.88, 1);
+        s.translate(x, y, z);
+        addVertexColor(s, colHex);
+        parts.push(s.toNonIndexed());
       }
+    }
+    for (const p of parts) {
+      if (!p.attributes.uv) p.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(p.attributes.position.count * 2), 2));
       p.deleteAttribute('normal');
       p.computeVertexNormals();
     }
@@ -393,7 +418,7 @@ export class WorldBuilder {
     const trees = this.mapData.trees || [];
     const buckets = [[], [], []];
     for (const t of trees) buckets[t[2] % 3].push(t);
-    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0.0 });
+    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0.0, side: THREE.DoubleSide });
     mat.onBeforeCompile = (shader) => {
       shader.uniforms.uTime = this.windUniforms.uTime;
       shader.uniforms.uWind = this.windUniforms.uWind;

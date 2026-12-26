@@ -176,7 +176,7 @@ export class UIManager {
       const lx = p.mx * 0.65 + p.x * 0.35;
       const lz = p.mz * 0.65 + p.z * 0.35;
       slot.sprite.position.set(lx, ly, lz);
-      const w = clamp(d * 0.12, 15, 52);
+      const w = clamp(d * 0.085, 9, 46);
       slot.sprite.scale.set(w, w * (88 / 384), 1);
       const txt = d > 1000 ? `${(d / 1000).toFixed(1)}km` : `${Math.round(d)}m`;
       const key = `${p.id}_${txt}_${p.status}`;
@@ -438,6 +438,7 @@ export class UIManager {
       } else if (e.code === 'KeyH') {
         this.showHelpToast();
       } else if (e.code === 'Escape') {
+        if (window.__kidsFestUI && window.__kidsFestUI.modalOpen) { window.__kidsFestUI.closeModal(); return; }
         if (this.modalOpen) this.closeAllModals();
         else if (!this.$('poi-drawer').classList.contains('hidden')) this.closePoiDrawer();
       }
@@ -1204,6 +1205,64 @@ export class UIManager {
   _renderInfoTab(tab) {
     const info = this.ctx.parkInfo;
     const body = this.$('info-body');
+    if (tab === 'cny2027') {
+      const items = [
+        ['🪪 带上孩子身份证原件（没办身份证就带户口簿原件！）', '2027年1月4日起新政：儿童票/免票按年龄核验，须核验证件'],
+        ['🎂 按孩子2027春节当天周岁核对票种', '未满3岁免、满3未满12岁买儿童票、满12未满18岁买青少年票（马戏无免票！）'],
+        ['🎫 在官方渠道提前买好春节票与场次', '春节属特定日票价档；马戏一人一票务必提前订场次'],
+        ['⚡ 预算快趣达优先通行', '春节热门项目常排1–2小时，快趣达限量售完即止'],
+        ['🍼 准备婴儿食品与水（动物世界/飞鸟园禁外带其他食物）', '自热锅、泡面、榴莲严禁带入；可带空水杯或适量饮用水'],
+        ['🔋 儿童手表充满电 + 充电宝', '园区内禁用自拍杆和人群密集处的牵引绳'],
+        ['🧥 薄毛衣/卫衣 + 防风外套 + 舒适运动鞋', '广州2月上旬约12–20°C，偶有冷空气阴雨，洋葱式穿衣'],
+        ['📸 约法三章防走失', '禁牵引绳！改用手环/口袋联系卡 + 走散原地不动找制服员工']
+      ];
+      let saved = [];
+      try { saved = JSON.parse(localStorage.getItem('cny_checklist_v1') || '[]'); } catch (_) {}
+      body.innerHTML = `
+        <div class="card-block" style="background:linear-gradient(135deg,#dc2626,#b91c1c);color:#fff;border:none;">
+          <h3 style="color:#fde047;">🧧 2027 羊年春节带娃攻略</h3>
+          <p style="color:#fff7ed;font-size:14px;">2027 年春节（大年初一）是 <b>2027 年 2 月 6 日</b>，生肖属羊（丁未羊年），距现在约一个半月。法定放假具体日期以国务院通知为准。广州春节温暖湿润，非常适合带孩子来长隆看动物、坐小火车、看马戏！</p>
+        </div>
+        <div class="card-block alert-item important">
+          <h3>⚠️ 2027 年春节带娃最重要的变化：票务新政已生效！</h3>
+          <p>根据长隆官方公告，<b>2027 年 1 月 4 日（含）起购买的门票</b>执行新购票标准：儿童票（游园当日已满3周岁未满12周岁）、青少年票（已满12周岁未满18周岁）和免票（未满3周岁）<b>只按年龄核验，不再按身高判断</b>。（2027年1月4日前购买的票仍沿用原年龄或身高标准——按您的实际购票日期确认！）</p>
+          <p>新政还要求购票时填写使用人<b>本人有效身份证件信息</b>（一人一证，提交后不可修改）。未申领身份证的内地儿童，购票证件类型选“内地居民身份证”、填写户口簿上的身份证号，<b>入园时必须出示户口簿原件或身份证原件</b>！</p>
+        </div>
+        <div class="card-block">
+          <h3>🎟️ 春节票价、排队与省时技巧</h3>
+          <p>• 春节属于长隆定义的「特定日」票价档期（动物世界特定日参考：标准¥350、优待¥245、青少年¥280，春节具体预售套餐以「长隆旅游」APP/小程序实时页为准）。</p>
+          <p>• 春节亲子客流大，热门项目排队常达 1–2 小时：建议开园前 30–45 分钟到门口（动物世界北门早进先坐免费小火车），并把「快趣达」纳入预算（现场限量发售）。</p>
+          <p>• 大马戏一人一票无免票，未满3岁或1米以下婴幼儿不建议入场；普通座先到先得，验票开始就去占中间排视野好。</p>
+        </div>
+        <div class="card-block alert-item warn">
+          <h3>🎒 园内禁止“儿童牵引绳”，春节人多怎么防走失？</h3>
+          <p>长隆明文禁止使用“儿童安全绳/防走失牵引绳”（过闸机易缠绕绊倒）。带娃春节防走失更聪明的做法：</p>
+          <p>1. 进园先给孩子拍一张<b>当天全身穿搭照</b>，万一走散给工作人员看照片最快；<br/>2. 衣服内袋放写有家长手机号的卡片/戴姓名牌（不要挂在脖子上防勒伤）；<br/>3. 提前和孩子约定：<b>走散了就站在原地不动</b>，只找穿长隆制服的员工或去游客中心广播；<br/>4. 定一个具体汇合地标（如“北门游客中心门口”“南门红色售票亭”），儿童手表开启定位。</p>
+        </div>
+        <div class="card-block">
+          <h3>🌦️ 广州春节天气与 3D 实时天气联动</h3>
+          <p>2月上旬广州平均气温大致 <b>12–20°C</b>（强冷空气来时可能降至 7–10°C，偶有阴雨）。穿卫衣/薄毛衣+防风外套，运动鞋要软底防滑。春节临近时你可以点右上角<b>天气卡</b>查看当时的实时天气与预报，3D 场景也会同步变换成真实天气！</p>
+        </div>
+        <div class="card-block" style="background:#fffbeb;border-color:#fcd34d;">
+          <h3>✅ 春节行前准备互动勾选清单（自动保存进度）</h3>
+          ${items.map((it, i) => `<label style="display:flex;gap:10px;align-items:flex-start;padding:8px 6px;border-bottom:1px dashed #fde68a;cursor:pointer;">
+            <input type="checkbox" class="cny-chk" data-i="${i}" ${saved.includes(i) ? 'checked' : ''} style="margin-top:4px;width:17px;height:17px;accent-color:#dc2626;" />
+            <span><b style="font-size:13px;color:#7c2d12;">${esc(it[0])}</b><br/><span style="font-size:12px;color:#92400e;">${esc(it[1])}</span></span>
+          </label>`).join('')}
+        </div>
+      `;
+      body.querySelectorAll('.cny-chk').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const idx = Number(chk.dataset.i);
+          let cur = [];
+          try { cur = JSON.parse(localStorage.getItem('cny_checklist_v1') || '[]'); } catch (_) {}
+          cur = chk.checked ? [...new Set([...cur, idx])] : cur.filter(x => x !== idx);
+          localStorage.setItem('cny_checklist_v1', JSON.stringify(cur));
+        });
+      });
+      return;
+    }
+
     if (tab === 'tickets') {
       const t = info.tickets;
       body.innerHTML = `

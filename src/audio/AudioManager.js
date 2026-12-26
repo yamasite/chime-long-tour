@@ -17,6 +17,9 @@ export class AudioManager {
     this.soundSources = []; // {x, z, type}
     this.ambientTimers = { bird: 1.5, whoosh: 4, water: 0 };
     this.playerZone = 'transit';
+    this.kidMode = false;
+    this.kidByPoi = {};
+    this.kidAllClips = {};
   }
 
   initOnUserGesture() {
@@ -93,8 +96,67 @@ export class AudioManager {
     this.playerZone = parkKey;
   }
 
+
+  setKidNarration(byPoi, allClips) {
+    this.kidByPoi = byPoi || {};
+    this.kidAllClips = allClips || {};
+  }
+
+  toggleKidMode(force) {
+    this.kidMode = force !== undefined ? force : !this.kidMode;
+    this.stopNarration();
+    return this.kidMode;
+  }
+
+  playChime() {
+    if (!this.ctx) return;
+    const notes = [523.25, 659.25, 783.99, 1046.5]; // C5 E5 G5 C6
+    const now = this.ctx.currentTime;
+    notes.forEach((f, i) => {
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = 'triangle';
+      o.frequency.value = f;
+      const t0 = now + i * 0.11;
+      g.gain.setValueAtTime(0.001, t0);
+      g.gain.linearRampToValueAtTime(0.18, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.55);
+      o.connect(g);
+      g.connect(this.ambientGain && this.bgmMuted ? this.ctx.destination : (this.ambientGain || this.ctx.destination));
+      o.start(t0); o.stop(t0 + 0.6);
+    });
+  }
+
+  playFireworkBoom() {
+    if (!this.ctx || this.bgmMuted || !this.noiseBuffer) return;
+    const now = this.ctx.currentTime;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noiseBuffer;
+    const lp = this.ctx.createBiquadFilter();
+    lp.type = 'lowpass';
+    lp.frequency.setValueAtTime(320, now);
+    lp.frequency.exponentialRampToValueAtTime(60, now + 0.8);
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.001, now);
+    g.gain.linearRampToValueAtTime(0.55, now + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.001, now + 1.1);
+    src.connect(lp); lp.connect(g); g.connect(this.ambientGain);
+    src.start(now); src.stop(now + 1.2);
+  }
+
   playNarration(poi) {
     if (!poi) return;
+    if (this.kidMode) {
+      if (this.kidByPoi[poi.id]) {
+        const clip = this.kidByPoi[poi.id];
+        poi = { ...poi, narrationAudio: clip.audio, narrationText: clip.text };
+      } else if (poi.id === '_welcome' && this.kidAllClips['kid_welcome']) {
+        const clip = this.kidAllClips['kid_welcome'];
+        poi = { ...poi, narrationAudio: clip.audio, narrationText: clip.text };
+      } else if (!poi.narrationAudio) {
+        const kidPrefix = `小朋友快看！这里是${poi.name}！`;
+        poi = { ...poi, narrationText: kidPrefix + (poi.description || poi.narrationText || '').slice(0, 130) };
+      }
+    }
     this.stopNarration();
     this.currentNarratingPoiId = poi.id;
     if (this.bgmMuted) {
@@ -144,8 +206,8 @@ export class AudioManager {
       window.speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = 'zh-CN';
-      u.rate = 1.08;
-      u.pitch = 1.04;
+      u.rate = this.kidMode ? 1.13 : 1.08;
+      u.pitch = this.kidMode ? 1.18 : 1.04;
       const voices = window.speechSynthesis.getVoices();
       const zhVoice = voices.find(v => /zh[-_]CN/i.test(v.lang) && /Tingting|Meijia|Yunxi|Xiaoxiao|Sin-ji|Google/i.test(v.name)) || voices.find(v => /^zh/i.test(v.lang));
       if (zhVoice) u.voice = zhVoice;
