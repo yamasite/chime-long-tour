@@ -1,0 +1,657 @@
+import * as THREE from 'three';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mulberry32 } from '../utils.js';
+
+function makeGrassTexture() {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#7da95e';
+  ctx.fillRect(0, 0, 512, 512);
+  const rng = mulberry32(77);
+  for (let i = 0; i < 2400; i++) {
+    const x = rng() * 512, y = rng() * 512, r = 2 + rng() * 14;
+    const g = 135 + Math.floor(rng() * 40);
+    ctx.fillStyle = `rgba(${95 + Math.floor(rng() * 25)}, ${g}, ${62 + Math.floor(rng() * 22)}, 0.16)`;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(1400, 1400);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+  return tex;
+}
+
+function makeWindowTextures() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(0, 0, 256, 256);
+  // subtle wall shading & windows
+  for (let y = 0; y < 4; y++) {
+    for (let x = 0; x < 4; x++) {
+      ctx.fillStyle = '#8fa4b8';
+      ctx.fillRect(x * 64 + 14, y * 64 + 16, 34, 38);
+      ctx.fillStyle = 'rgba(255,255,255,0.45)';
+      ctx.fillRect(x * 64 + 14, y * 64 + 16, 34, 5);
+    }
+  }
+  const mapTex = new THREE.CanvasTexture(c);
+  mapTex.wrapS = mapTex.wrapT = THREE.RepeatWrapping;
+  mapTex.repeat.set(0.16, 0.16);
+  mapTex.colorSpace = THREE.SRGBColorSpace;
+  mapTex.anisotropy = 4;
+
+  const e = document.createElement('canvas');
+  e.width = 256; e.height = 256;
+  const ec = e.getContext('2d');
+  ec.fillStyle = '#000000';
+  ec.fillRect(0, 0, 256, 256);
+  const rng = mulberry32(9);
+  for (let y = 0; y < 4; y++) {
+    for (let x = 0; x < 4; x++) {
+      const lit = rng() < 0.55;
+      if (lit) {
+        ec.fillStyle = rng() < 0.7 ? '#ffd88a' : '#cfe8ff';
+        ec.fillRect(x * 64 + 15, y * 64 + 17, 32, 36);
+      }
+    }
+  }
+  const emTex = new THREE.CanvasTexture(e);
+  emTex.wrapS = emTex.wrapT = THREE.RepeatWrapping;
+  emTex.repeat.set(0.16, 0.16);
+  emTex.colorSpace = THREE.SRGBColorSpace;
+  return { mapTex, emTex };
+}
+
+function makeWaterTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#58b7d8';
+  ctx.fillRect(0, 0, 256, 256);
+  const rng = mulberry32(123);
+  for (let i = 0; i < 220; i++) {
+    ctx.strokeStyle = `rgba(205, 245, 255, ${0.08 + rng() * 0.18})`;
+    ctx.lineWidth = 1 + rng() * 2;
+    ctx.beginPath();
+    const x = rng() * 256, y = rng() * 256;
+    ctx.moveTo(x, y);
+    ctx.quadraticCurveTo(x + 12, y - 6, x + 26, y + 2);
+    ctx.stroke();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(0.045, 0.045);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function shapeFromRing(pts) {
+  const shape = new THREE.Shape();
+  shape.moveTo(pts[0][0], -pts[0][1]);
+  for (let i = 1; i < pts.length; i++) shape.lineTo(pts[i][0], -pts[i][1]);
+  shape.closePath();
+  return shape;
+}
+
+function flatPolygonGeo(pts, y = 0) {
+  const shape = shapeFromRing(pts);
+  const geo = new THREE.ShapeGeometry(shape);
+  geo.rotateX(-Math.PI / 2);
+  geo.translate(0, y, 0);
+  return geo;
+}
+
+function ribbonGeo(pts, width, y) {
+  if (pts.length < 2) return null;
+  const verts = [];
+  const uvs = [];
+  const indices = [];
+  const hw = width / 2;
+  for (let i = 0; i < pts.length; i++) {
+    const p0 = pts[Math.max(0, i - 1)];
+    const p1 = pts[Math.min(pts.length - 1, i + 1)];
+    let dx = p1[0] - p0[0], dz = p1[1] - p0[1];
+    const l = Math.hypot(dx, dz) || 1;
+    dx /= l; dz /= l;
+    // perpendicular in XZ: (-dz, dx)
+    const px = -dz, pz = dx;
+    const x = pts[i][0], z = pts[i][1];
+    verts.push(x - px * hw, y, z - pz * hw);
+    verts.push(x + px * hw, y, z + pz * hw);
+    uvs.push(0, i, 1, i);
+    if (i < pts.length - 1) {
+      const b = i * 2;
+      indices.push(b, b + 2, b + 1, b + 1, b + 2, b + 3);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+  g.setIndex(indices);
+  g.computeVertexNormals();
+  // Ensure normals point UP (+Y): check first normal
+  const ny = g.attributes.normal.getY(0);
+  if (ny < 0) {
+    // flip triangle winding
+    const idx = g.index.array;
+    for (let i = 0; i < idx.length; i += 3) {
+      const t = idx[i + 1]; idx[i + 1] = idx[i + 2]; idx[i + 2] = t;
+    }
+    g.computeVertexNormals();
+  }
+  return g;
+}
+
+function addVertexColor(geo, hexColor, topDarkerHex = null, heightTop = null) {
+  const col = new THREE.Color(hexColor);
+  const topCol = topDarkerHex !== null ? new THREE.Color(topDarkerHex) : col;
+  const pos = geo.attributes.position;
+  const arr = new Float32Array(pos.count * 3);
+  const c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) {
+    if (heightTop !== null && pos.getY(i) >= heightTop - 0.2) c.copy(topCol);
+    else c.copy(col);
+    arr[i * 3] = c.r; arr[i * 3 + 1] = c.g; arr[i * 3 + 2] = c.b;
+  }
+  geo.setAttribute('color', new THREE.BufferAttribute(arr, 3));
+  return geo;
+}
+
+export class WorldBuilder {
+  constructor(scene, mapData, weather) {
+    this.scene = scene;
+    this.mapData = mapData;
+    this.weather = weather;
+    this.group = new THREE.Group();
+    this.scene.add(this.group);
+
+    this.windUniforms = { uTime: { value: 0 }, uWind: { value: 0.6 } };
+    this.waterTextures = [];
+
+    this._buildTerrain();
+    this._buildWaters();
+    this._buildRoads();
+    this._buildBuildings();
+    this._buildTrees();
+    this._buildLamps();
+    this._buildParkFencesAndDecor();
+    this._buildThemeParkDensity();
+  }
+
+  _toShapeMeters(pts) { return pts; }
+
+  _buildTerrain() {
+    const grassTex = makeGrassTexture();
+    const groundMat = new THREE.MeshStandardMaterial({ color: 0xa8c88c, map: grassTex, roughness: 0.92, metalness: 0.0 });
+    this.weather.registerMaterial('ground', groundMat);
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(24000, 24000), groundMat);
+    ground.rotation.x = -Math.PI / 2;
+    ground.position.y = -0.06;
+    ground.receiveShadow = true;
+    this.group.add(ground);
+
+    // Park zone ground tints
+    const parkTint = {
+      paradise: 0xb5cc90,
+      safari: 0x9bc284,
+      water: 0x92c9d8,
+      birds: 0x94c486,
+      circus: 0xd0c9bf
+    };
+    let yi = 0.01;
+    for (const [k, obj] of Object.entries(this.mapData.parks)) {
+      if (!obj || !obj.p) continue;
+      const col = parkTint[k] || 0xa4c48c;
+      const mat = new THREE.MeshStandardMaterial({ color: col, map: grassTex, roughness: 0.92 });
+      this.weather.registerMaterial('ground', mat);
+      const geo = flatPolygonGeo(obj.p, yi);
+      yi += 0.01;
+      const m = new THREE.Mesh(geo, mat);
+      m.receiveShadow = true;
+      this.group.add(m);
+    }
+
+    // Green patches merged
+    const greenGeos = [];
+    for (const g of this.mapData.green) {
+      try {
+        const geo = flatPolygonGeo(g.p, 0.085);
+        addVertexColor(geo, g.g === 'forest' ? 0x6ea256 : 0x8ab96b);
+        greenGeos.push(geo);
+      } catch (_) {}
+    }
+    if (greenGeos.length) {
+      const merged = mergeGeometries(greenGeos, false);
+      const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, map: grassTex });
+      this.weather.registerMaterial('ground', mat);
+      const mesh = new THREE.Mesh(merged, mat);
+      mesh.receiveShadow = true;
+      this.group.add(mesh);
+    }
+
+    // Parking asphalt lots
+    const lotGeos = [];
+    for (const pl of this.mapData.parking || []) {
+      try { lotGeos.push(flatPolygonGeo(pl.p, 0.05)); } catch (_) {}
+    }
+    if (lotGeos.length) {
+      const merged = mergeGeometries(lotGeos, false);
+      const mat = new THREE.MeshStandardMaterial({ color: 0x737b85, roughness: 0.85 });
+      this.weather.registerMaterial('ground', mat);
+      this.group.add(new THREE.Mesh(merged, mat));
+    }
+  }
+
+  _buildWaters() {
+    const tex = makeWaterTexture();
+    this.waterTextures.push(tex);
+    const geos = [];
+    for (const w of this.mapData.waters) {
+      try { geos.push(flatPolygonGeo(w.p, 0.12)); } catch (_) {}
+    }
+    if (geos.length) {
+      const merged = mergeGeometries(geos, false);
+      this.waterMat = new THREE.MeshPhysicalMaterial({
+        color: 0x4fb3d6, map: tex, roughness: 0.16, metalness: 0.08,
+        clearcoat: 0.85, clearcoatRoughness: 0.12
+      });
+      const mesh = new THREE.Mesh(merged, this.waterMat);
+      this.group.add(mesh);
+    }
+  }
+
+  _buildRoads() {
+    const groups = [[], [], [], []];
+    const lineGeos = [];
+    for (const r of this.mapData.roads) {
+      const g = ribbonGeo(r.p, r.w, r.k === 3 ? 0.2 : 0.12 + r.k * 0.02);
+      if (g) groups[r.k].push(g);
+      if (r.k <= 1) {
+        // dashed center lines
+        const pts = r.p;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const x0 = pts[i][0], z0 = pts[i][1], x1 = pts[i + 1][0], z1 = pts[i + 1][1];
+          const segL = Math.hypot(x1 - x0, z1 - z0);
+          for (let s = 2; s < segL - 3; s += 10) {
+            const t0 = s / segL, t1 = (s + 4) / segL;
+            const ax = x0 + (x1 - x0) * t0, az = z0 + (z1 - z0) * t0;
+            const bx = x0 + (x1 - x0) * t1, bz = z0 + (z1 - z0) * t1;
+            const lg = ribbonGeo([[ax, az], [bx, bz]], 0.28, 0.19 + r.k * 0.02);
+            if (lg) lineGeos.push(lg);
+          }
+        }
+      }
+    }
+    const colors = [0x535d6b, 0x67717f, 0x9aa2ac, 0xe4d6ba];
+    groups.forEach((arr, k) => {
+      if (!arr.length) return;
+      const merged = mergeGeometries(arr, false);
+      const mat = new THREE.MeshStandardMaterial({ color: colors[k], roughness: k === 3 ? 0.88 : 0.82 });
+      this.weather.registerMaterial('ground', mat);
+      const m = new THREE.Mesh(merged, mat);
+      m.receiveShadow = true;
+      this.group.add(m);
+    });
+    if (lineGeos.length) {
+      const lm = new THREE.Mesh(mergeGeometries(lineGeos, false), new THREE.MeshBasicMaterial({ color: 0xf8fafc }));
+      this.group.add(lm);
+    }
+  }
+
+  _buildBuildings() {
+    const palette = [0xe9e3d8, 0xe7c79d, 0xd8dce4, 0xe5eff7, 0xe6d5e5, 0xe2b090, 0xe3d9c8, 0xc3d6e3, 0xdfad96, 0xd8c7b0];
+    const roofPalette = [0xcfc6b8, 0xb5644a, 0xa8b2c2, 0x7aa2c8, 0xb891b4, 0xb86e4a, 0xbfb29d, 0x7f9fb8, 0xb58270, 0xa5947d];
+    const geos = [];
+    for (const b of this.mapData.buildings) {
+      if (b.p.length < 3) continue;
+      try {
+        const geo = new THREE.ExtrudeGeometry(shapeFromRing(b.p), { depth: b.h, bevelEnabled: false });
+        geo.rotateX(-Math.PI / 2);
+        geo.computeVertexNormals();
+        const ck = b.c || 0;
+        addVertexColor(geo, palette[ck % palette.length], roofPalette[ck % roofPalette.length], b.h);
+        // ExtrudeGeometry has non-indexed positions & uv; keep attributes consistent
+        geos.push(geo);
+      } catch (_) {}
+    }
+    const { mapTex, emTex } = makeWindowTextures();
+    this.buildingMat = new THREE.MeshStandardMaterial({
+      vertexColors: true, map: mapTex, emissive: 0xffcf7d, emissiveMap: emTex, emissiveIntensity: 0.0,
+      roughness: 0.78, metalness: 0.04
+    });
+    this.weather.registerMaterial('buildings', this.buildingMat);
+    if (geos.length) {
+      const merged = mergeGeometries(geos, false);
+      const mesh = new THREE.Mesh(merged, this.buildingMat);
+      mesh.castShadow = false;
+      mesh.receiveShadow = true;
+      this.group.add(mesh);
+    }
+  }
+
+  _makeTreeVariant(type) {
+    const parts = [];
+    if (type === 0) {
+      // Palm: trunk + 7 fronds
+      const trunk = new THREE.CylinderGeometry(0.22, 0.36, 7.5, 7);
+      trunk.translate(0, 3.75, 0);
+      trunk.rotateZ(0.06);
+      addVertexColor(trunk, 0x7b5a3b);
+      parts.push(trunk.toNonIndexed());
+      for (let i = 0; i < 7; i++) {
+        const a = (Math.PI * 2 * i) / 7;
+        const frond = new THREE.ConeGeometry(0.95, 4.6, 4);
+        frond.scale(1, 1, 0.18);
+        frond.rotateX(Math.PI / 2 - 0.38);
+        frond.rotateY(a);
+        frond.translate(Math.cos(a) * 1.4, 7.7, Math.sin(a) * 1.4);
+        addVertexColor(frond, i % 2 ? 0x3f8d34 : 0x52a642);
+        parts.push(frond.toNonIndexed());
+      }
+    } else if (type === 1) {
+      // Tall broadleaf subtropical tree
+      const trunk = new THREE.CylinderGeometry(0.26, 0.4, 4.6, 7);
+      trunk.translate(0, 2.3, 0);
+      addVertexColor(trunk, 0x6b4b30);
+      parts.push(trunk.toNonIndexed());
+      const c1 = new THREE.IcosahedronGeometry(3.2, 1);
+      c1.scale(1.1, 0.85, 1.1); c1.translate(0, 6.2, 0);
+      addVertexColor(c1, 0x3f8a38); parts.push(c1.toNonIndexed());
+      const c2 = new THREE.IcosahedronGeometry(2.3, 1);
+      c2.translate(2.0, 5.5, 1.2);
+      addVertexColor(c2, 0x529b44); parts.push(c2.toNonIndexed());
+      const c3 = new THREE.IcosahedronGeometry(2.2, 1);
+      c3.translate(-1.8, 5.9, -1.0);
+      addVertexColor(c3, 0x62ad4e); parts.push(c3.toNonIndexed());
+    } else {
+      // Round lush canopy
+      const trunk = new THREE.CylinderGeometry(0.24, 0.34, 3.6, 7);
+      trunk.translate(0, 1.8, 0);
+      addVertexColor(trunk, 0x755334);
+      parts.push(trunk.toNonIndexed());
+      const crown = new THREE.IcosahedronGeometry(3.4, 1);
+      crown.scale(1, 1.12, 1); crown.translate(0, 5.2, 0);
+      addVertexColor(crown, 0x468f3c);
+      parts.push(crown.toNonIndexed());
+    }
+    // ensure uv attribute exists consistently for merge
+    for (const p of parts) {
+      if (!p.attributes.uv) {
+        p.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(p.attributes.position.count * 2), 2));
+      }
+      p.deleteAttribute('normal');
+      p.computeVertexNormals();
+    }
+    return mergeGeometries(parts, false);
+  }
+
+  _buildTrees() {
+    const trees = this.mapData.trees || [];
+    const buckets = [[], [], []];
+    for (const t of trees) buckets[t[2] % 3].push(t);
+    const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.85, metalness: 0.0 });
+    mat.onBeforeCompile = (shader) => {
+      shader.uniforms.uTime = this.windUniforms.uTime;
+      shader.uniforms.uWind = this.windUniforms.uWind;
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', '#include <common>\nuniform float uTime;\nuniform float uWind;')
+        .replace('#include <begin_vertex>', `#include <begin_vertex>
+          #ifdef USE_INSTANCING
+            float wx = instanceMatrix[3].x;
+            float wz = instanceMatrix[3].z;
+            float swayFactor = pow(max(position.y, 0.0) / 9.0, 1.6);
+            transformed.x += sin(uTime * 1.7 + wx * 0.09 + wz * 0.11) * swayFactor * uWind * 0.55;
+            transformed.z += cos(uTime * 1.3 + wx * 0.07) * swayFactor * uWind * 0.35;
+          #endif
+        `);
+    };
+    this.treeMaterial = mat;
+    const dummy = new THREE.Object3D();
+    const col = new THREE.Color();
+    buckets.forEach((arr, type) => {
+      if (!arr.length) return;
+      const geo = this._makeTreeVariant(type);
+      const inst = new THREE.InstancedMesh(geo, mat, arr.length);
+      inst.castShadow = type !== 0;
+      inst.receiveShadow = true;
+      for (let i = 0; i < arr.length; i++) {
+        const [x, z, , s] = arr[i];
+        dummy.position.set(x, 0, z);
+        dummy.rotation.set(0, (x * 13.37 + z * 7.77) % 6.28, 0);
+        dummy.scale.set(s, s, s);
+        dummy.updateMatrix();
+        inst.setMatrixAt(i, dummy.matrix);
+        const tint = 0.86 + ((Math.abs(x * 31 + z * 17) % 100) / 100) * 0.28;
+        col.setRGB(tint, tint, tint * 0.96);
+        inst.setColorAt(i, col);
+      }
+      inst.instanceMatrix.needsUpdate = true;
+      if (inst.instanceColor) inst.instanceColor.needsUpdate = true;
+      this.group.add(inst);
+    });
+  }
+
+  _buildLamps() {
+    // Place street lamps along pedestrian & local roads inside parks
+    const positions = [];
+    for (const r of this.mapData.roads) {
+      if (r.k < 2) continue;
+      const pts = r.p;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const x0 = pts[i][0], z0 = pts[i][1], x1 = pts[i + 1][0], z1 = pts[i + 1][1];
+        const segL = Math.hypot(x1 - x0, z1 - z0);
+        if (segL < 20) continue;
+        for (let s = 10; s < segL - 8; s += 42) {
+          const t = s / segL;
+          const x = x0 + (x1 - x0) * t, z = z0 + (z1 - z0) * t;
+          const dx = (x1 - x0) / segL, dz = (z1 - z0) / segL;
+          // offset beside path by 3m
+          const lx = x - dz * 3.4, lz = z + dx * 3.4;
+          // don't put lamps inside lakes/waters: check nav? approximate using simple check via mapData.grid not accessible here; fine visually
+          positions.push([lx, lz]);
+        }
+      }
+    }
+    if (!positions.length) return;
+    const capped = positions.slice(0, 1800);
+    const poleGeo = new THREE.CylinderGeometry(0.07, 0.1, 4.8, 6);
+    poleGeo.translate(0, 2.4, 0);
+    const poleMat = new THREE.MeshStandardMaterial({ color: 0x374151, roughness: 0.6, metalness: 0.4 });
+    const poles = new THREE.InstancedMesh(poleGeo, poleMat, capped.length);
+
+    const bulbGeo = new THREE.SphereGeometry(0.28, 8, 6);
+    bulbGeo.translate(0, 4.95, 0);
+    this.lampBulbMat = new THREE.MeshStandardMaterial({ color: 0xfff2c2, emissive: 0xffd266, emissiveIntensity: 0.2 });
+    this.weather.registerMaterial('lamps', this.lampBulbMat);
+    const bulbs = new THREE.InstancedMesh(bulbGeo, this.lampBulbMat, capped.length);
+
+    // warm ground light pool discs at night
+    const discGeo = new THREE.CircleGeometry(6.5, 20);
+    discGeo.rotateX(-Math.PI / 2);
+    discGeo.translate(0, 0.24, 0);
+    this.lightPoolMat = new THREE.MeshBasicMaterial({ color: 0xffd88a, transparent: true, opacity: 0, depthWrite: false });
+    const pools = new THREE.InstancedMesh(discGeo, this.lightPoolMat, capped.length);
+
+    const dummy = new THREE.Object3D();
+    capped.forEach(([x, z], i) => {
+      dummy.position.set(x, 0, z);
+      dummy.rotation.set(0, 0, 0);
+      dummy.scale.set(1, 1, 1);
+      dummy.updateMatrix();
+      poles.setMatrixAt(i, dummy.matrix);
+      bulbs.setMatrixAt(i, dummy.matrix);
+      pools.setMatrixAt(i, dummy.matrix);
+    });
+    this.group.add(poles, bulbs, pools);
+  }
+
+  _buildParkFencesAndDecor() {
+    // Decorative festive bunting arches near Paradise main plaza & colored low planters (merged, 1 draw call)
+    const geos = [];
+    const addBox = (x, y, z, sx, sy, sz, color, rotY = 0) => {
+      const g = new THREE.BoxGeometry(sx, sy, sz);
+      g.rotateY(rotY);
+      g.translate(x, y, z);
+      addVertexColor(g, color);
+      geos.push(g);
+    };
+    // Planters & colorful accent blocks near key plazas (Paradise central axis)
+    const rng = mulberry32(555);
+    const plazas = [
+      [610, 470], [690, 360], [720, 240], [770, 140], [820, 60], [640, 210], [880, 120]
+    ];
+    // place generic cheerful flower planters along ring near Paradise center (cx ~ 650, cz ~ 260 in meters? compute from paradise center dynamically)
+    const pParadise = this.mapData.parks.paradise.p;
+    const cx = pParadise.reduce((s, p) => s + p[0], 0) / pParadise.length;
+    const cz = pParadise.reduce((s, p) => s + p[1], 0) / pParadise.length;
+    const pColors = [0xe11d48, 0xf59e0b, 0x0ea5e9, 0x10b981, 0x8b5cf6];
+    for (let i = 0; i < 90; i++) {
+      const a = rng() * Math.PI * 2;
+      const r = 80 + rng() * 380;
+      const x = cx + Math.cos(a) * r;
+      const z = cz + Math.sin(a) * r * 0.85;
+      addBox(x, 0.45, z, 2.4, 0.8, 2.4, 0xd97706);
+      addBox(x, 1.15, z, 2.2, 0.8, 2.2, 0x3f9a3a);
+      addBox(x, 1.65, z, 1.6, 0.3, 1.6, pColors[i % pColors.length]);
+    }
+    if (geos.length) {
+      const merged = mergeGeometries(geos, false);
+      const mesh = new THREE.Mesh(merged, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.8 }));
+      this.group.add(mesh);
+    }
+  }
+
+  _buildThemeParkDensity() {
+    // Scatter cheerful themed circus tents, steampunk domes & candy booths inside Paradise polygon away from roads/waters/POIs
+    const poly = this.mapData.parks.paradise ? this.mapData.parks.paradise.p : null;
+    if (!poly) return;
+    const rng = mulberry32(2026);
+    const xs = poly.map(p => p[0]), zs = poly.map(p => p[1]);
+    const minX = Math.min(...xs), maxX = Math.max(...xs), minZ = Math.min(...zs), maxZ = Math.max(...zs);
+    const pip = (x, z, ring) => {
+      let inside = false;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const xi = ring[i][0], zi = ring[i][1], xj = ring[j][0], zj = ring[j][1];
+        if (((zi > z) !== (zj > z)) && (x < (xj - xi) * (z - zi) / ((zj - zi) || 1e-12) + xi)) inside = !inside;
+      }
+      return inside;
+    };
+    const segDist = (px, pz, x1, z1, x2, z2) => {
+      const dx = x2 - x1, dz = z2 - z1;
+      const l2 = dx * dx + dz * dz;
+      const t = l2 > 0 ? Math.max(0, Math.min(1, ((px - x1) * dx + (pz - z1) * dz) / l2)) : 0;
+      return Math.hypot(px - (x1 + t * dx), pz - (z1 + t * dz));
+    };
+    const nearRoad = (x, z, minD) => {
+      for (const r of this.mapData.roads) {
+        for (let i = 0; i < r.p.length - 1; i++) {
+          const a = r.p[i], b = r.p[i + 1];
+          if (Math.abs(a[0] - x) > minD + 40 && Math.abs(b[0] - x) > minD + 40) continue;
+          if (segDist(x, z, a[0], a[1], b[0], b[1]) < minD) return true;
+        }
+      }
+      return false;
+    };
+    const addColBox = (geos, sx, sy, sz, x, y, z, color, ry = 0) => {
+      const g = new THREE.BoxGeometry(sx, sy, sz);
+      if (ry) g.rotateY(ry);
+      g.translate(x, y, z);
+      addVertexColor(g, color);
+      geos.push(g.index ? g.toNonIndexed() : g);
+    };
+    const addColCone = (geos, r, h, x, y, z, color, n = 12) => {
+      const g = new THREE.ConeGeometry(r, h, n);
+      g.translate(x, y + h / 2, z);
+      addVertexColor(g, color);
+      geos.push(g.index ? g.toNonIndexed() : g);
+    };
+    const addColCyl = (geos, r1, r2, h, x, y, z, color, n = 12) => {
+      const g = new THREE.CylinderGeometry(r1, r2, h, n);
+      g.translate(x, y + h / 2, z);
+      addVertexColor(g, color);
+      geos.push(g.index ? g.toNonIndexed() : g);
+    };
+
+    const tents = [];
+    let tries = 0;
+    while (tents.length < 46 && tries < 3500) {
+      tries++;
+      const x = minX + rng() * (maxX - minX);
+      const z = minZ + rng() * (maxZ - minZ);
+      if (!pip(x, z, poly)) continue;
+      if (nearRoad(x, z, 9)) continue;
+      let bad = false;
+      for (const w of this.mapData.waters) {
+        if (w.p.length > 2 && pip(x, z, w.p)) { bad = true; break; }
+      }
+      if (bad) continue;
+      // avoid within 26m of any building or 24m of existing tent (poi anchors passed separately via window? pass exclusions set on instance)
+      for (const b of this.mapData.buildings) {
+        const bx = b.p[0][0], bz = b.p[0][1];
+        if (Math.hypot(bx - x, bz - z) < 22) { bad = true; break; }
+      }
+      if (bad) continue;
+      for (const t of tents) if (t && Math.hypot(t[0] - x, t[1] - z) < 30) { bad = true; break; }
+      const spots = window.__chimelongExcludeSpots || [];
+      for (const sp of spots) {
+        if (Math.hypot(sp[0] - x, sp[1] - z) < sp[2]) { bad = true; break; }
+      }
+      if (bad) continue;
+      tents.push([x, z, Math.floor(rng() * 3)]);
+    }
+    const geos = [];
+    const pal = [[0xe11d48, 0xfde68a], [0x0ea5e9, 0xffffff], [0x8b5cf6, 0xfbbf24], [0xf97316, 0xfff7ed]];
+    for (const t of tents) {
+      const [x, z, kind] = t;
+      const c = pal[kind % pal.length];
+      if (kind === 0) {
+        // Striped circus tent: base cream cylinder + alternating colored cones
+        addColCyl(geos, 7.5, 7.5, 5.5, x, 0, z, 0xfffbeb, 18);
+        addColCone(geos, 8.5, 7.5, x, 5.5, z, c[0], 18);
+        addColCone(geos, 4.4, 7.7, x, 5.55, z, c[1], 12);
+        addColCyl(geos, 0.12, 0.1, 4, x, 13, z, 0xf59e0b, 6);
+        addColBox(geos, 1.8, 1.0, 0.06, x + 0.9, 15.5, z, 0xe11d48);
+      } else if (kind === 1) {
+        // Steampunk brass-domed pavilion
+        addColCyl(geos, 6.5, 6.5, 6.5, x, 0, z, 0xb45309, 16);
+        addColCyl(geos, 6.7, 6.7, 0.6, x, 6.5, z, 0x14b8a6, 16);
+        const dome = new THREE.SphereGeometry(6.2, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2);
+        dome.translate(x, 6.8, z);
+        addVertexColor(dome, 0x14b8a6);
+        geos.push(dome.index ? dome.toNonIndexed() : dome);
+      } else {
+        // Candy-colored kiosk cluster with awnings
+        for (const [ox, oz] of [[-6, 0], [6, 2]]) {
+          addColBox(geos, 5.5, 4.5, 5, x + ox, 2.25, z + oz, 0xffffff);
+          addColCone(geos, 4.8, 3.5, x + ox, 4.5, z + oz, c[0], 4);
+          addColBox(geos, 5.8, 0.3, 1.4, x + ox, 3.5, z + oz - 3.1, c[1]);
+        }
+      }
+    }
+    if (geos.length) {
+      const merged = mergeGeometries(geos, false);
+      const mesh = new THREE.Mesh(merged, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75 }));
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+      this.group.add(mesh);
+    }
+  }
+
+  update(dt, elapsed, weather) {
+    this.windUniforms.uTime.value = elapsed;
+    this.windUniforms.uWind.value = weather.windStrength ?? 0.6;
+    for (const t of this.waterTextures) {
+      t.offset.x = (elapsed * 0.014) % 1;
+      t.offset.y = (elapsed * 0.009) % 1;
+    }
+    if (this.lightPoolMat) {
+      this.lightPoolMat.opacity = clampNum((weather.nightFactor ?? 0) * 0.24, 0, 0.26);
+    }
+  }
+}
+
+function clampNum(v, a, b) { return Math.max(a, Math.min(b, v)); }

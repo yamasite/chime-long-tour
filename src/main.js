@@ -1,0 +1,441 @@
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { assetUrl, PARK_NAMES, formatDist, clamp } from './utils.js';
+import { GridNav } from './world/GridNav.js';
+import { PlayerController } from './controls/PlayerController.js';
+import { WorldBuilder } from './world/WorldBuilder.js';
+import { ModelLibrary } from './world/ModelLibrary.js';
+import { CoasterBuilder } from './world/CoasterBuilder.js';
+import { Dynamics } from './world/Dynamics.js';
+import { WeatherManager } from './weather/WeatherManager.js';
+import { AudioManager } from './audio/AudioManager.js';
+import { MapRenderer } from './ui/MapRenderer.js';
+import { UIManager } from './ui/UIManager.js';
+
+function pipXY(x, z, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0], zi = poly[i][1];
+    const xj = poly[j][0], zj = poly[j][1];
+    if (((zi > z) !== (zj > z)) && (x < (xj - xi) * (z - zi) / ((zj - zi) || 1e-12) + xi)) {
+      inside = !inside;
+    }
+  }
+  return inside;
+}
+
+async function loadJSON(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error('Fetch failed: ' + url + ' HTTP ' + r.status);
+  return r.json();
+}
+
+function setProgress(pct, text) {
+  const bar = document.getElementById('load-progress-bar');
+  const st = document.getElementById('load-status-text');
+  if (bar) bar.style.width = `${Math.round(pct)}%`;
+  if (st && text) st.textContent = text;
+}
+
+async function main() {
+  const canvas = document.getElementById('scene-canvas');
+  const renderer = new THREE.WebGLRenderer({
+    canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true
+  });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.05;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(66, window.innerWidth / window.innerHeight, 0.25, 20000);
+
+  // Environment reflections for GLB PBR materials
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  const envScene = new RoomEnvironment();
+  scene.environment = pmrem.fromScene(envScene, 0.04).texture;
+  scene.environmentIntensity = 0.45;
+
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+
+  setProgress(6, '正在加载园区真实地理坐标与景点数据库…');
+  const [mapData, pois, routes, parkInfo] = await Promise.all([
+    loadJSON(assetUrl('data/mapData.json')),
+    loadJSON(assetUrl('data/pois.json')),
+    loadJSON(assetUrl('data/routes.json')),
+    loadJSON(assetUrl('data/parkInfo.json'))
+  ]);
+  const poiMap = new Map(pois.map(p => [p.id, p]));
+
+  const nav = new GridNav(mapData.grid);
+  const player = new PlayerController(camera, canvas, nav);
+  // Scenic initial camera before tour starts
+  player.teleport(-120, 820, 760, -40, { pitch: -0.18 });
+
+  const audio = new AudioManager();
+  let ui = null;
+
+  setProgress(18, '正在接入广州长隆实时天气与天空引擎…');
+  const weather = new WeatherManager({
+    scene, camera, renderer,
+    onChange: (info) => { if (ui) ui._syncWeatherChip(info); },
+    onThunder: () => audio.playThunder()
+  });
+
+  setProgress(28, '正在铺设 OSM 道路、水系、建筑与亚热带植被…');
+  await new Promise(r => setTimeout(r, 30));
+  // Clean tree overhang around every POI teleport/spawn point and keep view corridor to model clear of generic blocks
+  const segDistM = (px, pz, x1, z1, x2, z2) => {
+    const dx = x2 - x1, dz = z2 - z1;
+    const l2 = dx * dx + dz * dz;
+    const t = l2 > 0 ? Math.max(0, Math.min(1, ((px - x1) * dx + (pz - z1) * dz) / l2)) : 0;
+    return Math.hypot(px - (x1 + t * dx), pz - (z1 + t * dz));
+  };
+  mapData.trees = (mapData.trees || []).filter((tr) => {
+    for (const p of pois) {
+      const rTree = (p.category === 'hotel' || (p.model && p.model.type === 'circus_dome')) ? 26 : 10.5;
+      if (Math.abs(tr[0] - p.x) < rTree && Math.abs(tr[1] - p.z) < rTree && Math.hypot(tr[0] - p.x, tr[1] - p.z) < rTree) return false;
+    }
+    return true;
+  });
+  // Remove generic extruded buildings sitting in the viewing corridor between POI spawn and its landmark model
+  mapData.buildings = (mapData.buildings || []).filter((b) => {
+    let bx = 0, bz = 0;
+    for (const pt of b.p) { bx += pt[0]; bz += pt[1]; }
+    bx /= b.p.length; bz /= b.p.length;
+    for (const p of pois) {
+      if (!p.model || !p.model.type) continue;
+      const segLen = Math.hypot(p.mx - p.x, p.mz - p.z);
+      if (segLen > 85) continue;
+      if (segDistM(bx, bz, p.x, p.z, p.mx, p.mz) < 11 && Math.hypot(bx - p.mx, bz - p.mz) < 55) return false;
+    }
+    return true;
+  });
+  window.__chimelongExcludeSpots = pois.map(p => [p.mx, p.mz, p.model && p.model.type ? 24 : 8]);
+  const worldBuilder = new WorldBuilder(scene, mapData, weather);
+
+  setProgress(44, '正在加载 Blender 精建模型的 55 组地标、游乐设施与动物…');
+  const modelLib = new ModelLibrary(scene);
+  await modelLib.loadAll((f) => {
+    setProgress(44 + f * 34, `正在加载 Blender GLB 模型… ${Math.round(f * 100)}%`);
+  });
+
+  setProgress(80, '正在组装地标建筑与动态游乐设施…');
+  await new Promise(r => setTimeout(r, 20));
+  modelLib.populatePOIModels(pois);
+
+  setProgress(85, '正在铺设过山车轨道、缆车索道与森林小火车…');
+  const coasterBuilder = new CoasterBuilder(scene, modelLib);
+  coasterBuilder.buildAll(pois, mapData);
+  await new Promise(r => setTimeout(r, 20));
+
+  setProgress(92, '正在放养动物种群、放飞鸟群与启动实时缆车…');
+  const poiMapForDyn = poiMap;
+  const dynamics = new Dynamics(scene, modelLib, nav, mapData, pois, poiMapForDyn);
+  player.setColliders(modelLib.colliders);
+
+  // Sound sources for proximity whoosh
+  const soundSources = [];
+  for (const p of pois) {
+    const mt = p.model && p.model.type;
+    if (mt && (mt.includes('coaster') || mt === 'pendulum') && p.status === 'open') {
+      soundSources.push({ x: p.mx, z: p.mz, type: 'coaster' });
+    }
+  }
+  audio.setSoundSources(soundSources);
+
+  const mapRenderer = new MapRenderer(mapData, pois);
+
+  // Navigation state
+  let activeNavTarget = null;
+  let activeNavPath = [];
+  let routePreviewPoints = null;
+
+  function pathRemainingDistance(pts, fromPos) {
+    if (!pts || !pts.length) return fromPos && activeNavTarget ? Math.hypot(activeNavTarget.x - fromPos.x, activeNavTarget.z - fromPos.z) : 0;
+    let total = 0;
+    let prevX = fromPos.x, prevZ = fromPos.z;
+    for (const [x, z] of pts) {
+      total += Math.hypot(x - prevX, z - prevZ);
+      prevX = x; prevZ = z;
+    }
+    return total;
+  }
+
+  const actions = {
+    onTeleportPoi(poi, openCard = false, aerial = false) {
+      actions.onClearNavigation();
+      // Ensure ground mode first so teleport computes proper y
+      player.setFlyMode(false);
+      player.teleport(poi.x, poi.z, poi.mx, poi.mz);
+      if (aerial) {
+        player.setFlyMode(true);
+        player.pitch = -0.38;
+      }
+      if (ui) {
+        ui.closeAllModals();
+        if (ui.tourStarted) player.enabled = true;
+        if (openCard) ui.showPoiCard(poi.id);
+        else ui.toast(`📍 已抵达「${poi.name}」`);
+      }
+    },
+    onNavigateToPoi(poi, announce = true) {
+      const distStraight = Math.hypot(poi.x - player.position.x, poi.z - player.position.z);
+      // Cross-park long distance (e.g. Birds Park 5km away): guide teleport directly with clear explanation
+      if (distStraight > 3200) {
+        actions.onTeleportPoi(poi, false);
+        ui.toast(`「${poi.name}」距当前位置约 ${(distStraight / 1000).toFixed(1)} 公里，已为您一键直达（实际公共交通可查阅攻略锦囊）`, 5600);
+        return;
+      }
+      // If in fly mode switch back to ground for walking navigation
+      if (player.flyMode) player.setFlyMode(false);
+      const path = nav.findPath(player.position.x, player.position.z, poi.x, poi.z, 110000);
+      if (!path || !path.length) {
+        // fallback straight simple path or teleport
+        ui.toast('当前位置与目的地间未找到连续步行路径，为您一键传送直达', 4200);
+        actions.onTeleportPoi(poi, false);
+        return;
+      }
+      activeNavTarget = { ...poi, virtual: false };
+      activeNavPath = path;
+      ui.currentNavTarget = poi.id;
+      ui.currentNavPath = path;
+      ui._drawNav3DLine(path);
+      ui.showBeaconAt(poi.x, poi.z, true);
+      routePreviewPoints = null;
+      const dist = pathRemainingDistance(path, player.position);
+      ui.setNavigationUI(poi.name, dist, true);
+      if (announce) ui.toast(`🧭 已生成前往「${poi.name}」的步行路线（约 ${formatDist(dist)}），点击「自动带路」或按 W 出发！`, 5000);
+    },
+    onNavigateToCoords(wx, wz, label = '自选目标点') {
+      const [nx, nz] = nav.findNearestWalkable(wx, wz, 18);
+      const distStraight = Math.hypot(nx - player.position.x, nz - player.position.z);
+      if (distStraight > 3200) {
+        actions.onClearNavigation();
+        player.setFlyMode(false);
+        player.teleport(nx, nz, null, null);
+        ui.toast(`目的地距离较远，已直接传送至所选位置附近`, 4200);
+        return;
+      }
+      if (player.flyMode) player.setFlyMode(false);
+      const path = nav.findPath(player.position.x, player.position.z, nx, nz, 100000);
+      if (!path || !path.length) {
+        player.teleport(nx, nz, null, null);
+        ui.toast('已为您传送至所选位置附近');
+        return;
+      }
+      activeNavTarget = { id: '_custom_nav', x: nx, z: nz, name: label, virtual: true };
+      activeNavPath = path;
+      ui.currentNavTarget = activeNavTarget.id;
+      ui.currentNavPath = path;
+      ui._drawNav3DLine(path);
+      ui.showBeaconAt(nx, nz, true);
+      ui.setNavigationUI(label, pathRemainingDistance(path, player.position), true);
+      ui.toast('已规划前往地图所选点的步行路线');
+    },
+    onClearNavigation() {
+      activeNavTarget = null;
+      activeNavPath = [];
+      player.stopAutoWalk();
+      ui.currentNavTarget = null;
+      ui.currentNavPath = [];
+      ui._drawNav3DLine([]);
+      ui.showBeaconAt(0, 0, false);
+      ui.setNavigationUI(null);
+      ui.setAutoWalkButton(false);
+    },
+    onStartAutoWalk() {
+      if (player.autoWalking) {
+        player.stopAutoWalk();
+        ui.setAutoWalkButton(false);
+        return;
+      }
+      if (!activeNavPath || !activeNavPath.length) {
+        ui.toast('请先选择一个景点并点击「带我去」生成路线');
+        return;
+      }
+      // Build remaining path from current position to first far waypoint
+      const remaining = activeNavPath.slice();
+      player.startAutoWalk(remaining, () => {
+        ui.setAutoWalkButton(false);
+      });
+      ui.setAutoWalkButton(true);
+      ui.toast('正在沿路线自动带路（按 WASD 可随时接管手动行走）');
+    },
+    onPreviewRouteMap(pts) {
+      routePreviewPoints = pts;
+      if (pts.length) {
+        // Fit bigmap to bounding box of route
+        const xs = pts.map(p => p[0]), zs = pts.map(p => p[1]);
+        mapRenderer.bmCenter.x = (Math.min(...xs) + Math.max(...xs)) / 2;
+        mapRenderer.bmCenter.z = (Math.min(...zs) + Math.max(...zs)) / 2;
+        mapRenderer.bmScale = 0.16;
+      }
+    },
+    onToggleFly(forceState) {
+      const next = forceState !== undefined ? forceState : !player.flyMode;
+      player.setFlyMode(next);
+      document.getElementById('btn-view-mode').textContent = next ? '🚶 地面漫游' : '🦅 俯瞰模式';
+      document.getElementById('btn-view-mode').classList.toggle('active', next);
+      if (next) ui.toast('已进入空中俯瞰模式：WASD 平移飞行，Q/E 或 Shift 升降（E上升/Q下降），Space空格 也可微调，再按 F 返回地面');
+      else ui.toast('已回到地面第一人称漫游');
+    },
+    onSetFlyMode(state) {
+      player.setFlyMode(state);
+      document.getElementById('btn-view-mode').textContent = state ? '🚶 地面漫游' : '🦅 俯瞰模式';
+      document.getElementById('btn-view-mode').classList.toggle('active', state);
+    },
+    onToggleDayNight() {
+      const info = weather.getInfo();
+      if (info.isDay) {
+        weather.setTimeHour(20.4);
+        ui.toast('已切换至夜景灯光模式（点击右上角天气卡可恢复实时昼夜或选其他天气）');
+      } else {
+        weather.setTimeHour(12.5);
+        ui.toast('已切换至明亮白天光线（模拟时段，不影响实时天气数据）');
+      }
+      ui._syncWeatherChip(weather.getInfo());
+    },
+    onPhotoCapture() {
+      renderer.render(scene, camera);
+      const srcCanvas = renderer.domElement;
+      const out = document.createElement('canvas');
+      out.width = 1200;
+      out.height = Math.round(1200 * srcCanvas.height / srcCanvas.width) + 110;
+      const c2 = out.getContext('2d');
+      c2.fillStyle = '#ffffff';
+      c2.fillRect(0, 0, out.width, out.height);
+      c2.drawImage(srcCanvas, 0, 0, out.width, out.height - 110);
+      c2.fillStyle = '#13233d';
+      c2.font = 'bold 30px "PingFang SC", sans-serif';
+      const pName = document.getElementById('hud-current-park').textContent;
+      c2.fillText(`广州长隆旅游度假区 · ${pName} 3D 打卡纪念`, 34, out.height - 58);
+      c2.font = '18px "PingFang SC", sans-serif';
+      c2.fillStyle = '#64748b';
+      const w = weather.getInfo();
+      c2.fillText(`模拟导览时间 ${w.simHourText} · 天气 ${w.kindLabel} · 生成于 3D 长隆旅游导览`, 34, out.height - 24);
+      const link = document.createElement('a');
+      link.download = `长隆3D导览明信片_${Date.now()}.png`;
+      link.href = out.toDataURL('image/png');
+      link.click();
+      ui.toast('📸 已保存你的长隆 3D 导览明信片！');
+    }
+  };
+
+  ui = new UIManager({
+    pois, poiMap, routes, parkInfo, mapData,
+    nav, mapRenderer, weather, audio, player, scene, camera,
+    ...actions
+  });
+  // In case weather data arrived before UI init, push now
+  if (weather.liveData) ui.ctx.weather.onChange(weather.getInfo());
+
+  // Park & zone detection
+  function detectLocation(x, z) {
+    const parks = mapData.parks;
+    const order = ['circus', 'paradise', 'water', 'safari', 'birds'];
+    const parkKeyMap = { circus: 'circus', paradise: 'paradise', water: 'water', safari: 'safari', birds: 'birds' };
+    for (const k of order) {
+      if (parks[k] && pipXY(x, z, parks[k].p)) return { parkKey: parkKeyMap[k], parkLabel: PARK_NAMES[parkKeyMap[k]] };
+    }
+    // near hotel or transit?
+    let bestPoi = null, bestD = 150;
+    for (const p of pois) {
+      const d = Math.hypot(p.x - x, p.z - z);
+      if (d < bestD) { bestD = d; bestPoi = p; }
+    }
+    if (bestPoi && bestPoi.park === 'hotel') return { parkKey: 'hotel', parkLabel: '长隆主题酒店片区' };
+    const metro = poiMap.get('t_metro_e');
+    if (metro && Math.hypot(metro.x - x, metro.z - z) < 650) return { parkKey: 'transit', parkLabel: '汉溪长隆地铁广场片区' };
+    return { parkKey: 'transit', parkLabel: '广州长隆度假区周边' };
+  }
+
+  // Auto-route step advancement when arriving at route waypoint (optional toast)
+  let lastZoneCheck = 0;
+  let currentParkKey = 'transit';
+  let lastHudUpdate = 0;
+
+  // Expose debug handle for automated tests
+  window.__chimelongApp = {
+    scene, camera, renderer, player, weather, audio, ui, nav, pois, poiMap, mapData, modelLib, coasterBuilder, dynamics,
+    teleportPoi: (id, openCard = false) => actions.onTeleportPoi(poiMap.get(id), openCard),
+    navigatePoi: (id) => actions.onNavigateToPoi(poiMap.get(id)),
+    setWeather: (mode) => weather.setMode(mode),
+    startTour: (startMode = 'metro', aerial = false) => ui.startTour(startMode, aerial)
+  };
+
+  // Initial render warm-up
+  renderer.render(scene, camera);
+  setProgress(100, '一切就绪！欢迎入园。');
+  document.getElementById('loading-overlay').classList.add('hidden');
+  document.getElementById('welcome-screen').classList.remove('hidden');
+
+  // Main loop
+  const clock = new THREE.Clock();
+  let elapsed = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    const dt = Math.min(clock.getDelta(), 0.1);
+    elapsed += dt;
+
+    player.update(dt);
+    weather.update(dt, elapsed);
+    worldBuilder.update(dt, elapsed, weather);
+    modelLib.update(dt, elapsed);
+    coasterBuilder.update(dt);
+    dynamics.update(dt, elapsed, weather.windStrength || 0.6);
+
+    // Navigation arrival & distance update
+    if (activeNavTarget) {
+      const dx = activeNavTarget.x - player.position.x;
+      const dz = activeNavTarget.z - player.position.z;
+      const dist = Math.hypot(dx, dz);
+      if (dist < 8.5) {
+        const arrivedName = activeNavTarget.name;
+        const poiId = activeNavTarget.virtual ? null : activeNavTarget.id;
+        actions.onClearNavigation();
+        ui.toast(`🎉 已到达「${arrivedName}」附近！`);
+        if (poiId && !ui.modalOpen) setTimeout(() => ui.showPoiCard(poiId), 700);
+      } else if (elapsed - lastHudUpdate > 0.5) {
+        ui.setNavigationUI(activeNavTarget.name, dist, true);
+      }
+    }
+    ui.setAutoWalkButton(player.autoWalking);
+
+    if (elapsed - lastZoneCheck > 0.4) {
+      lastZoneCheck = elapsed;
+      const info = detectLocation(player.position.x, player.position.z);
+      currentParkKey = info.parkKey;
+      audio.setActivePark(currentParkKey);
+      let zoneText = info.parkLabel;
+      // find nearest POI for zone context
+      let bestD = 140, bestP = null;
+      for (const p of pois) {
+        const d = Math.hypot(p.x - player.position.x, p.z - player.position.z);
+        if (d < bestD) { bestD = d; bestP = p; }
+      }
+      if (bestP) zoneText = `${bestP.zone} · 近「${bestP.name.length > 8 ? bestP.name.slice(0, 8) + '…' : bestP.name}」(${Math.round(bestD)}m)`;
+      window.__chimelongZoneLabel = zoneText;
+    }
+
+    audio.update(dt, player.position, currentParkKey);
+    if (ui.tourStarted) {
+      ui.updateHUD(player.position, player.yaw, currentParkKey, window.__chimelongZoneLabel || PARK_NAMES[currentParkKey] || '', dt, elapsed);
+    }
+
+    renderer.render(scene, camera);
+  }
+  animate();
+}
+
+main().catch((err) => {
+  console.error('FATAL init error:', err);
+  setProgress(100, '初始化遇到问题：' + err.message + '（请刷新重试）');
+});

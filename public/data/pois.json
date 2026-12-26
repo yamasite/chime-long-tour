@@ -1,0 +1,5489 @@
+[
+ {
+  "id": "p_gate_south",
+  "name": "欢乐世界南门",
+  "category": "gate",
+  "park": "paradise",
+  "zone": "南门广场",
+  "lat": 113.323265,
+  "lon": 22.99868,
+  "x": 539.5,
+  "z": 591.2,
+  "mx": 517.5,
+  "mz": 591.2,
+  "spawn": [
+   539.5,
+   591.2
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "长隆欢乐世界南门是最靠近地铁的入口。乘坐地铁3号线或7号线至汉溪长隆站，从D出口或E出口步行约3–5分钟即可抵达。入园需刷购票时登记的二代身份证原件并配合安检。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "欢乐世界南门距离地铁三号线、七号线汉溪长隆站D、E出口最近，步行约三到五分钟即可到达。请提前准备好购票时使用的二代身份证原件，配合安检后刷证入园。",
+  "url": "",
+  "openHours": "10:00–21:00（周六至周日，2026.12.11–12.28期间）",
+  "tips": [
+   "地铁D/E出口出站即到长隆地铁广场，认准欢乐世界南门牌坊",
+   "南门广场旁有接驳巴士站可前往其他园区",
+   "未满16周岁游客须由16周岁以上成人陪同入园"
+  ],
+  "model": {
+   "type": "gate",
+   "w": 26,
+   "h": 12,
+   "color": 14698558
+  },
+  "tags": [
+   "南门",
+   "地铁",
+   "入口"
+  ]
+ },
+ {
+  "id": "p_gate_north",
+  "name": "欢乐世界北门",
+  "category": "gate",
+  "park": "paradise",
+  "zone": "北门广场",
+  "lat": 113.326992,
+  "lon": 23.005099,
+  "x": 921.4,
+  "z": -122.1,
+  "mx": 927.1210058047219,
+  "mz": -143.31017934768465,
+  "spawn": [
+   921.4,
+   -122.1
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "欢乐世界北门靠近长隆酒店、长隆国际大马戏和熊猫酒店方向。住在周边酒店或看完大马戏的游客可从这里进出。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "欢乐世界北门靠近长隆酒店、长隆国际大马戏和熊猫酒店方向。住在周边酒店或看完大马戏的游客可从这里进出。",
+  "url": "",
+  "openHours": "10:00–21:00",
+  "tips": [
+   "从熊猫酒店或长隆酒店步行前往北门较近",
+   "北门出去离大马戏剧场很近，适合衔接傍晚场演出"
+  ],
+  "model": {
+   "type": "gate",
+   "w": 24,
+   "h": 11,
+   "color": 14698558
+  },
+  "tags": [
+   "北门",
+   "入口"
+  ]
+ },
+ {
+  "id": "p_launch",
+  "name": "弹射过山车",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "朋克奇境",
+  "lat": 113.323772,
+  "lon": 23.003025,
+  "x": 591.4,
+  "z": 108.4,
+  "mx": 610.5,
+  "mz": 119.4,
+  "spawn": [
+   591.4,
+   108.4
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "弹射起步，冲上云霄！蒸汽朋克风主题区“朋克奇境”的王牌项目，强劲动力瞬间加速，带来呼啸而出的推背冲击。支持优先通行（快趣达）服务。",
+  "photos": [
+   {
+    "src": "assets/photos/p_launch_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/p_launch_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "欢迎来到充满蒸汽朋克机械美学的“朋克奇境”！中央这台是弹射过山车，零到极速的弹射起步只需一瞬间，身高要求1.3到1.95米、体重100公斤以下。同区还有超级海盗船、飓风飞椅和碰碰车，这几项今天都开放。朋克奇境的游乐设施不少支持优先通行服务，热门时段想少排队可以留意入口处的快趣达指引。",
+  "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/7607.html",
+  "narrationAudio": "assets/jimeng/narration/launch_coaster.mp3",
+  "height": "1.3–1.95米（体重≤100公斤；年龄小于10岁儿童需家长陪同）",
+  "minH": 1.3,
+  "maxH": 1.95,
+  "openHours": "10:00–21:00",
+  "priorityPass": true,
+  "thrill": 5,
+  "duration": "约30–60分钟（含排队）",
+  "tags": [
+   "刺激",
+   "过山车",
+   "朋克奇境",
+   "新项目",
+   "快趣达"
+  ],
+  "tips": [
+   "身高不足1.3米或超过1.95米不可乘坐",
+   "体重超过100公斤或不足10岁无成人陪同不可参玩",
+   "佩戴好压肩束缚，勿携带手机、自拍杆等易松脱物品",
+   "热门时段可使用付费“快趣达”优先通行"
+  ],
+  "model": {
+   "type": "launch_coaster",
+   "color": 16096779
+  }
+ },
+ {
+  "id": "p_pirate",
+  "name": "超级海盗船",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "朋克奇境",
+  "lat": 113.324309,
+  "lon": 23.002431,
+  "x": 646.5,
+  "z": 174.4,
+  "mx": 630.9,
+  "mz": 158.8,
+  "spawn": [
+   646.5,
+   174.4
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "狂风呼啸，巨浪翻涌，船身直逼天际！2025年全新投入运营的大型海盗船，摆幅与视觉特效全面升级。",
+  "photos": [
+   {
+    "src": "assets/photos/p_pirate_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/p_pirate_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "欢迎来到充满蒸汽朋克机械美学的“朋克奇境”！中央这台是弹射过山车，零到极速的弹射起步只需一瞬间，身高要求1.3到1.95米、体重100公斤以下。同区还有超级海盗船、飓风飞椅和碰碰车，这几项今天都开放。朋克奇境的游乐设施不少支持优先通行服务，热门时段想少排队可以留意入口处的快趣达指引。",
+  "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/7605.html",
+  "narrationAudio": "assets/jimeng/narration/launch_coaster.mp3",
+  "height": "1.1–1.9米，体重20–120公斤（6–8周岁或1.1–1.3米儿童需家长陪同）",
+  "minH": 1.1,
+  "maxH": 1.9,
+  "openHours": "10:00–21:00",
+  "priorityPass": true,
+  "thrill": 4,
+  "duration": "约20–40分钟",
+  "tags": [
+   "刺激",
+   "海盗船",
+   "新项目",
+   "朋克奇境",
+   "快趣达"
+  ],
+  "tips": [
+   "晕车晕船体质建议先玩温和项目热身",
+   "儿童需遵守陪同规则"
+  ],
+  "model": {
+   "type": "pirate_ship"
+  }
+ },
+ {
+  "id": "p_hurricane_chair",
+  "name": "飓风飞椅",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "朋克奇境",
+  "lat": 113.324658,
+  "lon": 23.002678,
+  "x": 682.2,
+  "z": 146.9,
+  "mx": 671.2,
+  "mz": 127.8,
+  "spawn": [
+   682.2,
+   146.9
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "你的尖叫，决定飞椅的轨迹！高大塔架带动座椅高速旋转并向外飞甩，在朋克奇境上空迎风翱翔。",
+  "photos": [
+   {
+    "src": "assets/photos/p_hurricane_chair_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/p_hurricane_chair_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "你的尖叫，决定飞椅的轨迹！高大塔架带动座椅高速旋转并向外飞甩，在朋克奇境上空迎风翱翔。",
+  "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/7603.html",
+  "height": "1.2–1.9米，体重20–100公斤（1.2–1.3米儿童需家长陪同）",
+  "minH": 1.2,
+  "maxH": 1.9,
+  "openHours": "09:30–21:00",
+  "priorityPass": true,
+  "thrill": 3,
+  "duration": "约20–30分钟",
+  "tags": [
+   "飞椅",
+   "亲子",
+   "朋克奇境"
+  ],
+  "model": {
+   "type": "swing_chair"
+  }
+ },
+ {
+  "id": "p_bumper",
+  "name": "碰碰车",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "朋克奇境",
+  "lat": 113.324833,
+  "lon": 23.002828,
+  "x": 700.2,
+  "z": 130.3,
+  "mx": 705.8880053458068,
+  "mz": 151.5737053123956,
+  "spawn": [
+   700.2,
+   130.3
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "这里不用驾照，无须遵守交通规则，你可开车横冲直撞！室内欢乐碰撞，适合全家一起上阵。",
+  "photos": [
+   {
+    "src": "assets/photos/p_bumper_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/p_bumper_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "这里不用驾照，无须遵守交通规则，你可开车横冲直撞！室内欢乐碰撞，适合全家一起上阵。",
+  "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/2342.html",
+  "height": "1.1米以上（1.1–1.4米儿童需家长陪同）",
+  "minH": 1.1,
+  "maxH": 99,
+  "openHours": "09:30–20:30",
+  "priorityPass": false,
+  "thrill": 2,
+  "duration": "约20–30分钟",
+  "tags": [
+   "亲子",
+   "室内",
+   "碰碰车",
+   "朋克奇境"
+  ],
+  "model": {
+   "type": "flat_ride_building",
+   "color": 2864035,
+   "roof": "齿轮圆顶"
+  }
+ },
+ {
+  "id": "p_circus_coaster",
+  "name": "马戏过山车",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "奇幻马戏村",
+  "lat": 113.327194,
+  "lon": 23.003882,
+  "x": 942.1,
+  "z": 13.1,
+  "mx": 917.9,
+  "mz": 27.1,
+  "spawn": [
+   942.1,
+   13.1
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "“逍遥搏击任飞翔，彩虹绘出真体验”——全新主题区奇幻马戏村的镇园招牌，彩虹色巨型轨道翻飞交错，带来上天入地的巅峰过山车体验。优先通道覆盖。",
+  "photos": [
+   {
+    "src": "assets/photos/p_circus_coaster_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/p_circus_coaster_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "您现在身处全新开放的奇幻马戏村！这台彩虹轨道交织的红色巨兽就是备受期待的“马戏过山车”，官方图鉴称它带来逍遥搏击任飞翔的巅峰体验，身高要求1.4到1.95米。旁边还有魔力秋千、星际战舰，以及奇幻舞台上的阿卡贝拉、飘雪音乐派对和马戏盛典等精彩演出。今天奇幻舞台的表演从下午一点半一直持续到晚上七点。",
+  "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/7897.html",
+  "narrationAudio": "assets/jimeng/narration/circus_coaster.mp3",
+  "height": "1.4–1.95米（未满12岁儿童须家长陪同；官网标注体重135公斤以下，另未满9周岁或65周岁以上人士不建议乘坐）",
+  "minH": 1.4,
+  "maxH": 1.95,
+  "openHours": "10:00–21:00",
+  "priorityPass": true,
+  "thrill": 5,
+  "duration": "约40–80分钟（含排队）",
+  "tags": [
+   "必玩",
+   "过山车",
+   "新项目",
+   "奇幻马戏村",
+   "快趣达"
+  ],
+  "tips": [
+   "全球过山车爱好者新宠，建议开园后优先打卡或购买快趣达",
+   "未满12周岁儿童须在成人陪同下乘坐",
+   "高血压、心脑血管/颈背疾病、孕妇等人士请勿乘坐"
+  ],
+  "model": {
+   "type": "circus_coaster"
+  }
+ },
+ {
+  "id": "p_magic_swing",
+  "name": "魔力秋千",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "奇幻马戏村",
+  "lat": 113.325742,
+  "lon": 23.003379,
+  "x": 793.3,
+  "z": 69.0,
+  "mx": 814.6,
+  "mz": 74.7,
+  "spawn": [
+   793.3,
+   69.0
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "一荡飞天的刺激与失重感！秋千座舱拉升至高空后大幅摆荡，仿佛在空中自由飞舞。",
+  "photos": [
+   {
+    "src": "assets/photos/p_magic_swing_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/p_magic_swing_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "一荡飞天的刺激与失重感！秋千座舱拉升至高空后大幅摆荡，仿佛在空中自由飞舞。",
+  "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/7604.html",
+  "height": "1.1–1.9米，体重20–90公斤（1.1–1.4米儿童需家长陪同）",
+  "minH": 1.1,
+  "maxH": 1.9,
+  "openHours": "09:30–21:00",
+  "thrill": 4,
+  "duration": "约20–40分钟",
+  "tags": [
+   "秋千",
+   "奇幻马戏村",
+   "新项目"
+  ],
+  "model": {
+   "type": "pendulum",
+   "scale": 0.65
+  }
+ },
+ {
+  "id": "p_starship",
+  "name": "星际战舰",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "奇幻马戏村",
+  "lat": 113.32655,
+  "lon": 23.004248,
+  "x": 876.1,
+  "z": -27.6,
+  "mx": 876.1,
+  "mz": -5.6,
+  "spawn": [
+   876.1,
+   -27.6
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "登舰，开启星际远征！2025年全新设备，战舰模拟飞行与动感旋转结合，下一秒冲破大气层。",
+  "photos": [
+   {
+    "src": "assets/photos/p_starship_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/p_starship_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "登舰，开启星际远征！2025年全新设备，战舰模拟飞行与动感旋转结合，下一秒冲破大气层。",
+  "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/7606.html",
+  "height": "1.1–1.9米，体重20–100公斤（6–8周岁或1.1–1.3米儿童需家长陪同）",
+  "minH": 1.1,
+  "maxH": 1.9,
+  "openHours": "10:00–21:00",
+  "thrill": 4,
+  "duration": "约20–40分钟",
+  "tags": [
+   "新项目",
+   "动感",
+   "奇幻马戏村"
+  ],
+  "model": {
+   "type": "flat_ride_building",
+   "color": 3359061,
+   "roof": "科幻飞碟"
+  }
+ },
+ {
+  "id": "p_circus_stage",
+  "name": "奇幻舞台（奇幻马戏村）",
+  "category": "show",
+  "park": "paradise",
+  "zone": "奇幻马戏村",
+  "lat": 113.325659,
+  "lon": 23.003402,
+  "x": 784.8,
+  "z": 66.5,
+  "mx": 806.0859526641186,
+  "mz": 72.15649529273983,
+  "spawn": [
+   784.8,
+   66.5
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "奇幻马戏村的露天演艺核心，从午后到夜晚轮番上演无伴奏合唱、飘雪音乐派对与奇幻马戏盛典，冬季圣诞氛围拉满。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_circus.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "奇幻马戏村的露天演艺核心，从午后到夜晚轮番上演无伴奏合唱、飘雪音乐派对与奇幻马戏盛典，冬季圣诞氛围拉满。",
+  "url": "",
+  "openHours": "今日演出：13:30 / 14:55 / 16:25（阿卡贝拉）；18:00（飘雪音乐派对）；19:00（马戏盛典）；19:25（廿四味女团—马戏星信使）；19:45（独宠你—WAVE少年团）",
+  "showTimes": [
+   "13:30 阿卡贝拉",
+   "14:55 阿卡贝拉",
+   "16:25 阿卡贝拉",
+   "18:00 飘雪音乐派对",
+   "19:00 马戏盛典",
+   "19:25 廿四味女团—马戏星信使",
+   "19:45 独宠你—WAVE少年团"
+  ],
+  "tips": [
+   "飘雪音乐派对和马戏盛典是晚间重头戏",
+   "露天演出遇恶劣天气可能调整，请以现场广播为准"
+  ],
+  "tags": [
+   "演出",
+   "夜间",
+   "圣诞",
+   "奇幻马戏村"
+  ],
+  "model": {
+   "type": "circus_stage"
+  }
+ },
+ {
+  "id": "p_circus_parade_sq",
+  "name": "马戏广场（冬季小巡游）",
+  "category": "show",
+  "park": "paradise",
+  "zone": "奇幻马戏村",
+  "lat": 113.32592,
+  "lon": 23.003342,
+  "x": 811.5,
+  "z": 73.1,
+  "mx": 790.208038202798,
+  "mz": 67.41309317379185,
+  "spawn": [
+   811.5,
+   73.1
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "奇幻马戏村门户广场，午后有充满童趣的马戏冬季小巡游，与马戏精灵近距离互动合影。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_circus.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "奇幻马戏村门户广场，午后有充满童趣的马戏冬季小巡游，与马戏精灵近距离互动合影。",
+  "url": "",
+  "openHours": "今日演出：13:10（马戏冬季小巡游）",
+  "showTimes": [
+   "13:10 马戏冬季小巡游"
+  ],
+  "tags": [
+   "巡游",
+   "互动",
+   "亲子"
+  ],
+  "model": {
+   "type": "plaza_decor"
+  }
+ },
+ {
+  "id": "p_weird_circus",
+  "name": "诡异马戏团",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "奇幻马戏村",
+  "lat": 113.325348,
+  "lon": 23.00399,
+  "x": 752.9,
+  "z": 1.1,
+  "mx": 768.5,
+  "mz": 16.7,
+  "spawn": [
+   752.9,
+   1.1
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "沉浸式暗黑马戏主题体验馆，光影与机关交织，胆大的朋友可以来挑战胆量。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "沉浸式暗黑马戏主题体验馆，光影与机关交织，胆大的朋友可以来挑战胆量。",
+  "url": "",
+  "height": "1米以上（4–8周岁儿童需家长陪同）",
+  "minH": 1.0,
+  "maxH": 99,
+  "openHours": "11:00–19:00",
+  "thrill": 3,
+  "duration": "约15–20分钟",
+  "tags": [
+   "鬼屋",
+   "室内",
+   "惊悚"
+  ],
+  "model": {
+   "type": "flat_ride_building",
+   "color": 5774471,
+   "roof": "尖顶帐篷"
+  }
+ },
+ {
+  "id": "p_rocket",
+  "name": "火箭过山车",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "尖叫地带",
+  "lat": 113.325834,
+  "lon": 23.00192,
+  "x": 802.7,
+  "z": 231.1,
+  "mx": 829.7,
+  "mz": 223.9,
+  "spawn": [
+   802.7,
+   231.1
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "三重激爽劲mix：垂直跌落、倒挂俯冲、高速回旋！红白相间的巨型轨道极具视觉冲击力，一次性集齐三种过山车经典刺激元素，是尖叫地带的人气王。",
+  "photos": [
+   {
+    "src": "assets/photos/p_rocket_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/p_rocket_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "眼前这台红白配色的巨型设备就是尖叫地带的招牌——火箭过山车！它能一次性带给您垂直跌落、倒挂俯冲和高速回旋三重刺激，全程推背感拉满。参玩身高需达到1.4米且不超过1.95米，体重135公斤以下。今天开放到21点。提醒：身高不足的小朋友可以由家长陪同去隔壁看表演或玩桑巴气球。",
+  "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/2358.html",
+  "narrationAudio": "assets/jimeng/narration/rocket_coaster.mp3",
+  "height": "1.4–1.95米（体重135公斤以下）",
+  "minH": 1.4,
+  "maxH": 1.95,
+  "openHours": "11:00–21:00",
+  "priorityPass": true,
+  "thrill": 5,
+  "duration": "约40–70分钟（含排队）",
+  "tags": [
+   "必玩",
+   "过山车",
+   "刺激",
+   "尖叫地带",
+   "快趣达"
+  ],
+  "tips": [
+   "垂直跌落瞬间推背感极强，务必确认压肩扣紧",
+   "不建议饭后立即乘坐",
+   "配带儿童可请一位家长陪同游玩或使用轮换照看"
+  ],
+  "model": {
+   "type": "rocket_coaster"
+  }
+ },
+ {
+  "id": "p_speed_jump",
+  "name": "极速跳跃",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "尖叫地带",
+  "lat": 113.326376,
+  "lon": 23.001677,
+  "x": 858.3,
+  "z": 258.2,
+  "mx": 877.3435023090492,
+  "mz": 247.22119893278497,
+  "spawn": [
+   858.3,
+   258.2
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "体验极速之旅，让心自由飞！连续跳跃弹射带来阵阵失重快感。",
+  "photos": [
+   {
+    "src": "assets/photos/p_speed_jump_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/p_speed_jump_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "体验极速之旅，让心自由飞！连续跳跃弹射带来阵阵失重快感。",
+  "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/2357.html",
+  "height": "1.1米以上（1.1–1.4米儿童需家长陪同）",
+  "minH": 1.1,
+  "maxH": 99,
+  "openHours": "11:00–20:00",
+  "thrill": 3,
+  "duration": "约20分钟",
+  "tags": [
+   "跳跃",
+   "尖叫地带"
+  ],
+  "model": {
+   "type": "drop_small"
+  }
+ },
+ {
+  "id": "p_samba_balloon",
+  "name": "桑巴气球",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "尖叫地带",
+  "lat": 113.326243,
+  "lon": 23.001622,
+  "x": 844.6,
+  "z": 264.3,
+  "mx": 855.6,
+  "mz": 283.4,
+  "spawn": [
+   844.6,
+   264.3
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "乘坐漂亮气球，仿佛在充满热情的南美大地上跳着动人的桑巴舞。旋转与自转结合，温和又欢快。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "乘坐漂亮气球，仿佛在充满热情的南美大地上跳着动人的桑巴舞。旋转与自转结合，温和又欢快。",
+  "url": "",
+  "height": "1.05米以上（1.05–1.2米儿童需家长陪同）",
+  "minH": 1.05,
+  "maxH": 99,
+  "openHours": "11:00–20:00",
+  "thrill": 2,
+  "duration": "约15–25分钟",
+  "tags": [
+   "亲子",
+   "温和",
+   "尖叫地带"
+  ],
+  "model": {
+   "type": "balloon_ride"
+  }
+ },
+ {
+  "id": "p_star_theatre",
+  "name": "巨星剧场",
+  "category": "show",
+  "park": "paradise",
+  "zone": "尖叫地带",
+  "lat": 113.326705,
+  "lon": 23.001963,
+  "x": 892.0,
+  "z": 226.4,
+  "mx": 903.0103561265845,
+  "mz": 207.31040786410279,
+  "spawn": [
+   892.0,
+   226.4
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "尖叫地带主力剧场，上演青春动感的《极潮派》极限运动与街舞融合秀，感受年轻热血的潮流能量。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "尖叫地带主力剧场，上演青春动感的《极潮派》极限运动与街舞融合秀，感受年轻热血的潮流能量。",
+  "url": "",
+  "openHours": "今日演出：13:00 / 16:30（《极潮派》）",
+  "showTimes": [
+   "13:00 极潮派",
+   "16:30 极潮派"
+  ],
+  "tags": [
+   "演出",
+   "剧场",
+   "室内"
+  ],
+  "model": {
+   "type": "theatre",
+   "color": 2450411
+  }
+ },
+ {
+  "id": "p_super_rapids",
+  "name": "超级激流",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "欢乐嘉年华",
+  "lat": 113.323441,
+  "lon": 23.001116,
+  "x": 557.5,
+  "z": 320.5,
+  "mx": 579.5,
+  "mz": 320.5,
+  "spawn": [
+   557.5,
+   320.5
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "2025年12月21日全新启幕的明星项目！乘艇攀升后从高处一冲而下，劈开巨浪激起漫天水花，一冲而下的刺激与乘风破浪的快乐双重叠加。支持优先通行。",
+  "photos": [
+   {
+    "src": "assets/photos/p_super_rapids_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/p_super_rapids_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "这是2025年12月全新开放的玩水项目——超级激流！登艇后沿着高空水道攀升，随后一冲而下激起巨大水花，乘风波浪的快乐莫过于此。身高要求1.2到1.95米，年龄在8到60周岁之间，体重不超过100公斤，1.2至1.4米的儿童需要家长陪同。特别提醒：想玩不湿身，记得在排队区提前备好雨衣哦！",
+  "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/7717.html",
+  "narrationAudio": "assets/jimeng/narration/super_rapids.mp3",
+  "height": "1.2–1.95米（体重≤100公斤，8–60周岁；1.2–1.4米儿童需家长陪同）",
+  "minH": 1.2,
+  "maxH": 1.95,
+  "openHours": "10:30–21:00",
+  "priorityPass": true,
+  "thrill": 4,
+  "duration": "约30–60分钟",
+  "tags": [
+   "必玩",
+   "新项目",
+   "水上",
+   "激流",
+   "快趣达"
+  ],
+  "tips": [
+   "会溅湿衣物，建议在排队区购买雨衣（注意保管手机）",
+   "冬季游玩注意防风保暖，湿身后及时更换",
+   "8–60周岁、体重≤100公斤方可参玩"
+  ],
+  "model": {
+   "type": "log_flume"
+  }
+ },
+ {
+  "id": "p_carousel",
+  "name": "梦幻转马",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "欢乐嘉年华",
+  "lat": 113.324536,
+  "lon": 23.00165,
+  "x": 669.7,
+  "z": 261.2,
+  "mx": 691.7,
+  "mz": 261.2,
+  "spawn": [
+   669.7,
+   261.2
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "骑上木马，进入浪漫神奇的童话世界！双层华丽旋转木马是乐园公认的最出片打卡点之一，夜晚灯光亮起尤其梦幻。",
+  "photos": [
+   {
+    "src": "assets/photos/p_carousel_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/p_carousel_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "骑上木马，进入浪漫神奇的童话世界！双层华丽旋转木马是乐园公认的最出片打卡点之一，夜晚灯光亮起尤其梦幻。",
+  "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/2365.html",
+  "height": "0.7米以上（0.7–1.1米儿童需家长陪同）",
+  "minH": 0.7,
+  "maxH": 99,
+  "openHours": "10:00–21:00",
+  "priorityPass": true,
+  "thrill": 1,
+  "duration": "约15–25分钟",
+  "tags": [
+   "必打卡",
+   "拍照",
+   "亲子",
+   "浪漫",
+   "情侣",
+   "快趣达"
+  ],
+  "tips": [
+   "傍晚亮灯后拍照最有童话感",
+   "热门时段排队较长，可错峰在巡游时前来"
+  ],
+  "model": {
+   "type": "carousel"
+  }
+ },
+ {
+  "id": "p_ferris",
+  "name": "欢乐摩天轮",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "欢乐嘉年华",
+  "lat": 113.324797,
+  "lon": 23.00111,
+  "x": 696.5,
+  "z": 321.2,
+  "mx": 712.1,
+  "mz": 305.6,
+  "spawn": [
+   696.5,
+   321.2
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "在空中转悠，充满了欢乐与童真。登上缤纷座舱缓缓升空，俯瞰欢乐世界全景与远处城市天际线。",
+  "photos": [
+   {
+    "src": "assets/photos/p_ferris_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/p_ferris_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "在空中转悠，充满了欢乐与童真。登上缤纷座舱缓缓升空，俯瞰欢乐世界全景与远处城市天际线。",
+  "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/2341.html",
+  "height": "0.9米以上（0.9–1.1米儿童需家长陪同）",
+  "minH": 0.9,
+  "maxH": 99,
+  "openHours": "10:00–20:00",
+  "thrill": 1,
+  "duration": "约20–30分钟",
+  "tags": [
+   "摩天轮",
+   "拍照",
+   "亲子",
+   "情侣"
+  ],
+  "model": {
+   "type": "ferris_wheel"
+  }
+ },
+ {
+  "id": "p_swing_pendulum",
+  "name": "超级大摆锤",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "欢乐嘉年华",
+  "lat": 113.32386,
+  "lon": 23.000361,
+  "x": 600.5,
+  "z": 404.4,
+  "mx": 600.5,
+  "mz": 382.4,
+  "spawn": [
+   600.5,
+   404.4
+  ],
+  "status": "paused_today",
+  "statusLabel": "今日暂停",
+  "approx": false,
+  "description": "大型机动游乐设施，天旋地转之间体验欢乐风暴，挑战心理承受极限。注意：根据今日（2026年12月26日）官方营运公告，超级大摆锤全天暂停开放！",
+  "photos": [
+   {
+    "src": "assets/photos/p_swing_pendulum_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/p_swing_pendulum_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "大型机动游乐设施，天旋地转之间体验欢乐风暴，挑战心理承受极限。注意：根据今日（2026年12月26日）官方营运公告，超级大摆锤全天暂停开放！",
+  "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/2354.html",
+  "height": "1.4–1.95米",
+  "minH": 1.4,
+  "maxH": 1.95,
+  "openHours": "今日全天暂停开放（2026.12.26官方公告）",
+  "priorityPass": true,
+  "thrill": 5,
+  "duration": "恢复后约30–60分钟",
+  "tags": [
+   "暂停开放",
+   "刺激",
+   "大摆锤"
+  ],
+  "tips": [
+   "今日官方公告全天暂停，请勿跑空",
+   "可改玩旁边的火箭过山车、马戏过山车或弹射过山车"
+  ],
+  "model": {
+   "type": "pendulum"
+  }
+ },
+ {
+  "id": "p_drop_tower",
+  "name": "自由落体",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "欢乐嘉年华",
+  "lat": 113.325036,
+  "lon": 23.001013,
+  "x": 721.0,
+  "z": 331.9,
+  "mx": 732.0,
+  "mz": 351.0,
+  "spawn": [
+   721.0,
+   331.9
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "不受任何阻力，体验瞬间失重的感觉！高耸入云的跳楼机缓缓升至顶端，俯瞰全园后突然释放，心跳瞬间飙升。",
+  "photos": [
+   {
+    "src": "assets/photos/p_drop_tower_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/p_drop_tower_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "不受任何阻力，体验瞬间失重的感觉！高耸入云的跳楼机缓缓升至顶端，俯瞰全园后突然释放，心跳瞬间飙升。",
+  "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/2353.html",
+  "height": "1.4–1.9米",
+  "minH": 1.4,
+  "maxH": 1.9,
+  "openHours": "10:30–21:00",
+  "priorityPass": true,
+  "thrill": 5,
+  "duration": "约20–40分钟",
+  "tags": [
+   "刺激",
+   "跳楼机",
+   "失重",
+   "快趣达"
+  ],
+  "model": {
+   "type": "drop_tower"
+  }
+ },
+ {
+  "id": "p_happy_jump",
+  "name": "欢乐跳跳",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "欢乐嘉年华",
+  "lat": 113.324536,
+  "lon": 23.000824,
+  "x": 669.7,
+  "z": 353.0,
+  "mx": 645.5,
+  "mz": 339.0,
+  "spawn": [
+   669.7,
+   353.0
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "极具动感体验的亲子互动弹跳设施，也是自由落体的温和入门版。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "极具动感体验的亲子互动弹跳设施，也是自由落体的温和入门版。",
+  "url": "",
+  "height": "1.2–1.95米",
+  "minH": 1.2,
+  "maxH": 1.95,
+  "openHours": "10:00–21:00",
+  "thrill": 2,
+  "duration": "约10–20分钟",
+  "tags": [
+   "亲子",
+   "儿童",
+   "欢乐嘉年华"
+  ],
+  "model": {
+   "type": "kiddie_ride",
+   "color": 3718648
+  }
+ },
+ {
+  "id": "p_rock_car",
+  "name": "霹雳转车",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "欢乐嘉年华",
+  "lat": 113.325242,
+  "lon": 23.001369,
+  "x": 742.1,
+  "z": 292.4,
+  "mx": 763.4,
+  "mz": 286.7,
+  "spawn": [
+   742.1,
+   292.4
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "坐上霹雳转车，开展你的漂移之旅！",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "坐上霹雳转车，开展你的漂移之旅！",
+  "url": "",
+  "height": "1.2米以上",
+  "minH": 1.2,
+  "maxH": 99,
+  "openHours": "10:30–20:00",
+  "thrill": 2,
+  "duration": "约10–20分钟",
+  "tags": [
+   "亲子",
+   "儿童",
+   "欢乐嘉年华"
+  ],
+  "model": {
+   "type": "kiddie_ride",
+   "color": 16739179
+  }
+ },
+ {
+  "id": "p_fly_wheel",
+  "name": "飞天魔轮",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "欢乐嘉年华",
+  "lat": 113.324608,
+  "lon": 23.000669,
+  "x": 677.1,
+  "z": 370.2,
+  "mx": 655.8,
+  "mz": 364.5,
+  "spawn": [
+   677.1,
+   370.2
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "体验战斗机空中360°旋转的快感。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "体验战斗机空中360°旋转的快感。",
+  "url": "",
+  "height": "1.4–1.95米",
+  "minH": 1.4,
+  "maxH": 1.95,
+  "openHours": "10:30–21:00",
+  "thrill": 2,
+  "duration": "约10–20分钟",
+  "tags": [
+   "亲子",
+   "儿童",
+   "欢乐嘉年华"
+  ],
+  "model": {
+   "type": "kiddie_ride",
+   "color": 3718648
+  }
+ },
+ {
+  "id": "p_swing_house",
+  "name": "摇摆屋",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "欢乐嘉年华",
+  "lat": 113.324758,
+  "lon": 23.000999,
+  "x": 692.5,
+  "z": 333.5,
+  "mx": 671.2,
+  "mz": 327.8,
+  "spawn": [
+   692.5,
+   333.5
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "让我们尽情摇摆，在空中快乐、放松。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "让我们尽情摇摆，在空中快乐、放松。",
+  "url": "",
+  "height": "0.9米以上（0.9–1.1米儿童需家长陪同）",
+  "minH": 0.9,
+  "maxH": 99,
+  "openHours": "10:30–21:00",
+  "thrill": 1,
+  "duration": "约10–20分钟",
+  "tags": [
+   "亲子",
+   "儿童",
+   "欢乐嘉年华"
+  ],
+  "model": {
+   "type": "kiddie_ride",
+   "color": 3718648
+  }
+ },
+ {
+  "id": "p_glide_wing",
+  "name": "滑翔飞翼",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "欢乐嘉年华",
+  "lat": 113.323764,
+  "lon": 23.001446,
+  "x": 590.6,
+  "z": 283.8,
+  "mx": 614.8,
+  "mz": 297.8,
+  "spawn": [
+   590.6,
+   283.8
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "驾驭奇妙飞翼，一起空中漫步！家长可与孩子协力踩动踏板飞向高空。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "驾驭奇妙飞翼，一起空中漫步！家长可与孩子协力踩动踏板飞向高空。",
+  "url": "",
+  "height": "1米以上（1–1.2米儿童需家长陪同）",
+  "minH": 1.0,
+  "maxH": 99,
+  "openHours": "10:30–21:00",
+  "thrill": 1,
+  "duration": "约10–20分钟",
+  "tags": [
+   "亲子",
+   "儿童",
+   "欢乐嘉年华"
+  ],
+  "model": {
+   "type": "kiddie_ride",
+   "color": 3718648
+  }
+ },
+ {
+  "id": "p_wonder_fleet",
+  "name": "奇妙车队",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "欢乐嘉年华",
+  "lat": 113.324957,
+  "lon": 23.001022,
+  "x": 712.9,
+  "z": 331.0,
+  "mx": 701.9,
+  "mz": 350.1,
+  "spawn": [
+   712.9,
+   331.0
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "开着小拖头卡车，在丛林中游历猎奇。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "开着小拖头卡车，在丛林中游历猎奇。",
+  "url": "",
+  "height": "0.9米以上",
+  "minH": 0.9,
+  "maxH": 99,
+  "openHours": "10:30–20:00",
+  "thrill": 1,
+  "duration": "约10–20分钟",
+  "tags": [
+   "亲子",
+   "儿童",
+   "欢乐嘉年华"
+  ],
+  "model": {
+   "type": "kiddie_ride",
+   "color": 16739179
+  }
+ },
+ {
+  "id": "p_candy_defense",
+  "name": "糖果保卫战",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "欢乐嘉年华",
+  "lat": 113.325252,
+  "lon": 23.001891,
+  "x": 743.1,
+  "z": 234.4,
+  "mx": 727.5,
+  "mz": 250.0,
+  "spawn": [
+   743.1,
+   234.4
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "缤纷糖果主题射击互动游乐，亲子一起组队闯关。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "缤纷糖果主题射击互动游乐，亲子一起组队闯关。",
+  "url": "",
+  "height": "1米以上",
+  "minH": 1.0,
+  "maxH": 99,
+  "openHours": "11:00–20:00",
+  "thrill": 1,
+  "duration": "约10–20分钟",
+  "tags": [
+   "亲子",
+   "儿童",
+   "欢乐嘉年华"
+  ],
+  "model": {
+   "type": "kiddie_ride",
+   "color": 16739179
+  }
+ },
+ {
+  "id": "p_fly_tiger",
+  "name": "飞虎队",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "欢乐嘉年华",
+  "lat": 113.325086,
+  "lon": 23.001499,
+  "x": 726.1,
+  "z": 277.9,
+  "mx": 707.0,
+  "mz": 288.9,
+  "spawn": [
+   726.1,
+   277.9
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "加入小小飞虎队，赶快登机出发！",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "加入小小飞虎队，赶快登机出发！",
+  "url": "",
+  "height": "0.9米以上",
+  "minH": 0.9,
+  "maxH": 99,
+  "openHours": "10:00–20:30",
+  "thrill": 1,
+  "duration": "约10–20分钟",
+  "tags": [
+   "亲子",
+   "儿童",
+   "欢乐嘉年华"
+  ],
+  "model": {
+   "type": "kiddie_ride",
+   "color": 3718648
+  }
+ },
+ {
+  "id": "p_air_police",
+  "name": "空中警察",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "欢乐嘉年华",
+  "lat": 113.325464,
+  "lon": 23.001049,
+  "x": 764.8,
+  "z": 328.0,
+  "mx": 783.9,
+  "mz": 339.0,
+  "spawn": [
+   764.8,
+   328.0
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "在空中巡逻，做一名神气的小警察。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "在空中巡逻，做一名神气的小警察。",
+  "url": "",
+  "height": "1.05米以上",
+  "minH": 1.05,
+  "maxH": 99,
+  "openHours": "10:00–20:30",
+  "thrill": 2,
+  "duration": "约10–20分钟",
+  "tags": [
+   "亲子",
+   "儿童",
+   "欢乐嘉年华"
+  ],
+  "model": {
+   "type": "kiddie_ride",
+   "color": 3718648
+  }
+ },
+ {
+  "id": "p_little_chair",
+  "name": "小飞椅",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "欢乐嘉年华",
+  "lat": 113.325294,
+  "lon": 23.001342,
+  "x": 747.4,
+  "z": 295.4,
+  "mx": 753.1,
+  "mz": 316.7,
+  "spawn": [
+   747.4,
+   295.4
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "享受飞翔的快乐！儿童专属旋转小飞椅。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "享受飞翔的快乐！儿童专属旋转小飞椅。",
+  "url": "",
+  "height": "0.9–1.2米（专为小朋友设计的身高段）",
+  "minH": 0.9,
+  "maxH": 1.2,
+  "openHours": "09:30–21:00",
+  "thrill": 1,
+  "duration": "约10–20分钟",
+  "tags": [
+   "亲子",
+   "儿童",
+   "欢乐嘉年华"
+  ],
+  "model": {
+   "type": "kiddie_ride",
+   "color": 16739179
+  }
+ },
+ {
+  "id": "p_mini_plane",
+  "name": "迷你飞行器",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "欢乐嘉年华",
+  "lat": 113.32465,
+  "lon": 23.000452,
+  "x": 681.4,
+  "z": 394.3,
+  "mx": 681.4,
+  "mz": 372.3,
+  "spawn": [
+   681.4,
+   394.3
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "坐着神奇的小飞机，在空中翱翔。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "坐着神奇的小飞机，在空中翱翔。",
+  "url": "",
+  "height": "0.9–1.4米",
+  "minH": 0.9,
+  "maxH": 1.4,
+  "openHours": "09:30–21:00",
+  "thrill": 1,
+  "duration": "约10–20分钟",
+  "tags": [
+   "亲子",
+   "儿童",
+   "欢乐嘉年华"
+  ],
+  "model": {
+   "type": "kiddie_ride",
+   "color": 16739179
+  }
+ },
+ {
+  "id": "p_mini_pirate",
+  "name": "迷你海盗船",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "欢乐嘉年华",
+  "lat": 113.324794,
+  "lon": 23.001008,
+  "x": 696.2,
+  "z": 332.5,
+  "mx": 701.9,
+  "mz": 311.2,
+  "spawn": [
+   696.2,
+   332.5
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "外面坐上豪华的战舰，乘风破浪（儿童温和版）。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "外面坐上豪华的战舰，乘风破浪（儿童温和版）。",
+  "url": "",
+  "height": "0.9米以上",
+  "minH": 0.9,
+  "maxH": 99,
+  "openHours": "09:30–21:00",
+  "thrill": 1,
+  "duration": "约10–20分钟",
+  "tags": [
+   "亲子",
+   "儿童",
+   "欢乐嘉年华"
+  ],
+  "model": {
+   "type": "kiddie_ride",
+   "color": 3718648
+  }
+ },
+ {
+  "id": "p_little_horse",
+  "name": "旋转小木马",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "欢乐嘉年华",
+  "lat": 113.324937,
+  "lon": 23.001599,
+  "x": 710.8,
+  "z": 266.8,
+  "mx": 691.7,
+  "mz": 277.8,
+  "spawn": [
+   710.8,
+   266.8
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "骑上可爱的木马，进入童话世界。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "骑上可爱的木马，进入童话世界。",
+  "url": "",
+  "height": "1.05米以上",
+  "minH": 1.05,
+  "maxH": 99,
+  "openHours": "09:30–21:00",
+  "thrill": 2,
+  "duration": "约10–20分钟",
+  "tags": [
+   "亲子",
+   "儿童",
+   "欢乐嘉年华"
+  ],
+  "model": {
+   "type": "kiddie_ride",
+   "color": 16739179
+  }
+ },
+ {
+  "id": "p_pegasus",
+  "name": "飞马家庭过山车",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "丛林探险",
+  "lat": 113.322346,
+  "lon": 23.001229,
+  "x": 445.3,
+  "z": 308.0,
+  "mx": 459.3,
+  "mz": 332.2,
+  "spawn": [
+   445.3,
+   308.0
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "充满欢乐及尖叫，特别适合1米以上儿童及从未乘坐过山车的新手玩家！轨道穿梭在绿野之间，刺激度友好。支持优先通行。",
+  "photos": [
+   {
+    "src": "assets/photos/p_pegasus_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/p_pegasus_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "充满欢乐及尖叫，特别适合1米以上儿童及从未乘坐过山车的新手玩家！轨道穿梭在绿野之间，刺激度友好。支持优先通行。",
+  "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/2356.html",
+  "height": "1米以上（1–1.3米儿童需家长陪同）",
+  "minH": 1.0,
+  "maxH": 99,
+  "openHours": "10:00–21:00",
+  "priorityPass": true,
+  "thrill": 3,
+  "duration": "约30–45分钟",
+  "tags": [
+   "亲子过山车",
+   "新手友好",
+   "丛林探险",
+   "快趣达"
+  ],
+  "model": {
+   "type": "family_coaster"
+  }
+ },
+ {
+  "id": "p_stellar_war",
+  "name": "星际决战",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "丛林探险",
+  "lat": 113.322763,
+  "lon": 23.001603,
+  "x": 488.1,
+  "z": 266.4,
+  "mx": 468.3,
+  "mz": 246.6,
+  "spawn": [
+   488.1,
+   266.4
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "好莱坞视觉团队打造未来世界，全球原创360°超大不规则环形矩阵荧幕！星际飞船已经出航，开启沉浸式宇宙冒险模式。",
+  "photos": [
+   {
+    "src": "assets/photos/p_stellar_war_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/p_stellar_war_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "好莱坞视觉团队打造未来世界，全球原创360°超大不规则环形矩阵荧幕！星际飞船已经出航，开启沉浸式宇宙冒险模式。",
+  "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/2376.html",
+  "height": "手抱婴儿除外（无身高硬门槛，幼儿需能独立乘坐座椅）",
+  "minH": 0,
+  "maxH": 99,
+  "openHours": "11:00–20:45（每15分钟一场）",
+  "priorityPass": true,
+  "thrill": 3,
+  "duration": "约20–30分钟（按场次）",
+  "tags": [
+   "室内",
+   "4D影院",
+   "星际",
+   "避雨",
+   "快趣达"
+  ],
+  "showTimes": [
+   "11:00–20:45 每15分钟一场"
+  ],
+  "model": {
+   "type": "theatre",
+   "color": 1981066
+  }
+ },
+ {
+  "id": "p_4d_cinema",
+  "name": "四维影院",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "丛林探险",
+  "lat": 113.323494,
+  "lon": 23.001993,
+  "x": 563.0,
+  "z": 223.0,
+  "mx": 563.0,
+  "mz": 201.0,
+  "spawn": [
+   563.0,
+   223.0
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "视觉盛宴，极致4D观影体验！配合动感座椅、风雾与特效，适合午后歇脚避暑避雨。",
+  "photos": [
+   {
+    "src": "assets/photos/p_4d_cinema_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/p_4d_cinema_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "视觉盛宴，极致4D观影体验！配合动感座椅、风雾与特效，适合午后歇脚避暑避雨。",
+  "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/2359.html",
+  "height": "手抱婴儿除外",
+  "minH": 0,
+  "maxH": 99,
+  "openHours": "11:30–20:30（每30分钟一场）",
+  "priorityPass": false,
+  "thrill": 2,
+  "duration": "约20–30分钟（每半小时一场）",
+  "tags": [
+   "室内",
+   "4D",
+   "避雨",
+   "亲子"
+  ],
+  "showTimes": [
+   "11:30–20:30 每30分钟一场"
+  ],
+  "model": {
+   "type": "theatre",
+   "color": 1013358
+  }
+ },
+ {
+  "id": "p_bounce_car",
+  "name": "蹦跳车",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "丛林探险",
+  "lat": 113.322736,
+  "lon": 23.001549,
+  "x": 485.3,
+  "z": 272.4,
+  "mx": 466.2,
+  "mz": 283.4,
+  "spawn": [
+   485.3,
+   272.4
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "坐着跳跃不定的战车，仿佛在崎岖不平的战场上奔驰。",
+  "photos": [
+   {
+    "src": "assets/photos/p_bounce_car_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/p_bounce_car_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "坐着跳跃不定的战车，仿佛在崎岖不平的战场上奔驰。",
+  "url": "https://www.chimelong.com/gz/chimelongparadise/exhibition/2361.html",
+  "height": "0.9米以上（1–1.2米儿童需家长陪同）",
+  "minH": 0.9,
+  "maxH": 99,
+  "openHours": "11:00–19:00",
+  "thrill": 2,
+  "duration": "约15–20分钟",
+  "tags": [
+   "亲子",
+   "丛林探险"
+  ],
+  "model": {
+   "type": "kiddie_ride",
+   "color": 8702998
+  }
+ },
+ {
+  "id": "p_lanruo",
+  "name": "梦回兰若",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "丛林探险",
+  "lat": 113.322813,
+  "lon": 23.001621,
+  "x": 493.2,
+  "z": 264.4,
+  "mx": 512.3,
+  "mz": 253.4,
+  "spawn": [
+   493.2,
+   264.4
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "踏入荒寺，倩影幽魂徘徊。小倩低语，树妖逼近……中式志怪沉浸式惊悚体验馆，胆小慎入！",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "踏入荒寺，倩影幽魂徘徊。小倩低语，树妖逼近……中式志怪沉浸式惊悚体验馆，胆小慎入！",
+  "url": "",
+  "height": "1米以上（1–1.2米儿童需家长陪同）",
+  "minH": 1.0,
+  "maxH": 99,
+  "openHours": "11:00–21:00",
+  "thrill": 3,
+  "duration": "约15–20分钟",
+  "tags": [
+   "鬼屋",
+   "惊悚",
+   "室内",
+   "丛林探险"
+  ],
+  "model": {
+   "type": "haunted_house"
+  }
+ },
+ {
+  "id": "p_stunt_theatre",
+  "name": "特技剧场",
+  "category": "show",
+  "park": "paradise",
+  "zone": "丛林探险",
+  "lat": 113.321183,
+  "lon": 23.000605,
+  "x": 326.2,
+  "z": 377.3,
+  "mx": 304.2,
+  "mz": 377.3,
+  "spawn": [
+   326.2,
+   377.3
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "丛林探险的大型特技表演场，今日上演惊险大片级实景特技《异世风暴》，飞车、爆破与打斗场面震撼。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "丛林探险的大型特技表演场，今日上演惊险大片级实景特技《异世风暴》，飞车、爆破与打斗场面震撼。",
+  "url": "",
+  "openHours": "今日演出：14:15 / 18:00（《异世风暴》）",
+  "showTimes": [
+   "14:15 异世风暴",
+   "18:00 异世风暴"
+  ],
+  "tags": [
+   "演出",
+   "特技",
+   "剧场"
+  ],
+  "model": {
+   "type": "theatre",
+   "color": 9584654
+  }
+ },
+ {
+  "id": "p_central_stage",
+  "name": "中央演艺广场",
+  "category": "show",
+  "park": "paradise",
+  "zone": "中心广场",
+  "lat": 113.325018,
+  "lon": 23.00215,
+  "x": 719.1,
+  "z": 205.6,
+  "mx": 734.6899999999999,
+  "mz": 221.1699999999999,
+  "spawn": [
+   719.1,
+   205.6
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "欢乐世界中心演艺广场，是日间《幻世界嘉年华大巡游》（15:15）与夜间《超级动物机甲大巡游》（20:00）观赏氛围最热烈的核心区域之一。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "欢乐世界中心演艺广场，是日间《幻世界嘉年华大巡游》（15:15）与夜间《超级动物机甲大巡游》（20:00）观赏氛围最热烈的核心区域之一。",
+  "url": "",
+  "openHours": "巡游路线节点（今日 15:15 幻世界嘉年华大巡游、20:00 超级动物机甲大巡游途经巡游路段）",
+  "showTimes": [
+   "15:15 幻世界嘉年华大巡游（巡游路段）",
+   "20:00 超级动物机甲大巡游（巡游路段）"
+  ],
+  "tags": [
+   "巡游",
+   "打卡",
+   "广场"
+  ],
+  "model": {
+   "type": "plaza_decor"
+  }
+ },
+ {
+  "id": "p_vertical_coaster",
+  "name": "垂直过山车（升级改造中）",
+  "category": "landmark",
+  "park": "paradise",
+  "zone": "垂直过山车区",
+  "lat": 113.323474,
+  "lon": 22.999675,
+  "x": 560.9,
+  "z": 480.7,
+  "mx": 533.9,
+  "mz": 487.9,
+  "spawn": [
+   560.9,
+   480.7
+  ],
+  "status": "renovation",
+  "statusLabel": "升级改造中",
+  "approx": false,
+  "description": "曾经的“全球过山车之王”、标志性的60米垂直俯冲地标。根据官方公告，自2025年12月21日起进行拆除式升级改造并停止对客营运。3D场景保留其经典轮廓与周边施工围蔽供地标辨认，请勿靠近施工围挡。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/hero_cover.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "垂直过山车自2025年12月21日起进行拆除式升级改造，目前暂停对客营运。现场设有施工围蔽，请大家远离施工区域。您可以到奇幻马戏村体验新的招牌马戏过山车！",
+  "url": "",
+  "openHours": "暂停营运（2025年12月21日起升级改造，恢复时间另行公告）",
+  "tips": [
+   "升级改造期间停止对客营运，恢复时间另行公告",
+   "施工区域设有围蔽，请远离施工现场",
+   "想坐过山车推荐马戏过山车、火箭过山车、弹射过山车"
+  ],
+  "tags": [
+   "升级改造",
+   "地标",
+   "停运提醒"
+  ],
+  "model": {
+   "type": "vertical_coaster_wip"
+  }
+ },
+ {
+  "id": "p_10loop",
+  "name": "十环过山车旧址（已停运拆除）",
+  "category": "landmark",
+  "park": "paradise",
+  "zone": "园区北侧",
+  "lat": 113.325606,
+  "lon": 23.002422,
+  "x": 779.4,
+  "z": 175.4,
+  "mx": 799.2,
+  "mz": 155.6,
+  "spawn": [
+   779.4,
+   175.4
+  ],
+  "status": "closed_long",
+  "statusLabel": "已停运",
+  "approx": true,
+  "description": "陪伴游客多年的经典十环过山车已于2025年12月8日起正式停止接待游客并拆除。新区域“奇幻马戏村”已全新开放，带来了马戏过山车等新一代游乐设备。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "陪伴游客多年的经典十环过山车已于2025年12月8日起正式停止接待游客并拆除。新区域“奇幻马戏村”已全新开放，带来了马戏过山车等新一代游乐设备。",
+  "url": "",
+  "openHours": "已于2025年12月8日起正式停运拆除",
+  "tips": [
+   "十环过山车已停运拆除，不要按旧攻略跑空",
+   "原区域附近已升级为全新奇幻马戏村主题区"
+  ],
+  "tags": [
+   "停运",
+   "攻略提醒"
+  ]
+ },
+ {
+  "id": "p_jungle_rapids_closed",
+  "name": "急流勇进（已停止营运）",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "丛林探险",
+  "lat": 113.32309,
+  "lon": 23.000433,
+  "x": 521.6,
+  "z": 396.4,
+  "mx": 514.4,
+  "mz": 369.4,
+  "spawn": [
+   521.6,
+   396.4
+  ],
+  "status": "closed_long",
+  "statusLabel": "已停运",
+  "approx": false,
+  "description": "官网检修公告显示急流勇进自2025年3月14日起停止营运。想玩全新水上冲击项目，请前往2025年底全新开放的“超级激流”！",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "官网检修公告显示急流勇进自2025年3月14日起停止营运。想玩全新水上冲击项目，请前往2025年底全新开放的“超级激流”！",
+  "url": "",
+  "openHours": "自2025年3月14日起停止营运",
+  "height": "—",
+  "tips": [
+   "急流勇进已停运，替代推荐：超级激流（2025年12月新开放）"
+  ],
+  "tags": [
+   "停运",
+   "水上"
+  ]
+ },
+ {
+  "id": "p_vintage_car",
+  "name": "欢乐老爷车",
+  "category": "ride",
+  "park": "paradise",
+  "zone": "南门片区",
+  "lat": 113.321443,
+  "lon": 22.998926,
+  "x": 352.8,
+  "z": 563.9,
+  "mx": 377.0,
+  "mz": 549.9,
+  "spawn": [
+   352.8,
+   563.9
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "复古敞篷老爷车巡游观光，悠闲穿行在园区街道，适合带长辈和小朋友轻松代步赏景。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "复古敞篷老爷车巡游观光，悠闲穿行在园区街道，适合带长辈和小朋友轻松代步赏景。",
+  "url": "",
+  "height": "以现场公示为准（儿童需成人陪同）",
+  "minH": 0.0,
+  "maxH": 99,
+  "openHours": "以现场公示为准",
+  "thrill": 1,
+  "duration": "约10分钟",
+  "tags": [
+   "观光",
+   "老爷车",
+   "悠闲"
+  ],
+  "model": {
+   "type": "kiddie_ride",
+   "color": 15680580
+  }
+ },
+ {
+  "id": "p_coco_rest",
+  "name": "椰林餐厅",
+  "category": "dining",
+  "park": "paradise",
+  "zone": "欢乐嘉年华",
+  "lat": 113.324174,
+  "lon": 23.001989,
+  "x": 632.6,
+  "z": 223.5,
+  "mx": 638.3,
+  "mz": 244.8,
+  "spawn": [
+   632.6,
+   223.5
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "欢乐世界口碑主题餐厅！提供地道粤式滋味咸香鸡、东南亚泰式风情沙拉以及现烤德克萨斯牛柳等，环境和口味都很适合家庭聚餐。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "欢乐世界口碑主题餐厅！提供地道粤式滋味咸香鸡、东南亚泰式风情沙拉以及现烤德克萨斯牛柳等，环境和口味都很适合家庭聚餐。",
+  "url": "",
+  "openHours": "以园区当日餐饮营业时段为准（通常为午餐至晚餐时段）",
+  "tips": [
+   "情侣游与家庭游官网攻略高频推荐餐厅",
+   "午餐高峰约12:00–13:00可稍微错峰"
+  ],
+  "tags": [
+   "餐厅",
+   "粤菜",
+   "午餐"
+  ],
+  "model": {
+   "type": "restaurant",
+   "color": 14251782
+  },
+  "ref_park": "paradise"
+ },
+ {
+  "id": "p_castle_rest",
+  "name": "古堡餐厅",
+  "category": "dining",
+  "park": "paradise",
+  "zone": "主题餐饮",
+  "lat": 113.323448,
+  "lon": 23.002736,
+  "x": 558.2,
+  "z": 140.5,
+  "mx": 573.7932282398938,
+  "mz": 124.98610811759103,
+  "spawn": [
+   558.2,
+   140.5
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "位于欢乐世界园区内的主题餐饮点「古堡餐厅」，提供快餐、套餐与小食补给，游玩间隙补充能量很方便。园内也可购买吉事果、飞椅外卖等特色小食。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "位于欢乐世界园区内的主题餐饮点「古堡餐厅」，提供快餐、套餐与小食补给，游玩间隙补充能量很方便。园内也可购买吉事果、飞椅外卖等特色小食。",
+  "url": "",
+  "openHours": "以现场公示为准",
+  "tags": [
+   "餐饮",
+   "午餐",
+   "补给"
+  ],
+  "model": {
+   "type": "restaurant",
+   "color": 11817737
+  }
+ },
+ {
+  "id": "p_qijing_rest",
+  "name": "奇境餐厅",
+  "category": "dining",
+  "park": "paradise",
+  "zone": "主题餐饮",
+  "lat": 113.325792,
+  "lon": 23.00336,
+  "x": 798.4,
+  "z": 71.1,
+  "mx": 819.6096992977613,
+  "mz": 76.80491567132826,
+  "spawn": [
+   798.4,
+   71.1
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "位于欢乐世界园区内的主题餐饮点「奇境餐厅」，提供快餐、套餐与小食补给，游玩间隙补充能量很方便。园内也可购买吉事果、飞椅外卖等特色小食。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "位于欢乐世界园区内的主题餐饮点「奇境餐厅」，提供快餐、套餐与小食补给，游玩间隙补充能量很方便。园内也可购买吉事果、飞椅外卖等特色小食。",
+  "url": "",
+  "openHours": "以现场公示为准",
+  "tags": [
+   "餐饮",
+   "午餐",
+   "补给"
+  ],
+  "model": {
+   "type": "restaurant",
+   "color": 11817737
+  }
+ },
+ {
+  "id": "p_island_rest",
+  "name": "夏威夷餐厅",
+  "category": "dining",
+  "park": "paradise",
+  "zone": "主题餐饮",
+  "lat": 113.32668,
+  "lon": 23.001956,
+  "x": 889.4,
+  "z": 227.1,
+  "mx": 878.3720813352597,
+  "mz": 246.1795447494615,
+  "spawn": [
+   889.4,
+   227.1
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "位于欢乐世界园区内的主题餐饮点「夏威夷餐厅」，提供快餐、套餐与小食补给，游玩间隙补充能量很方便。园内也可购买吉事果、飞椅外卖等特色小食。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "位于欢乐世界园区内的主题餐饮点「夏威夷餐厅」，提供快餐、套餐与小食补给，游玩间隙补充能量很方便。园内也可购买吉事果、飞椅外卖等特色小食。",
+  "url": "",
+  "openHours": "以现场公示为准",
+  "tags": [
+   "餐饮",
+   "午餐",
+   "补给"
+  ],
+  "model": {
+   "type": "restaurant",
+   "color": 11817737
+  }
+ },
+ {
+  "id": "p_tribe_rest",
+  "name": "部落茶餐厅",
+  "category": "dining",
+  "park": "paradise",
+  "zone": "主题餐饮",
+  "lat": 113.324716,
+  "lon": 23.001065,
+  "x": 688.2,
+  "z": 326.2,
+  "mx": 677.2,
+  "mz": 345.3,
+  "spawn": [
+   688.2,
+   326.2
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "位于欢乐世界园区内的主题餐饮点「部落茶餐厅」，提供快餐、套餐与小食补给，游玩间隙补充能量很方便。园内也可购买吉事果、飞椅外卖等特色小食。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "位于欢乐世界园区内的主题餐饮点「部落茶餐厅」，提供快餐、套餐与小食补给，游玩间隙补充能量很方便。园内也可购买吉事果、飞椅外卖等特色小食。",
+  "url": "",
+  "openHours": "以现场公示为准",
+  "tags": [
+   "餐饮",
+   "午餐",
+   "补给"
+  ],
+  "model": {
+   "type": "restaurant",
+   "color": 11817737
+  }
+ },
+ {
+  "id": "s_gate_north",
+  "name": "野生动物世界北门（推荐首选）",
+  "category": "gate",
+  "park": "safari",
+  "zone": "北门区",
+  "lat": 113.310648,
+  "lon": 23.009371,
+  "x": -753.3,
+  "z": -596.9,
+  "mx": -747.6,
+  "mz": -575.6,
+  "spawn": [
+   -753.3,
+   -596.9
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "野生动物世界最经典的入园口！北门进入后不远处就是小火车乘车站，官方推荐“先坐小火车游览乘车区，再一路向南游览步行区”的黄金路线从这里开始。北门外广场设有自助寄存柜与接驳车站。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_safari.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "这里是野生动物世界北门，也是我最推荐的入口。进门后先去坐免费小火车，上午动物最活跃。北门九点三十分开放，小火车九点三十分到十六点三十分运行。",
+  "url": "",
+  "openHours": "9:30–18:00（12月营业时间；北门区9:30–18:00）",
+  "openHoursShort": "9:30–18:00",
+  "tips": [
+   "建议开门前15–20分钟抵达，第一批坐小火车避开长队",
+   "北门区9:30开放，青龙百虎区10:15、中心区10:30陆续开放",
+   "北门外广场有自助寄存柜（小柜10元/前2小时起）"
+  ],
+  "tags": [
+   "北门",
+   "入口",
+   "小火车",
+   "寄存"
+  ],
+  "model": {
+   "type": "safari_gate",
+   "color": 1409085
+  }
+ },
+ {
+  "id": "s_gate_south",
+  "name": "野生动物世界南门",
+  "category": "gate",
+  "park": "safari",
+  "zone": "南门区",
+  "lat": 113.315556,
+  "lon": 23.001329,
+  "x": -250.4,
+  "z": 296.8,
+  "mx": -266.0,
+  "mz": 281.2,
+  "spawn": [
+   -250.4,
+   296.8
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "靠近熊猫乐园、火烈鸟与地铁穿梭巴士方向的南门入口。若你想错峰直奔熊猫或打车/接驳车直达，南门也很方便。南门外广场同样有寄存柜。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_safari.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "靠近熊猫乐园、火烈鸟与地铁穿梭巴士方向的南门入口。若你想错峰直奔熊猫或打车/接驳车直达，南门也很方便。南门外广场同样有寄存柜。",
+  "url": "",
+  "openHours": "9:30–18:00",
+  "tips": [
+   "南门靠近火烈鸟、非洲森林和熊猫主题餐厅",
+   "从南门入园可先逛南门区，再坐缆车或向北游览"
+  ],
+  "tags": [
+   "南门",
+   "入口",
+   "寄存"
+  ],
+  "model": {
+   "type": "safari_gate",
+   "color": 1467700
+  }
+ },
+ {
+  "id": "s_gate_west",
+  "name": "野生动物世界西门（出口）",
+  "category": "gate",
+  "park": "safari",
+  "zone": "西门片区",
+  "lat": 113.311636,
+  "lon": 22.997912,
+  "x": -652.1,
+  "z": 676.6,
+  "mx": -652.0659793814433,
+  "mz": 698.6484536082475,
+  "spawn": [
+   -652.1,
+   676.6
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "园区西侧出入口标识点。大多数游客选择北门进南门出或南门进北门出的不走回头路路线，西门多用于特定方向离园。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_safari.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "园区西侧出入口标识点。大多数游客选择北门进南门出或南门进北门出的不走回头路路线，西门多用于特定方向离园。",
+  "url": "",
+  "openHours": "以现场指引为准",
+  "mode_note": "OSM标注为西门出口节点（距主园区南侧道路较近）",
+  "tips": [
+   "规划主游线建议优先北门/南门进出，接驳车班次更密"
+  ],
+  "tags": [
+   "西门",
+   "出口"
+  ],
+  "model": {
+   "type": "safari_gate_small"
+  }
+ },
+ {
+  "id": "s_train_station",
+  "name": "小火车乘车游览（北门站）",
+  "category": "animal",
+  "park": "safari",
+  "zone": "北门区",
+  "lat": 113.309374,
+  "lon": 23.009772,
+  "x": -883.9,
+  "z": -641.5,
+  "mx": -903.0,
+  "mz": -630.5,
+  "spawn": [
+   -883.9,
+   -641.5
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "长隆招牌体验之一！免费乘坐复古观光小火车，约30分钟穿越五大洲风格的乘车游览区，近距离邂逅斑马、长颈鹿、大象、羊驼、羚羊以及狮子、老虎、黑熊等猛兽。小火车中途不停车。园区亦支持自驾车游览（需另购自驾车票并先游玩自驾区再入步行区）。",
+  "photos": [
+   {
+    "src": "assets/photos/s_train_station_1.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "前方是小火车乘车站，这可是长隆最经典的体验之一！免费乘坐，车程约30分钟，小火车会带你穿越五大洲风格的乘车游览区，近距离看长颈鹿、斑马、羚羊、亚洲象，还有狮子、老虎等猛兽在车窗外踱步。今天小火车运行时间是9点半到16点半，中途不停车，请坐在座位上不要把手伸出窗外。喂动物或拍照都请守规矩哦。",
+  "url": "",
+  "openHours": "9:30–16:30（小火车；自驾游览区9:30–16:30，16:30最后进入）",
+  "height": "无身高限制（儿童须由成人监护）",
+  "duration": "约30分钟（不含排队）",
+  "thrill": 2,
+  "tags": [
+   "必玩",
+   "免费",
+   "小火车",
+   "动物",
+   "亲子",
+   "招牌"
+  ],
+  "showTimes": [
+   "运行时间 9:30–16:30"
+  ],
+  "tips": [
+   "上午动物更活跃，且避开下午排队高峰",
+   "中途不停车，坐稳扶好，切勿将头手伸出车外或投喂",
+   "想自驾需购买自驾车票，并按“先自驾区、后步行区”顺序入园"
+  ],
+  "narrationAudio": "assets/jimeng/narration/safari_train.mp3",
+  "model": {
+   "type": "train_station"
+  }
+ },
+ {
+  "id": "s_cable_loop",
+  "name": "空中缆车（环园线/天鹅湖线）",
+  "category": "animal",
+  "park": "safari",
+  "zone": "空中缆车系统",
+  "lat": 113.313161,
+  "lon": 23.003083,
+  "x": -495.8,
+  "z": 101.9,
+  "mx": -515.6,
+  "mz": 121.7,
+  "spawn": [
+   -495.8,
+   101.9
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "免费高空俯瞰动物的独特视角！空中缆车分「环园线」（熊猫乐园站→东非草原→天鹅湖→熊猫乐园，全程约30分钟）和「天鹅湖线」（熊猫乐园站↔天鹅湖站），低空掠过湖泊与草原，从空中邂逅长颈鹿群与火烈鸟。站点有“快趣达”优先通行服务（参考单项80元、多项210元，以现场公示为准）。",
+  "photos": [
+   {
+    "src": "assets/photos/s_cable_loop_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/s_cable_loop_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "想换个角度看动物？一定要试试免费的空中缆车！缆车有环园线和天鹅湖线两条路线，环园线大约30分钟，能从高空俯瞰东非草原上的长颈鹿和斑马群，还会低飞掠过天鹅湖。今天缆车运行时间是10点半到17点，您可以在熊猫乐园站或天鹅湖站乘坐。如果节假日排队太久，站点提供单项80元、多项210元的优先通行快趣达服务供参考。",
+  "url": "https://www.chimelong.com/gz/safaripark/exhibition/2406.html",
+  "openHours": "10:30–17:00（今日缆车运行时段；站点：天鹅湖站 / 熊猫乐园站 / 非洲草原站）",
+  "height": "适合1.2米及以上宾客；10岁以下儿童需成人陪同；体重>158公斤不可参玩",
+  "duration": "环园线约30分钟",
+  "thrill": 1,
+  "priorityPass": true,
+  "tags": [
+   "必玩",
+   "缆车",
+   "免费",
+   "俯瞰",
+   "招牌",
+   "快趣达"
+  ],
+  "narrationAudio": "assets/jimeng/narration/safari_cable.mp3",
+  "tips": [
+   "缆车10:30才开始运行，比园区开门晚1小时，别一早跑来排队",
+   "环园线风景最全，天鹅湖线跨越天鹅湖与鸳鸯湖最浪漫",
+   "腿脚累了乘缆车代步兼赏景最划算"
+  ],
+  "model": {
+   "type": "cable_station_main"
+  }
+ },
+ {
+  "id": "s_cable_swan_st",
+  "name": "空中缆车·天鹅湖站",
+  "category": "transport",
+  "park": "safari",
+  "zone": "北门区/天鹅湖",
+  "lat": 113.308622,
+  "lon": 23.010107,
+  "x": -960.9,
+  "z": -678.7,
+  "mx": -955.2,
+  "mz": -700.0,
+  "spawn": [
+   -960.9,
+   -678.7
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "位于北门西侧天鹅湖旁的缆车站，可乘天鹅湖线前往熊猫乐园站或换环园线。快趣达售卖点在缆车天鹅湖站入口旁。",
+  "photos": [
+   {
+    "src": "assets/photos/s_cable_loop_1.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "位于北门西侧天鹅湖旁的缆车站，可乘天鹅湖线前往熊猫乐园站或换环园线。快趣达售卖点在缆车天鹅湖站入口旁。",
+  "url": "",
+  "openHours": "10:30–17:00",
+  "height": "1.2米及以上（10岁以下需陪同）",
+  "tags": [
+   "缆车",
+   "车站"
+  ],
+  "model": {
+   "type": "cable_station"
+  }
+ },
+ {
+  "id": "s_cable_savanna_st",
+  "name": "空中缆车·非洲草原站",
+  "category": "transport",
+  "park": "safari",
+  "zone": "中心西部",
+  "lat": 113.30558,
+  "lon": 23.003459,
+  "x": -1272.6,
+  "z": 60.1,
+  "mx": -1245.6,
+  "mz": 67.3,
+  "spawn": [
+   -1272.6,
+   60.1
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "环园线中途站，俯瞰非洲草原动物群的核心位置，也是前往百虎山、长颈鹿区域的空中驿站。",
+  "photos": [
+   {
+    "src": "assets/photos/s_cable_loop_1.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "环园线中途站，俯瞰非洲草原动物群的核心位置，也是前往百虎山、长颈鹿区域的空中驿站。",
+  "url": "",
+  "openHours": "10:30–17:00",
+  "height": "1.2米及以上（10岁以下需陪同）",
+  "tags": [
+   "缆车",
+   "车站"
+  ],
+  "model": {
+   "type": "cable_station"
+  }
+ },
+ {
+  "id": "s_panda_land",
+  "name": "熊猫乐园（看大熊猫推荐）",
+  "category": "animal",
+  "park": "safari",
+  "zone": "熊猫乐园片区",
+  "lat": 113.31232,
+  "lon": 23.003019,
+  "x": -582.0,
+  "z": 109.0,
+  "mx": -582.0,
+  "mz": 131.0,
+  "spawn": [
+   -582.0,
+   109.0
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "国宝大熊猫的欢乐家园，可近距离观赏憨态可掬的大熊猫啃竹子、爬树与打滚。注意区分：熊猫乐园片区正常开放，而“熊猫村”展区目前暂停开放（见熊猫村公告）。周边还有萌帅酷乐园（疯狂小屋、风筝飞人、小蜜蜂、迷你摩天轮、茶壶火车，部分设施今日11:00–17:30开放）与4D影院。",
+  "photos": [
+   {
+    "src": "assets/photos/s_panda_land_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/s_panda_land_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "这里是大熊猫迷的天堂——熊猫乐园区域！长隆拥有全球唯一存活的大熊猫三胞胎“萌帅酷”，毛茸茸的吃货们一整天不是在啃竹子就是在爬树卖萌。要特别提醒您：根据园区公告，熊猫村展区自2026年5月起暂停开放，想看大熊猫请移步到目前开放的熊猫乐园展区，或者乘坐空中缆车俯瞰熊猫家园。逛累了旁边的熊猫餐厅可以用餐。",
+  "url": "https://www.chimelong.com/gz/safaripark/exhibition/2405.html",
+  "openHours": "中心区 10:30–18:00（萌帅酷乐园游乐设施多为11:00/11:30–17:30）",
+  "narrationAudio": "assets/jimeng/narration/panda_zone.mp3",
+  "tips": [
+   "看熊猫请认准“熊猫乐园”，不要跑错到暂停开放的熊猫村",
+   "小秋千、桑巴气球（动物世界内同名儿童设施）今日暂停",
+   "小蜜蜂遇巡游15:30关闭，茶壶火车遇巡游16:00关闭"
+  ],
+  "tags": [
+   "必玩",
+   "大熊猫",
+   "萌帅酷",
+   "亲子"
+  ],
+  "model": {
+   "type": "panda_pavilion"
+  }
+ },
+ {
+  "id": "s_panda_village",
+  "name": "熊猫村展区（暂停开放）",
+  "category": "animal",
+  "park": "safari",
+  "zone": "中心区附近",
+  "lat": 113.310289,
+  "lon": 23.00311,
+  "x": -790.1,
+  "z": 98.9,
+  "mx": -768.8,
+  "mz": 104.6,
+  "spawn": [
+   -790.1,
+   98.9
+  ],
+  "status": "paused_today",
+  "statusLabel": "今日暂停",
+  "approx": false,
+  "description": "根据长隆野生动物世界官方2026年5月17日发布的《关于熊猫村展区暂停开放的通知》，熊猫村展区暂停开放。官方提示：观看大熊猫的游客请移步至开放的熊猫乐园展区，或乘坐空中缆车观赏。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_safari.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "这里是大熊猫迷的天堂——熊猫乐园区域！长隆拥有全球唯一存活的大熊猫三胞胎“萌帅酷”，毛茸茸的吃货们一整天不是在啃竹子就是在爬树卖萌。要特别提醒您：根据园区公告，熊猫村展区自2026年5月起暂停开放，想看大熊猫请移步到目前开放的熊猫乐园展区，或者乘坐空中缆车俯瞰熊猫家园。逛累了旁边的熊猫餐厅可以用餐。",
+  "url": "",
+  "openHours": "自2026年5月17日起暂停开放（以园区最新公告为准）",
+  "narrationAudio": "assets/jimeng/narration/panda_zone.mp3",
+  "tips": [
+   "当前暂停开放，请勿跑空",
+   "看熊猫替代点：熊猫乐园（导航约5分钟步行）、空中缆车熊猫乐园站"
+  ],
+  "tags": [
+   "暂停开放",
+   "公告",
+   "熊猫村"
+  ],
+  "model": {
+   "type": "closed_pavilion"
+  }
+ },
+ {
+  "id": "s_koala",
+  "name": "考拉园",
+  "category": "animal",
+  "park": "safari",
+  "zone": "考拉广场片区",
+  "lat": 113.309616,
+  "lon": 23.003537,
+  "x": -859.1,
+  "z": 51.4,
+  "mx": -874.7,
+  "mz": 35.8,
+  "spawn": [
+   -859.1,
+   51.4
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "保育着北半球颇具规模的考拉大家族、八代同堂的考拉园！圆滚滚的考拉抱着桉树睡觉、吃树叶的模样萌化人心。这里还有专业的考拉科普讲解与“考拉小小保育员”研学课堂。",
+  "photos": [
+   {
+    "src": "assets/photos/s_koala_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/s_koala_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "欢迎来到呆萌担当考拉园！长隆拥有中国颇具规模的考拉种群，保育着多代同堂的考拉大家族。它们一天要睡将近20个小时，上午和傍晚喂食时间段更容易看到它们抱着桉树枝大口咀嚼的可爱模样。拍摄时请关掉闪光灯，保持安静，不要敲打玻璃惊扰这些小家伙。",
+  "url": "https://www.chimelong.com/gz/safaripark/exhibition/2407.html",
+  "openHours": "中心区 10:30–18:00",
+  "narrationAudio": "assets/jimeng/narration/koala_zone.mp3",
+  "duration": "约30–40分钟",
+  "tags": [
+   "必玩",
+   "考拉",
+   "萌宠",
+   "拍照"
+  ],
+  "tips": [
+   "上午或喂食时段更容易看到清醒的考拉",
+   "请勿开闪光灯或大声喧哗"
+  ],
+  "model": {
+   "type": "koala_pavilion"
+  }
+ },
+ {
+  "id": "s_tiger_hill",
+  "name": "百虎山（白虎跳水）",
+  "category": "animal",
+  "park": "safari",
+  "zone": "青龙百虎区",
+  "lat": 113.309713,
+  "lon": 23.005746,
+  "x": -849.1,
+  "z": -194.0,
+  "mx": -830.0,
+  "mz": -183.0,
+  "spawn": [
+   -849.1,
+   -194.0
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "放养众多孟加拉虎与珍稀白虎的“百兽之王”领地，可隔着观景玻璃看猛虎踱步、戏水。重头戏“白虎跳水”让白虎腾空扑食，水花四溅，惊险又好看！",
+  "photos": [
+   {
+    "src": "assets/photos/s_tiger_hill_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/s_tiger_hill_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "眼前山石峥嵘的区域就是百虎山，生活着威风凛凛的孟加拉虎和国宝级的珍稀白虎。最不可错过的表演是“白虎跳水”：饲养员在高处抛下鲜肉，白虎会腾空跃起扑向水面，激起大片水花！今天白虎跳水在11点20分有一场，12点半到16点半每半小时一场。百虎山区域10点15分开放。",
+  "url": "https://www.chimelong.com/gz/safaripark/exhibition/2411.html",
+  "openHours": "青龙百虎区 10:15–18:00；白虎跳水今日场次：11:20，以及12:30–16:30每半小时一场",
+  "showTimes": [
+   "11:20 白虎跳水",
+   "12:30–16:30 每半小时一场 白虎跳水"
+  ],
+  "narrationAudio": "assets/jimeng/narration/tiger_mountain.mp3",
+  "tags": [
+   "必玩",
+   "白虎",
+   "老虎",
+   "表演"
+  ],
+  "model": {
+   "type": "tiger_mountain"
+  }
+ },
+ {
+  "id": "s_giraffe",
+  "name": "长颈鹿广场",
+  "category": "animal",
+  "park": "safari",
+  "zone": "中心区/长颈鹿片区",
+  "lat": 113.30874,
+  "lon": 23.003716,
+  "x": -948.9,
+  "z": 31.6,
+  "mx": -976.9,
+  "mz": 31.6,
+  "spawn": [
+   -948.9,
+   31.6
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "与长颈鹿零距离见面的明星广场！可以购买树枝亲手投喂高挑温柔的长颈鹿，拍下它们伸长脖子卷走树叶的可爱瞬间。空中缆车也穿行在附近草原上空。",
+  "photos": [
+   {
+    "src": "assets/photos/s_giraffe_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/s_giraffe_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "您现在看到的是优雅的长颈鹿广场，旁边不远就是亚洲象园。在长颈鹿广场可以购买树枝亲手投喂，记得把树枝举高，小心长颈鹿的长舌头和口水哦！亚洲象园可以看到三代同堂的大象家族。千万别错过大象传奇科普剧场，今天演出时间是中午12点半和下午3点。亚洲象园位于中心区，10点半开放。",
+  "url": "https://www.chimelong.com/gz/safaripark/exhibition/2413.html",
+  "openHours": "中心区 10:30–18:00",
+  "narrationAudio": "assets/jimeng/narration/giraffe_safari.mp3",
+  "tags": [
+   "必玩",
+   "长颈鹿",
+   "喂食",
+   "拍照",
+   "亲子"
+  ],
+  "tips": [
+   "投喂树叶需另行付费购买（请使用园区官方饲料，勿自带食物投喂）",
+   "投喂时举稳树枝，小心长颈鹿的舌头和口水哦"
+  ],
+  "model": {
+   "type": "savanna_shelter"
+  }
+ },
+ {
+  "id": "s_elephant",
+  "name": "亚洲象园（大象传奇）",
+  "category": "animal",
+  "park": "safari",
+  "zone": "中心区",
+  "lat": 113.310087,
+  "lon": 23.00215,
+  "x": -810.8,
+  "z": 205.6,
+  "mx": -835.0,
+  "mz": 219.6,
+  "spawn": [
+   -810.8,
+   205.6
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "可以看到亚洲象家族三代同堂温馨生活的大型展区。每天上演的《大象传奇》科普剧场展示大象的聪明才智与自然行为，科普又有趣。",
+  "photos": [
+   {
+    "src": "assets/photos/s_elephant_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/s_elephant_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "亚洲象园生活着三代同堂的大象家族。今天大象传奇科普剧场在十二点半和下午三点演出。也可以了解园区正规的投喂体验。",
+  "url": "https://www.chimelong.com/gz/safaripark/exhibition/2422.html",
+  "openHours": "中心区 10:30–18:00；《大象传奇》今日场次：12:30 / 15:00",
+  "showTimes": [
+   "12:30 大象传奇",
+   "15:00 大象传奇"
+  ],
+  "tags": [
+   "大象",
+   "剧场",
+   "科普",
+   "亲子"
+  ],
+  "model": {
+   "type": "elephant_habitat"
+  }
+ },
+ {
+  "id": "s_jurassic",
+  "name": "侏罗纪森林（青龙山）",
+  "category": "animal",
+  "park": "safari",
+  "zone": "青龙山片区",
+  "lat": 113.309073,
+  "lon": 23.008032,
+  "x": -914.7,
+  "z": -448.1,
+  "mx": -914.7,
+  "mz": -426.1,
+  "spawn": [
+   -914.7,
+   -448.1
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "隐藏在青龙山雨林中的恐龙秘境！仿真恐龙模型配合声光、喷水与雾气特效，瞬间穿越回史前白垩纪，还有“时空隧道”里的巨型恐龙等你发现。",
+  "photos": [
+   {
+    "src": "assets/photos/s_jurassic_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/s_jurassic_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "走进青龙山，就像闯入了一座远古热带雨林。这里的侏罗纪森林用仿真机械恐龙和声光喷雾特效还原了史前场景，小朋友可能会又怕又爱！山里还藏着雨林仙踪和金蛇秘境，可以看到灵动的猿猴和各类爬行动物。青龙百虎区今天10点15分开园，“快乐森林”动物展示在11点10分、12点10分、14点10分等时段上演。",
+  "url": "https://www.chimelong.com/gz/safaripark/exhibition/2420.html",
+  "openHours": "青龙百虎区 10:15–18:00",
+  "narrationAudio": "assets/jimeng/narration/jurassic.mp3",
+  "tags": [
+   "恐龙",
+   "亲子",
+   "丛林",
+   "探险"
+  ],
+  "model": {
+   "type": "jurassic_gate"
+  }
+ },
+ {
+  "id": "s_rainforest",
+  "name": "雨林仙踪",
+  "category": "animal",
+  "park": "safari",
+  "zone": "青龙山片区",
+  "lat": 113.308056,
+  "lon": 23.005927,
+  "x": -1018.9,
+  "z": -214.1,
+  "mx": -1003.3,
+  "mz": -229.7,
+  "spawn": [
+   -1018.9,
+   -214.1
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "沿着木栈道深入亚马逊与东南亚风格的立体雨林，邂逅猴类、鸟类与丛林小精灵，绿意盎然、空气清新。",
+  "photos": [
+   {
+    "src": "assets/photos/s_rainforest_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/s_rainforest_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "沿着木栈道深入亚马逊与东南亚风格的立体雨林，邂逅猴类、鸟类与丛林小精灵，绿意盎然、空气清新。",
+  "url": "https://www.chimelong.com/gz/safaripark/exhibition/2412.html",
+  "openHours": "青龙百虎区 10:15–18:00",
+  "tags": [
+   "雨林",
+   "猴子",
+   "徒步"
+  ],
+  "model": {
+   "type": "jungle_boardwalk"
+  }
+ },
+ {
+  "id": "s_happy_forest",
+  "name": "快乐森林（动物表演）",
+  "category": "show",
+  "park": "safari",
+  "zone": "青龙山片区",
+  "lat": 113.309134,
+  "lon": 23.006488,
+  "x": -908.5,
+  "z": -276.5,
+  "mx": -908.5,
+  "mz": -254.5,
+  "spawn": [
+   -908.5,
+   -276.5
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "青龙山的户外森林剧场，“快乐森林”集结多种灵巧可爱的动物明星，展示它们与生俱来的生存本领与趣味互动。",
+  "photos": [
+   {
+    "src": "assets/photos/s_happy_forest_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/s_happy_forest_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "青龙山的户外森林剧场，“快乐森林”集结多种灵巧可爱的动物明星，展示它们与生俱来的生存本领与趣味互动。",
+  "url": "https://www.chimelong.com/gz/safaripark/exhibition/2415.html",
+  "openHours": "今日场次：11:10 / 12:10 / 14:10 / 16:10 / 17:10",
+  "showTimes": [
+   "11:10 快乐森林",
+   "12:10 快乐森林",
+   "14:10 快乐森林",
+   "16:10 快乐森林",
+   "17:10 快乐森林"
+  ],
+  "tags": [
+   "演出",
+   "动物表演",
+   "亲子"
+  ],
+  "model": {
+   "type": "amphitheatre"
+  }
+ },
+ {
+  "id": "s_swan_lake",
+  "name": "天鹅湖（鹈鹕飞翔）",
+  "category": "animal",
+  "park": "safari",
+  "zone": "天鹅湖片区",
+  "lat": 113.311548,
+  "lon": 23.00714,
+  "x": -661.1,
+  "z": -348.9,
+  "mx": -661.1,
+  "mz": -370.9,
+  "spawn": [
+   -661.1,
+   -348.9
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "园区北部宁静的生态湖泊，栖息着优雅的黑天鹅、白天鹅与大群鹈鹕。定时上演的“鹈鹕飞翔”名场面让成群的鹈鹕掠过湖面，是摄影爱好者的天堂，也是空中缆车天鹅湖线的必经美景。",
+  "photos": [
+   {
+    "src": "assets/photos/s_cable_loop_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "眼前这片开阔的湖水就是天鹅湖，黑天鹅、白天鹅和鹈鹕在湖面上悠然游弋。每天清晨和傍晚是湖面最出片的时刻。这里还有精彩的“鹈鹕飞翔”展示，成群的鹈鹕掠过水面十分壮观！今天鹈鹕飞翔有9点45、10点半、11点半、13点半、14点半、16点半、17点、17点半共八场，时间很宽裕。",
+  "url": "",
+  "openHours": "鹈鹕飞翔今日场次：9:45 / 10:30 / 11:30 / 13:30 / 14:30 / 16:30 / 17:00 / 17:30",
+  "showTimes": [
+   "9:45 鹈鹕飞翔",
+   "10:30 鹈鹕飞翔",
+   "11:30 鹈鹕飞翔",
+   "13:30 鹈鹕飞翔",
+   "14:30 鹈鹕飞翔",
+   "16:30 鹈鹕飞翔",
+   "17:00 鹈鹕飞翔",
+   "17:30 鹈鹕飞翔"
+  ],
+  "narrationAudio": "assets/jimeng/narration/swan_lake.mp3",
+  "tags": [
+   "天鹅湖",
+   "鹈鹕",
+   "拍照",
+   "湖景"
+  ],
+  "model": {
+   "type": "swan_lake_deck"
+  }
+ },
+ {
+  "id": "s_flamingo",
+  "name": "火烈鸟岛（南门）",
+  "category": "animal",
+  "park": "safari",
+  "zone": "南门区",
+  "lat": 113.314406,
+  "lon": 23.000774,
+  "x": -368.3,
+  "z": 358.5,
+  "mx": -354.3,
+  "mz": 334.3,
+  "spawn": [
+   -368.3,
+   358.5
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "南门出口方向的一片火红仙境！成群的火烈鸟单腿伫立或低头觅食，粉红羽毛在绿树碧水映衬下超级上镜。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_safari.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "南门出口方向的一片火红仙境！成群的火烈鸟单腿伫立或低头觅食，粉红羽毛在绿树碧水映衬下超级上镜。",
+  "url": "",
+  "openHours": "南门区 9:30–18:00",
+  "tags": [
+   "火烈鸟",
+   "拍照",
+   "粉色"
+  ],
+  "model": {
+   "type": "flamingo_pond"
+  }
+ },
+ {
+  "id": "s_komodo",
+  "name": "科莫多龙展馆",
+  "category": "animal",
+  "park": "safari",
+  "zone": "珍稀动物片区",
+  "lat": 113.307813,
+  "lon": 23.005299,
+  "x": -1043.8,
+  "z": -144.4,
+  "mx": -1024.7,
+  "mz": -133.4,
+  "spawn": [
+   -1043.8,
+   -144.4
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "长隆近年热门的明星爬行动物展区——“科莫多龙”！近距离观察世界上现存最大的蜥蜴，了解这种史前气息浓厚的神奇物种。",
+  "photos": [
+   {
+    "src": "assets/photos/s_komodo_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/s_komodo_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "长隆近年热门的明星爬行动物展区——“科莫多龙”！近距离观察世界上现存最大的蜥蜴，了解这种史前气息浓厚的神奇物种。",
+  "url": "https://www.chimelong.com/gz/safaripark/exhibition/6832.html",
+  "openHours": "以园区现场公告为准（通常随中心区开放）",
+  "tags": [
+   "科莫多龙",
+   "爬虫",
+   "热门"
+  ],
+  "model": {
+   "type": "reptile_house"
+  }
+ },
+ {
+  "id": "s_4d_cinema",
+  "name": "野生动物世界4D影院",
+  "category": "show",
+  "park": "safari",
+  "zone": "南门区",
+  "lat": 113.313164,
+  "lon": 23.00367,
+  "x": -495.5,
+  "z": 36.7,
+  "mx": -501.1960355029586,
+  "mz": 57.9124852071006,
+  "spawn": [
+   -495.5,
+   36.7
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "在南门区歇脚看一场沉浸式4D动画短片，动感座椅、泡泡与特效让孩子们惊喜连连。注意区分：正常开放的是南门区4D影院，而花果山旁的“4D舞台”仍在升级改造暂停开放中。位置为片区示意，具体门址以现场路标为准。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_safari.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "在南门区歇脚看一场沉浸式4D动画短片，动感座椅、泡泡与特效让孩子们惊喜连连。注意区分：正常开放的是南门区4D影院，而花果山旁的“4D舞台”仍在升级改造暂停开放中。位置为片区示意，具体门址以现场路标为准。",
+  "url": "",
+  "openHours": "10:30–16:00，17:00–17:30（逢整点、半点一场，南门区）",
+  "height": "按影院现场要求（幼儿需成人陪同）",
+  "showTimes": [
+   "10:30–16:00 逢整点、半点一场",
+   "17:00–17:30 逢整点、半点一场"
+  ],
+  "tags": [
+   "4D影院",
+   "室内",
+   "休息",
+   "亲子"
+  ],
+  "model": {
+   "type": "theatre",
+   "color": 1483594
+  }
+ },
+ {
+  "id": "s_parade_30th",
+  "name": "相伴三十庆典大巡游（16:30）",
+  "category": "show",
+  "park": "safari",
+  "zone": "南门区巡游路线",
+  "lat": 113.313584,
+  "lon": 23.002191,
+  "x": -452.5,
+  "z": 201.0,
+  "mx": -463.5,
+  "mz": 181.9,
+  "spawn": [
+   -452.5,
+   201.0
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "野生动物世界周年庆特别主题活动——“相伴三十庆典大巡游”！盛装花车、可爱的动物角色与演职人员沿巡游路线欢乐登场，是下午离园前不可错过的氛围时刻。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_safari.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "野生动物世界周年庆特别主题活动——“相伴三十庆典大巡游”！盛装花车、可爱的动物角色与演职人员沿巡游路线欢乐登场，是下午离园前不可错过的氛围时刻。",
+  "url": "",
+  "openHours": "今日演出：16:30（相伴三十庆典大巡游）",
+  "showTimes": [
+   "16:30 相伴三十庆典大巡游"
+  ],
+  "tags": [
+   "巡游",
+   "周年庆",
+   "演出"
+  ],
+  "model": {
+   "type": "plaza_decor"
+  }
+ },
+ {
+  "id": "s_safari_dining_panda",
+  "name": "熊猫餐厅",
+  "category": "dining",
+  "park": "safari",
+  "zone": "熊猫乐园旁",
+  "lat": 113.311391,
+  "lon": 23.001884,
+  "x": -677.2,
+  "z": 235.1,
+  "mx": -688.2,
+  "mz": 216.0,
+  "spawn": [
+   -677.2,
+   235.1
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "紧邻熊猫展区的热门主题餐厅，可以一边享用套餐一边观赏可爱的大熊猫（套餐参考价约七八十元起，丰俭由人，以现场菜单为准）。",
+  "photos": [
+   {
+    "src": "assets/photos/s_panda_land_1.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "紧邻熊猫展区的热门主题餐厅，可以一边享用套餐一边观赏可爱的大熊猫（套餐参考价约七八十元起，丰俭由人，以现场菜单为准）。",
+  "url": "",
+  "openHours": "以餐厅当日营业为准（午餐高峰建议11:30前或13:00后前往）",
+  "tips": [
+   "靠窗能看到熊猫的位置非常抢手，建议错峰或早到",
+   "野生动物世界内消费均可微信/支付宝支付"
+  ],
+  "tags": [
+   "餐厅",
+   "熊猫",
+   "午餐"
+  ],
+  "model": {
+   "type": "restaurant",
+   "color": 1409085
+  }
+ },
+ {
+  "id": "s_safari_dining_koala",
+  "name": "考拉食街",
+  "category": "dining",
+  "park": "safari",
+  "zone": "考拉园旁",
+  "lat": 113.309719,
+  "lon": 23.00237,
+  "x": -848.5,
+  "z": 181.2,
+  "mx": -854.2,
+  "mz": 159.9,
+  "spawn": [
+   -848.5,
+   181.2
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "考拉园旁的美食小街，集合多种中西简餐、小食和饮品，适合逛到中午快速解决一餐。",
+  "photos": [
+   {
+    "src": "assets/photos/s_panda_land_1.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "考拉园旁的美食小街，集合多种中西简餐、小食和饮品，适合逛到中午快速解决一餐。",
+  "url": "",
+  "openHours": "以现场公示为准",
+  "tags": [
+   "餐饮",
+   "小食"
+  ],
+  "model": {
+   "type": "restaurant",
+   "color": 6660877
+  }
+ },
+ {
+  "id": "s_mei_zhu_kart",
+  "name": "妹猪卡丁车（骐骥天地）",
+  "category": "ride",
+  "park": "safari",
+  "zone": "中心区",
+  "lat": 113.310008,
+  "lon": 23.003261,
+  "x": -818.9,
+  "z": 82.1,
+  "mx": -803.2963981487692,
+  "mz": 66.53211482996848,
+  "spawn": [
+   -818.9,
+   82.1
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "动物世界中心区的人气亲子卡丁车项目，名字来自可爱的动物宝宝“妹猪”，带孩子体验一把小小赛车手的快乐。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_safari.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "动物世界中心区的人气亲子卡丁车项目，名字来自可爱的动物宝宝“妹猪”，带孩子体验一把小小赛车手的快乐。",
+  "url": "",
+  "openHours": "10:30–17:30（今日）",
+  "height": "以现场身高及年龄规定为准",
+  "tags": [
+   "卡丁车",
+   "亲子",
+   "另付费参考"
+  ],
+  "model": {
+   "type": "kiddie_ride",
+   "color": 16347926
+  }
+ },
+ {
+  "id": "s_flower_fruit_closed",
+  "name": "花果山展区（升级改造中）",
+  "category": "animal",
+  "park": "safari",
+  "zone": "花果山片区",
+  "lat": 113.311746,
+  "lon": 23.00532,
+  "x": -640.8,
+  "z": -146.7,
+  "mx": -629.8,
+  "mz": -165.8,
+  "spawn": [
+   -640.8,
+   -146.7
+  ],
+  "status": "renovation",
+  "statusLabel": "升级改造中",
+  "approx": false,
+  "description": "根据官方公告，自2026年9月13日起花果山展区与4D舞台进行升级改造并暂停开放。附近的猕猴/猴群观赏请以现场开放区域指引为准。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_safari.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "根据官方公告，自2026年9月13日起花果山展区与4D舞台进行升级改造并暂停开放。附近的猕猴/猴群观赏请以现场开放区域指引为准。",
+  "url": "",
+  "openHours": "自2026年9月13日起升级改造暂停开放",
+  "tags": [
+   "暂停开放",
+   "升级改造"
+  ],
+  "model": {
+   "type": "closed_pavilion"
+  }
+ },
+ {
+  "id": "c_main_hall",
+  "name": "长隆国际大马戏剧场",
+  "category": "show",
+  "park": "circus",
+  "zone": "大马戏片区",
+  "lat": 113.325668,
+  "lon": 23.005775,
+  "x": 785.7,
+  "z": -197.3,
+  "mx": 799.7,
+  "mz": -221.5,
+  "spawn": [
+   785.7,
+   -197.3
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "享誉全球的国际马戏殿堂！汇聚多国顶尖马戏艺术家，融合高空杂技、魔术、滑稽小丑、摩托特技与美轮美奂的舞美特效。热门剧目包括《环球飞车》《风火轮》《时空幻影》《流光梦舞》《盛典狂欢》《哈比登陆》《摄影小分队》等。普通座不对号入座、先到先得；贵宾/VIP/一等座按座位号对号入座。",
+  "photos": [
+   {
+    "src": "assets/photos/c_main_hall_1.jpg",
+    "kind": "官网剧目实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "这座白色穹顶建筑就是享誉世界的广州长隆国际大马戏！提醒您：大马戏实行一人一座一票制，不设免票儿童，1米以下或3岁以下婴幼儿不建议入场，如坚持入场需购买儿童票。今天12月26日共有两场演出：下午场16点半开演、15点验票；晚场19点半开演、18点25分验票。普通座不对号入座、先到先得，想要好视野记得提前到！",
+  "url": "https://www.chimelong.com/gz/circus/",
+  "openHours": "今日（12月26日）两场：16:30开演（15:00验票）、19:30开演（18:25验票）；常规单日场19:30开演（17:00验票/开园17:00），正门游客服务中心9:00–21:30",
+  "height": "一人一座一票制（所有人均需购票）；未满3周岁或1米以下婴幼儿不建议入场，坚持入场需购儿童票",
+  "showTimes": [
+   "第一场 16:30（15:00开始验票）",
+   "第二场 19:30（18:25开始验票）"
+  ],
+  "narrationAudio": "assets/jimeng/narration/circus_intro.mp3",
+  "tags": [
+   "必看",
+   "大马戏",
+   "演出",
+   "夜生活",
+   "亲子"
+  ],
+  "model": {
+   "type": "circus_dome"
+  },
+  "tips": [
+   "普通座先到先得，想坐中间前排建议验票开始后尽早入场",
+   "演出期间禁用闪光灯、自拍杆，未经允许禁止录像",
+   "一人一票一座，马戏无免票儿童（未满3岁或1米以下也不建议带入场）",
+   "剧场禁用儿童安全绳；未满16周岁需16岁以上成人陪同"
+  ],
+  "narrationExtraAudio": "assets/jimeng/narration/circus_shows.mp3"
+ },
+ {
+  "id": "c_carnival_pets",
+  "name": "马戏嘉年华与萌宠乐园",
+  "category": "animal",
+  "park": "circus",
+  "zone": "大马戏外广场",
+  "lat": 113.325488,
+  "lon": 23.005467,
+  "x": 767.3,
+  "z": -163.0,
+  "mx": 748.2741919007661,
+  "mz": -174.01011309740977,
+  "spawn": [
+   767.3,
+   -163.0
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "不用等开场！大马戏剧场外就有缤纷的马戏嘉年华主题装置（复古马车、骑士机车、奇幻戏服）供拍照打卡，还有“萌宠乐园”可以邂逅黑鼻羊、红鹮、鹈鹕、鹦鹉与猫头鹰并体验互动投喂。",
+  "photos": [
+   {
+    "src": "assets/photos/c_main_hall_1.jpg",
+    "kind": "官网剧目实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "不用等开场！大马戏剧场外就有缤纷的马戏嘉年华主题装置（复古马车、骑士机车、奇幻戏服）供拍照打卡，还有“萌宠乐园”可以邂逅黑鼻羊、红鹮、鹈鹕、鹦鹉与猫头鹰并体验互动投喂。",
+  "url": "",
+  "openHours": "观演日开园时段开放（以现场安排为准）",
+  "tags": [
+   "马戏",
+   "萌宠",
+   "打卡",
+   "免费区域"
+  ],
+  "model": {
+   "type": "circus_carnival"
+  }
+ },
+ {
+  "id": "w_gate_main",
+  "name": "长隆水上乐园正门",
+  "category": "gate",
+  "park": "water",
+  "zone": "水上乐园正门",
+  "lat": 113.31926,
+  "lon": 23.001291,
+  "x": 129.1,
+  "z": 301.1,
+  "mx": 134.8,
+  "mz": 322.4,
+  "spawn": [
+   129.1,
+   301.1
+  ],
+  "status": "season_closed",
+  "statusLabel": "季节闭园",
+  "approx": true,
+  "description": "长隆水上乐园是连续多年蝉联“全球入园人数最多水上乐园”的世界级水上王国，拥有70多套顶级玩水设备。目前为冬季，2026年水上乐园玩水经营期已结束。官网显示跨年冬季“广州长隆互动游戏嘉年华音乐盛典”部分活动区域（凭特定午后票）在16:00后开放，普通门票不含该权益；玩水项目请期待明年开园。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/hero_cover.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "这里是连续多年蝉联全球入园人数最多的水上乐园——长隆水上乐园！2025年重磅升级的风暴双响炮、冲天双浪板和磁力炮水上过山车都是世界级玩水设备，还有经典的超级造浪池和漂流河。不过现在正值冬季，2026年玩水经营期已经结束。如果您购买的是“长隆互动游戏嘉年华音乐盛典”午后票，今天16点到21点可以进入水上乐园指定活动区域参与音乐嘉年华，普通门票不包含哦。",
+  "url": "",
+  "openHours": "2026年玩水经营期已结束（冬季闭园，明年盛大开园再会）",
+  "narrationAudio": "assets/jimeng/narration/waterpark_intro.mp3",
+  "tags": [
+   "水上乐园",
+   "季节闭园",
+   "正门"
+  ],
+  "model": {
+   "type": "gate",
+   "w": 24,
+   "h": 10,
+   "color": 959977
+  }
+ },
+ {
+  "id": "w_gate_east",
+  "name": "水上乐园东门",
+  "category": "gate",
+  "park": "water",
+  "zone": "水上乐园东侧",
+  "lat": 113.321615,
+  "lon": 23.0046,
+  "x": 370.4,
+  "z": -66.7,
+  "mx": 348.4,
+  "mz": -66.7,
+  "spawn": [
+   370.4,
+   -66.7
+  ],
+  "status": "season_closed",
+  "statusLabel": "季节闭园",
+  "approx": true,
+  "description": "靠近长隆酒店与欢乐世界一侧的水上乐园东门。冬季玩水设施闭园期间，可在此辨认水上乐园片区方位。目前为冬季，2026年水上乐园玩水经营期已结束。官网显示跨年冬季“广州长隆互动游戏嘉年华音乐盛典”部分活动区域（凭特定午后票）在16:00后开放，普通门票不含该权益；玩水项目请期待明年开园。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/hero_cover.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "靠近长隆酒店与欢乐世界一侧的水上乐园东门。冬季玩水设施闭园期间，可在此辨认水上乐园片区方位。目前为冬季，2026年水上乐园玩水经营期已结束。官网显示跨年冬季“广州长隆互动游戏嘉年华音乐盛典”部分活动区域（凭特定午后票）在16:00后开放，普通门票不含该权益；玩水项目请期待明年开园。",
+  "url": "",
+  "openHours": "2026年玩水经营期已结束",
+  "tags": [
+   "东门",
+   "水上乐园"
+  ],
+  "model": {
+   "type": "gate",
+   "w": 20,
+   "h": 9,
+   "color": 165063
+  }
+ },
+ {
+  "id": "w_funnels",
+  "name": "风暴双响炮",
+  "category": "ride",
+  "park": "water",
+  "zone": "巅峰玩水区",
+  "lat": 113.318555,
+  "lon": 23.005308,
+  "x": 56.9,
+  "z": -145.4,
+  "mx": 51.2,
+  "mz": -166.7,
+  "spawn": [
+   56.9,
+   -145.4
+  ],
+  "status": "season_closed",
+  "statusLabel": "季节闭园",
+  "approx": true,
+  "description": "2025年重磅升级的国际三大巅峰玩水设备之一！由两个直径达18米的大喇叭滑道组成，中间由世界大直径透明玻璃钢滑道相连。从高达33米（相当于12层楼）的出发平台俯冲，以40公里/小时在高空回旋摆荡！ 当前冬季闭园，3D模型供你提前云游欣赏其壮观造型。",
+  "photos": [
+   {
+    "src": "assets/photos/w_funnels_1.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "2025年重磅升级的国际三大巅峰玩水设备之一！由两个直径达18米的大喇叭滑道组成，中间由世界大直径透明玻璃钢滑道相连。从高达33米（相当于12层楼）的出发平台俯冲，以40公里/小时在高空回旋摆荡！ 当前冬季闭园，3D模型供你提前云游欣赏其壮观造型。",
+  "url": "https://www.chimelong.com/gz/waterpark/exhibition/7875.html",
+  "openHours": "冬季玩水季闭园（明年开园后运营）",
+  "height": "水上项目通用要求：身高一般1.3–2.1米、体重30–100公斤（具体以设施入口规定为准）；泳衣参玩",
+  "tags": [
+   "水上乐园",
+   "世界级",
+   "刺激",
+   "季节闭园"
+  ],
+  "model": {
+   "type": "water_funnel"
+  }
+ },
+ {
+  "id": "w_surfboards",
+  "name": "冲天双浪板",
+  "category": "ride",
+  "park": "water",
+  "zone": "巅峰玩水区",
+  "lat": 113.319485,
+  "lon": 23.0054,
+  "x": 152.2,
+  "z": -155.6,
+  "mx": 174.2,
+  "mz": -155.6,
+  "spawn": [
+   152.2,
+   -155.6
+  ],
+  "status": "season_closed",
+  "statusLabel": "季节闭园",
+  "approx": true,
+  "description": "与风暴双响炮合用33米出发平台！玩家先经过超级螺旋滑道加速，再冲入两个超大冲浪板区域，体验如滑行在十米巨浪之巅的腾空快感。 当前冬季闭园，3D模型供你提前云游欣赏其壮观造型。",
+  "photos": [
+   {
+    "src": "assets/photos/w_surfboards_1.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "与风暴双响炮合用33米出发平台！玩家先经过超级螺旋滑道加速，再冲入两个超大冲浪板区域，体验如滑行在十米巨浪之巅的腾空快感。 当前冬季闭园，3D模型供你提前云游欣赏其壮观造型。",
+  "url": "https://www.chimelong.com/gz/waterpark/exhibition/7876.html",
+  "openHours": "冬季玩水季闭园（明年开园后运营）",
+  "height": "水上项目通用要求：身高一般1.3–2.1米、体重30–100公斤（具体以设施入口规定为准）；泳衣参玩",
+  "tags": [
+   "水上乐园",
+   "世界级",
+   "刺激",
+   "季节闭园"
+  ],
+  "model": {
+   "type": "water_funnel"
+  }
+ },
+ {
+  "id": "w_magnet_coaster",
+  "name": "磁力炮水上过山车",
+  "category": "ride",
+  "park": "water",
+  "zone": "巅峰玩水区",
+  "lat": 113.318486,
+  "lon": 23.003499,
+  "x": 49.8,
+  "z": 55.7,
+  "mx": 30.7,
+  "mz": 66.7,
+  "spawn": [
+   49.8,
+   55.7
+  ],
+  "status": "season_closed",
+  "statusLabel": "季节闭园",
+  "approx": true,
+  "description": "采用先进磁流体（线性电机）技术驱动！浮阀从零加速到48公里/小时，在最高21米、全长440米的缤纷彩色滑道上飞驰，全程6段磁流体电机反复推动加速提升，是同类滑道中最大的磁流体水上游乐设施。 当前冬季闭园，3D模型供你提前云游欣赏其壮观造型。",
+  "photos": [
+   {
+    "src": "assets/photos/w_magnet_coaster_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/w_magnet_coaster_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "采用先进磁流体（线性电机）技术驱动！浮阀从零加速到48公里/小时，在最高21米、全长440米的缤纷彩色滑道上飞驰，全程6段磁流体电机反复推动加速提升，是同类滑道中最大的磁流体水上游乐设施。 当前冬季闭园，3D模型供你提前云游欣赏其壮观造型。",
+  "url": "https://www.chimelong.com/gz/waterpark/exhibition/7874.html",
+  "openHours": "冬季玩水季闭园（明年开园后运营）",
+  "height": "水上项目通用要求：身高一般1.3–2.1米、体重30–100公斤（具体以设施入口规定为准）；泳衣参玩",
+  "tags": [
+   "水上乐园",
+   "世界级",
+   "刺激",
+   "季节闭园"
+  ],
+  "model": {
+   "type": "water_coaster"
+  }
+ },
+ {
+  "id": "w_wave_pool",
+  "name": "超级造浪池",
+  "category": "ride",
+  "park": "water",
+  "zone": "水上乐园",
+  "lat": 113.319363,
+  "lon": 23.004174,
+  "x": 139.7,
+  "z": -19.3,
+  "mx": 163.9,
+  "mz": -33.3,
+  "spawn": [
+   139.7,
+   -19.3
+  ],
+  "status": "season_closed",
+  "statusLabel": "季节闭园",
+  "approx": true,
+  "description": "连续多年的经典王牌设施。 目前冬季经营期已结束，设备检修休整中，明年开园再相见。",
+  "photos": [
+   {
+    "src": "assets/photos/w_wave_pool_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/w_wave_pool_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "连续多年的经典王牌设施。 目前冬季经营期已结束，设备检修休整中，明年开园再相见。",
+  "url": "https://www.chimelong.com/gz/waterpark/exhibition/2477.html",
+  "openHours": "冬季闭园（明年玩水季开放）",
+  "height": "参玩水上游乐区域须穿泳衣；12岁以下或身高1.5米以下儿童须穿浮力衣游玩",
+  "tags": [
+   "水上乐园",
+   "季节闭园"
+  ],
+  "model": {
+   "type": "water_pool_feature"
+  }
+ },
+ {
+  "id": "w_lazy_river",
+  "name": "漂流河历险",
+  "category": "ride",
+  "park": "water",
+  "zone": "水上乐园",
+  "lat": 113.320715,
+  "lon": 23.0042,
+  "x": 278.2,
+  "z": -22.2,
+  "mx": 256.2,
+  "mz": -22.2,
+  "spawn": [
+   278.2,
+   -22.2
+  ],
+  "status": "season_closed",
+  "statusLabel": "季节闭园",
+  "approx": true,
+  "description": "长隆水上乐园人气玩水设施。 目前冬季经营期已结束，设备检修休整中，明年开园再相见。",
+  "photos": [
+   {
+    "src": "assets/photos/w_lazy_river_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/w_lazy_river_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "长隆水上乐园人气玩水设施。 目前冬季经营期已结束，设备检修休整中，明年开园再相见。",
+  "url": "https://www.chimelong.com/gz/waterpark/exhibition/2494.html",
+  "openHours": "冬季闭园（明年玩水季开放）",
+  "height": "参玩水上游乐区域须穿泳衣；12岁以下或身高1.5米以下儿童须穿浮力衣游玩",
+  "tags": [
+   "水上乐园",
+   "季节闭园"
+  ],
+  "model": {
+   "type": "water_pool_feature"
+  }
+ },
+ {
+  "id": "w_rocking_wheel",
+  "name": "摇滚巨轮",
+  "category": "ride",
+  "park": "water",
+  "zone": "水上乐园",
+  "lat": 113.320614,
+  "lon": 23.0049,
+  "x": 267.9,
+  "z": -100.0,
+  "mx": 245.9,
+  "mz": -100.0,
+  "spawn": [
+   267.9,
+   -100.0
+  ],
+  "status": "season_closed",
+  "statusLabel": "季节闭园",
+  "approx": true,
+  "description": "连续多年的经典王牌设施。 目前冬季经营期已结束，设备检修休整中，明年开园再相见。",
+  "photos": [
+   {
+    "src": "assets/photos/w_rocking_wheel_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/w_rocking_wheel_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "连续多年的经典王牌设施。 目前冬季经营期已结束，设备检修休整中，明年开园再相见。",
+  "url": "https://www.chimelong.com/gz/waterpark/exhibition/2484.html",
+  "openHours": "冬季闭园（明年玩水季开放）",
+  "height": "参玩水上游乐区域须穿泳衣；12岁以下或身高1.5米以下儿童须穿浮力衣游玩",
+  "tags": [
+   "水上乐园",
+   "季节闭园"
+  ],
+  "model": {
+   "type": "water_pool_feature"
+  }
+ },
+ {
+  "id": "w_racing_slide",
+  "name": "急驰滑道",
+  "category": "ride",
+  "park": "water",
+  "zone": "水上乐园",
+  "lat": 113.318986,
+  "lon": 23.0033,
+  "x": 101.0,
+  "z": 77.8,
+  "mx": 123.0,
+  "mz": 77.8,
+  "spawn": [
+   101.0,
+   77.8
+  ],
+  "status": "season_closed",
+  "statusLabel": "季节闭园",
+  "approx": true,
+  "description": "长隆水上乐园人气玩水设施。 目前冬季经营期已结束，设备检修休整中，明年开园再相见。",
+  "photos": [
+   {
+    "src": "assets/photos/w_racing_slide_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/w_racing_slide_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "长隆水上乐园人气玩水设施。 目前冬季经营期已结束，设备检修休整中，明年开园再相见。",
+  "url": "https://www.chimelong.com/gz/waterpark/exhibition/2484.html",
+  "openHours": "冬季闭园（明年玩水季开放）",
+  "height": "参玩水上游乐区域须穿泳衣；12岁以下或身高1.5米以下儿童须穿浮力衣游玩",
+  "tags": [
+   "水上乐园",
+   "季节闭园"
+  ],
+  "model": {
+   "type": "water_pool_feature"
+  }
+ },
+ {
+  "id": "w_vertical_limit",
+  "name": "垂直极限",
+  "category": "ride",
+  "park": "water",
+  "zone": "水上乐园",
+  "lat": 113.319387,
+  "lon": 23.006299,
+  "x": 142.1,
+  "z": -255.5,
+  "mx": 123.0,
+  "mz": -244.5,
+  "spawn": [
+   142.1,
+   -255.5
+  ],
+  "status": "season_closed",
+  "statusLabel": "季节闭园",
+  "approx": true,
+  "description": "长隆水上乐园人气玩水设施。 目前冬季经营期已结束，设备检修休整中，明年开园再相见。",
+  "photos": [
+   {
+    "src": "assets/photos/w_vertical_limit_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/w_vertical_limit_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "长隆水上乐园人气玩水设施。 目前冬季经营期已结束，设备检修休整中，明年开园再相见。",
+  "url": "https://www.chimelong.com/gz/waterpark/exhibition/2474.html",
+  "openHours": "冬季闭园（明年玩水季开放）",
+  "height": "参玩水上游乐区域须穿泳衣；12岁以下或身高1.5米以下儿童须穿浮力衣游玩",
+  "tags": [
+   "水上乐园",
+   "季节闭园"
+  ],
+  "model": {
+   "type": "water_pool_feature"
+  }
+ },
+ {
+  "id": "w_family_slide",
+  "name": "合家欢滑道",
+  "category": "ride",
+  "park": "water",
+  "zone": "水上乐园",
+  "lat": 113.319864,
+  "lon": 23.002274,
+  "x": 191.0,
+  "z": 191.8,
+  "mx": 215.2,
+  "mz": 177.8,
+  "spawn": [
+   191.0,
+   191.8
+  ],
+  "status": "season_closed",
+  "statusLabel": "季节闭园",
+  "approx": true,
+  "description": "长隆水上乐园人气玩水设施。 目前冬季经营期已结束，设备检修休整中，明年开园再相见。",
+  "photos": [
+   {
+    "src": "assets/photos/w_family_slide_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/w_family_slide_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "长隆水上乐园人气玩水设施。 目前冬季经营期已结束，设备检修休整中，明年开园再相见。",
+  "url": "https://www.chimelong.com/gz/waterpark/exhibition/2492.html",
+  "openHours": "冬季闭园（明年玩水季开放）",
+  "height": "参玩水上游乐区域须穿泳衣；12岁以下或身高1.5米以下儿童须穿浮力衣游玩",
+  "tags": [
+   "水上乐园",
+   "季节闭园"
+  ],
+  "model": {
+   "type": "water_pool_feature"
+  }
+ },
+ {
+  "id": "w_kids_water",
+  "name": "奇妙亲子水城",
+  "category": "ride",
+  "park": "water",
+  "zone": "水上乐园",
+  "lat": 113.318987,
+  "lon": 23.002201,
+  "x": 101.1,
+  "z": 199.9,
+  "mx": 82.0,
+  "mz": 188.9,
+  "spawn": [
+   101.1,
+   199.9
+  ],
+  "status": "season_closed",
+  "statusLabel": "季节闭园",
+  "approx": true,
+  "description": "长隆水上乐园人气玩水设施。 目前冬季经营期已结束，设备检修休整中，明年开园再相见。",
+  "photos": [
+   {
+    "src": "assets/photos/w_kids_water_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/w_kids_water_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "长隆水上乐园人气玩水设施。 目前冬季经营期已结束，设备检修休整中，明年开园再相见。",
+  "url": "https://www.chimelong.com/gz/waterpark/exhibition/2487.html",
+  "openHours": "冬季闭园（明年玩水季开放）",
+  "height": "参玩水上游乐区域须穿泳衣；12岁以下或身高1.5米以下儿童须穿浮力衣游玩",
+  "tags": [
+   "水上乐园",
+   "季节闭园"
+  ],
+  "model": {
+   "type": "water_pool_feature"
+  }
+ },
+ {
+  "id": "b_gate",
+  "name": "长隆飞鸟乐园正门",
+  "category": "gate",
+  "park": "birds",
+  "zone": "飞鸟乐园",
+  "lat": 113.274054,
+  "lon": 23.026933,
+  "x": -4503.0,
+  "z": -2548.6,
+  "mx": -4508.7,
+  "mz": -2569.9,
+  "spawn": [
+   -4503.0,
+   -2548.6
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "长隆飞鸟乐园位于番禺会江/大石区域（真实坐标距主度假区约5公里），主园区外的独立主题公园。公共交通推荐地铁2号线“会江站”C出口出站换乘园区免费接驳车（车程约3–4分钟）。门票标准票¥100、优惠票¥70、青少年¥80（动物世界+飞鸟乐园2日套票¥380，以购票页为准）。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_safari.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "欢迎来到长隆飞鸟乐园！很多游客不知道，飞鸟乐园不在主度假区内，而是位于番禺会江附近，距离主园区约5公里。公共交通最方便的方式是坐地铁2号线到会江站C出口，换乘园区免费接驳车。这里最大的优势是鸟类大多自由散养，可以近距离观赏。今天开放时间是9点半到18点，下午5点停止入园。王牌演出“百鸟飞歌”非常壮观！",
+  "url": "https://www.chimelong.com/gz/birdspark/",
+  "openHours": "9:30–18:00（截止入园时间参考17:00）",
+  "narrationAudio": "assets/jimeng/narration/birds_intro.mp3",
+  "tags": [
+   "飞鸟乐园",
+   "正门",
+   "会江站接驳",
+   "跨园区交通"
+  ],
+  "model": {
+   "type": "gate",
+   "w": 20,
+   "h": 10,
+   "color": 959977
+  }
+ },
+ {
+  "id": "b_swan_lake",
+  "name": "飞鸟天鹅湖（黑天鹅湖）",
+  "category": "animal",
+  "park": "birds",
+  "zone": "飞鸟乐园",
+  "lat": 113.270995,
+  "lon": 23.025925,
+  "x": -4816.5,
+  "z": -2436.6,
+  "mx": -4838.5,
+  "mz": -2436.6,
+  "spawn": [
+   -4816.5,
+   -2436.6
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "飞鸟乐园南侧大片清澈湖面，成群黑天鹅与雏鹅自在游弋，景色宁静优美，进门不久就能看到。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_safari.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "飞鸟乐园南侧大片清澈湖面，成群黑天鹅与雏鹅自在游弋，景色宁静优美，进门不久就能看到。",
+  "url": "",
+  "openHours": "9:30–18:00",
+  "tags": [
+   "飞鸟乐园",
+   "飞鸟天鹅湖"
+  ],
+  "model": {
+   "type": "bird_canopy"
+  }
+ },
+ {
+  "id": "b_boat",
+  "name": "乘船探索秘境",
+  "category": "animal",
+  "park": "birds",
+  "zone": "飞鸟乐园",
+  "lat": 113.271487,
+  "lon": 23.031378,
+  "x": -4766.1,
+  "z": -3042.6,
+  "mx": -4790.3,
+  "mz": -3056.6,
+  "spawn": [
+   -4766.1,
+   -3042.6
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "乘游船、听讲解！穿梭在岛岛相连、树木茂盛的湿地水道中，近距离观赏来自世界五大洲30多种、近千只珍稀鸟类，科普导游为你揭秘原生态湿地趣闻。",
+  "photos": [
+   {
+    "src": "assets/photos/b_boat_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/b_boat_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "在飞鸟乐园最惬意的玩法就是“乘船探索秘境”了！您将乘坐游船穿梭在岛屿与红树林水道之间，近距离观赏来自世界五大洲30多种、近千只珍稀鸟类，还有专业导游讲解湿地生态。乘船需要另外购票，参考票价为每人35元，大船限乘10人、小船限乘8人，游船中途不停靠，运营时间一般为11点到17点。",
+  "url": "https://www.chimelong.com/gz/birdspark/exhibition/2510.html",
+  "openHours": "参考运营时段 11:00–17:00（以当天现场公告为准）",
+  "tips": [
+   "游船需另购票：参考35元/人/次（包船半小时600元可坐8人），以现场公示为准",
+   "大船限乘10人、小船限乘8人（含婴幼儿）",
+   "游船环绕秘境一圈中途不停靠，船票售出后不改不退"
+  ],
+  "narrationAudio": "assets/jimeng/narration/birds_boat.mp3",
+  "tags": [
+   "飞鸟乐园",
+   "乘船探索秘境"
+  ],
+  "model": {
+   "type": "boat_dock"
+  }
+ },
+ {
+  "id": "b_flamingo_island",
+  "name": "火烈鸟岛",
+  "category": "animal",
+  "park": "birds",
+  "zone": "飞鸟乐园",
+  "lat": 113.273554,
+  "lon": 23.028142,
+  "x": -4554.3,
+  "z": -2682.9,
+  "mx": -4565.3450158986525,
+  "mz": -2663.8483672336342,
+  "spawn": [
+   -4554.3,
+   -2682.9
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "艳丽、成群结队的火烈鸟欢迎你的到来！粉红湖泊与鸟群相映，超级适合拍照，还可以了解火烈鸟保育员课程。",
+  "photos": [
+   {
+    "src": "assets/photos/b_flamingo_island_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/b_flamingo_island_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "艳丽、成群结队的火烈鸟欢迎你的到来！粉红湖泊与鸟群相映，超级适合拍照，还可以了解火烈鸟保育员课程。",
+  "url": "https://www.chimelong.com/gz/birdspark/exhibition/2509.html",
+  "openHours": "9:30–18:00",
+  "tags": [
+   "飞鸟乐园",
+   "火烈鸟岛"
+  ],
+  "model": {
+   "type": "flamingo_pond"
+  }
+ },
+ {
+  "id": "b_red_ibis",
+  "name": "红鹮岛",
+  "category": "animal",
+  "park": "birds",
+  "zone": "飞鸟乐园",
+  "lat": 113.273537,
+  "lon": 23.028057,
+  "x": -4556.0,
+  "z": -2673.5,
+  "mx": -4571.6,
+  "mz": -2657.9,
+  "spawn": [
+   -4556.0,
+   -2673.5
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "美洲红鹮浑身鲜红如霞，成群栖息在绿树碧水之间，是飞鸟乐园色彩最惊艳的展区之一。",
+  "photos": [
+   {
+    "src": "assets/photos/b_red_ibis_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/b_red_ibis_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "美洲红鹮浑身鲜红如霞，成群栖息在绿树碧水之间，是飞鸟乐园色彩最惊艳的展区之一。",
+  "url": "https://www.chimelong.com/gz/birdspark/exhibition/2518.html",
+  "openHours": "9:30–18:00",
+  "tags": [
+   "飞鸟乐园",
+   "红鹮岛"
+  ],
+  "model": {
+   "type": "bird_canopy"
+  }
+ },
+ {
+  "id": "b_crane_bay",
+  "name": "仙鹤湾",
+  "category": "animal",
+  "park": "birds",
+  "zone": "飞鸟乐园",
+  "lat": 113.271197,
+  "lon": 23.02776,
+  "x": -4795.8,
+  "z": -2640.5,
+  "mx": -4776.750647342091,
+  "mz": -2629.5292424729273,
+  "spawn": [
+   -4795.8,
+   -2640.5
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "拥有丹顶鹤、白鹤、黑颈鹤等11种珍稀鹤类，湿地植物与动物融合的原生态栖息地，“鹤鹤有名”。",
+  "photos": [
+   {
+    "src": "assets/photos/b_crane_bay_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/b_crane_bay_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "拥有丹顶鹤、白鹤、黑颈鹤等11种珍稀鹤类，湿地植物与动物融合的原生态栖息地，“鹤鹤有名”。",
+  "url": "https://www.chimelong.com/gz/birdspark/exhibition/2507.html",
+  "openHours": "9:30–18:00",
+  "tags": [
+   "飞鸟乐园",
+   "仙鹤湾"
+  ],
+  "model": {
+   "type": "bird_canopy"
+  }
+ },
+ {
+  "id": "b_pelican_home",
+  "name": "鹈鹕之家",
+  "category": "animal",
+  "park": "birds",
+  "zone": "飞鸟乐园",
+  "lat": 113.268439,
+  "lon": 23.031648,
+  "x": -5078.4,
+  "z": -3072.6,
+  "mx": -5062.868276569268,
+  "mz": -3088.1485263116306,
+  "spawn": [
+   -5078.4,
+   -3072.6
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "大嘴鹈鹕的家！观察鹈鹕如何用巨大的喉囊捕鱼，还能在科普小课堂了解它们的趣事。",
+  "photos": [
+   {
+    "src": "assets/photos/b_pelican_home_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/b_pelican_home_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "大嘴鹈鹕的家！观察鹈鹕如何用巨大的喉囊捕鱼，还能在科普小课堂了解它们的趣事。",
+  "url": "https://www.chimelong.com/gz/birdspark/exhibition/2511.html",
+  "openHours": "鹈鹕科普参考场次：12:30 / 15:00（以现场为准）",
+  "tags": [
+   "飞鸟乐园",
+   "鹈鹕之家"
+  ],
+  "model": {
+   "type": "bird_canopy"
+  }
+ },
+ {
+  "id": "b_hippo",
+  "name": "河马空间",
+  "category": "animal",
+  "park": "birds",
+  "zone": "飞鸟乐园",
+  "lat": 113.268906,
+  "lon": 23.0296,
+  "x": -5030.5,
+  "z": -2845.0,
+  "mx": -5052.5,
+  "mz": -2845.0,
+  "spawn": [
+   -5030.5,
+   -2845.0
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "近距离观察憨态可掬的大河马泡澡、张血盆大口与潜水，陆上水下视角结合。",
+  "photos": [
+   {
+    "src": "assets/photos/b_hippo_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/b_hippo_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "近距离观察憨态可掬的大河马泡澡、张血盆大口与潜水，陆上水下视角结合。",
+  "url": "https://www.chimelong.com/gz/birdspark/exhibition/2514.html",
+  "openHours": "9:30–18:00",
+  "tags": [
+   "飞鸟乐园",
+   "河马空间"
+  ],
+  "model": {
+   "type": "hippo_pool"
+  }
+ },
+ {
+  "id": "b_crocodile",
+  "name": "鳄鱼岛",
+  "category": "animal",
+  "park": "birds",
+  "zone": "飞鸟乐园",
+  "lat": 113.270299,
+  "lon": 23.029675,
+  "x": -4887.8,
+  "z": -2853.3,
+  "mx": -4909.8,
+  "mz": -2853.3,
+  "spawn": [
+   -4887.8,
+   -2853.3
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "湖心小岛与浅滩上栖息着鳄鱼，保持安全距离观察这些古老爬行动物的霸主气场。",
+  "photos": [
+   {
+    "src": "assets/photos/b_crocodile_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/b_crocodile_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "湖心小岛与浅滩上栖息着鳄鱼，保持安全距离观察这些古老爬行动物的霸主气场。",
+  "url": "https://www.chimelong.com/gz/birdspark/exhibition/2514.html",
+  "openHours": "鳄鱼科普参考场次：13:00 / 15:00",
+  "tags": [
+   "飞鸟乐园",
+   "鳄鱼岛"
+  ],
+  "model": {
+   "type": "hippo_pool"
+  }
+ },
+ {
+  "id": "b_nile_valley",
+  "name": "尼罗河谷",
+  "category": "animal",
+  "park": "birds",
+  "zone": "飞鸟乐园",
+  "lat": 113.270038,
+  "lon": 23.0311,
+  "x": -4914.6,
+  "z": -3011.7,
+  "mx": -4936.6,
+  "mz": -3011.7,
+  "spawn": [
+   -4914.6,
+   -3011.7
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "重现非洲尼罗河沿岸生态风貌的展区，珍稀水禽与爬行动物在此栖息。",
+  "photos": [
+   {
+    "src": "assets/photos/b_nile_valley_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/b_nile_valley_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "重现非洲尼罗河沿岸生态风貌的展区，珍稀水禽与爬行动物在此栖息。",
+  "url": "https://www.chimelong.com/gz/birdspark/exhibition/2511.html",
+  "openHours": "科普参考场次：13:30 / 16:00",
+  "tags": [
+   "飞鸟乐园",
+   "尼罗河谷"
+  ],
+  "model": {
+   "type": "bird_canopy"
+  }
+ },
+ {
+  "id": "b_flower_bird",
+  "name": "花鸟世界",
+  "category": "animal",
+  "park": "birds",
+  "zone": "飞鸟乐园",
+  "lat": 113.27161,
+  "lon": 23.030857,
+  "x": -4753.5,
+  "z": -2984.7,
+  "mx": -4734.410246811472,
+  "mz": -2973.710603589391,
+  "spawn": [
+   -4753.5,
+   -2984.7
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "花和鸟的世界！金刚鹦鹉、灰鹦鹉、大白鹭、鹰头鹦鹉、折衷鹦鹉就在你左右，色彩斑斓。",
+  "photos": [
+   {
+    "src": "assets/photos/b_flower_bird_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/b_flower_bird_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "花和鸟的世界！金刚鹦鹉、灰鹦鹉、大白鹭、鹰头鹦鹉、折衷鹦鹉就在你左右，色彩斑斓。",
+  "url": "https://www.chimelong.com/gz/birdspark/exhibition/2511.html",
+  "openHours": "9:30–18:00",
+  "tags": [
+   "飞鸟乐园",
+   "花鸟世界"
+  ],
+  "model": {
+   "type": "bird_canopy"
+  }
+ },
+ {
+  "id": "b_kids_land",
+  "name": "儿童乐园",
+  "category": "ride",
+  "park": "birds",
+  "zone": "飞鸟乐园",
+  "lat": 113.273007,
+  "lon": 23.030069,
+  "x": -4610.3,
+  "z": -2897.1,
+  "mx": -4586.009979949746,
+  "mz": -2883.088817594126,
+  "spawn": [
+   -4610.3,
+   -2897.1
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "专为孩子们打造的户外拓展与游乐天地，让小朋友在亲近自然之余尽情撒欢玩耍。",
+  "photos": [
+   {
+    "src": "assets/photos/b_kids_land_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/b_kids_land_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "专为孩子们打造的户外拓展与游乐天地，让小朋友在亲近自然之余尽情撒欢玩耍。",
+  "url": "https://www.chimelong.com/gz/birdspark/exhibition/2512.html",
+  "openHours": "10:30–17:30（参考）",
+  "tags": [
+   "飞鸟乐园",
+   "儿童乐园"
+  ],
+  "model": {
+   "type": "kiddie_ride",
+   "color": 16096779
+  }
+ },
+ {
+  "id": "b_elf_house",
+  "name": "奇妙精灵馆",
+  "category": "animal",
+  "park": "birds",
+  "zone": "飞鸟乐园",
+  "lat": 113.274044,
+  "lon": 23.028753,
+  "x": -4504.1,
+  "z": -2750.8,
+  "mx": -4509.8,
+  "mz": -2772.1,
+  "spawn": [
+   -4504.1,
+   -2750.8
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "室内主题展馆，展示两栖爬行类、小型萌宠与神奇鸟类精灵，冬暖夏凉，也是研学小课堂的举办地。",
+  "photos": [
+   {
+    "src": "assets/photos/b_elf_house_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/b_elf_house_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "室内主题展馆，展示两栖爬行类、小型萌宠与神奇鸟类精灵，冬暖夏凉，也是研学小课堂的举办地。",
+  "url": "https://www.chimelong.com/gz/birdspark/exhibition/2515.html",
+  "openHours": "9:30–18:00（室内场馆，雨天/酷暑首选）",
+  "tags": [
+   "飞鸟乐园",
+   "奇妙精灵馆"
+  ],
+  "model": {
+   "type": "theatre",
+   "color": 889992
+  }
+ },
+ {
+  "id": "b_breeding",
+  "name": "鸟类繁育中心",
+  "category": "animal",
+  "park": "birds",
+  "zone": "飞鸟乐园",
+  "lat": 113.271618,
+  "lon": 23.026822,
+  "x": -4752.7,
+  "z": -2536.3,
+  "mx": -4733.6,
+  "mz": -2525.3,
+  "spawn": [
+   -4752.7,
+   -2536.3
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "高精尖的鸟类繁育科普基地！透过观察窗了解鸟蛋孵化、胎心监测与珍稀雏鸟保育的全过程，感受生命诞生的奇妙。",
+  "photos": [
+   {
+    "src": "assets/photos/b_breeding_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/b_breeding_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "高精尖的鸟类繁育科普基地！透过观察窗了解鸟蛋孵化、胎心监测与珍稀雏鸟保育的全过程，感受生命诞生的奇妙。",
+  "url": "https://www.chimelong.com/gz/birdspark/exhibition/2515.html",
+  "openHours": "科普参考：象龟驿站10:00/14:00，其他以现场为准",
+  "tags": [
+   "飞鸟乐园",
+   "鸟类繁育中心"
+  ],
+  "model": {
+   "type": "bird_canopy"
+  }
+ },
+ {
+  "id": "b_tortoise",
+  "name": "象龟科普驿站",
+  "category": "animal",
+  "park": "birds",
+  "zone": "飞鸟乐园",
+  "lat": 113.272779,
+  "lon": 23.027206,
+  "x": -4633.7,
+  "z": -2578.9,
+  "mx": -4649.251370591376,
+  "mz": -2594.446292228749,
+  "spawn": [
+   -4633.7,
+   -2578.9
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "观察体型巨大的陆龟，了解象龟长寿的秘诀，感受慢节奏的生命力量。",
+  "photos": [
+   {
+    "src": "assets/photos/b_tortoise_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/b_tortoise_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "观察体型巨大的陆龟，了解象龟长寿的秘诀，感受慢节奏的生命力量。",
+  "url": "https://www.chimelong.com/gz/birdspark/exhibition/2513.html",
+  "openHours": "参考科普场次：10:00 / 14:00",
+  "tags": [
+   "飞鸟乐园",
+   "象龟科普驿站"
+  ],
+  "model": {
+   "type": "bird_canopy"
+  }
+ },
+ {
+  "id": "b_flying_show",
+  "name": "百鸟飞歌（王牌放飞表演）",
+  "category": "show",
+  "park": "birds",
+  "zone": "飞鸟乐园",
+  "lat": 113.271653,
+  "lon": 23.029877,
+  "x": -4749.1,
+  "z": -2875.8,
+  "mx": -4760.1376104232495,
+  "mz": -2856.7557348806536,
+  "spawn": [
+   -4749.1,
+   -2875.8
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "飞鸟乐园最震撼的招牌表演！成百上千只鹭鸟、鹈鹕、红鹮、火烈鸟等成群结队从头顶飞过湖面，翅膀扑腾声响彻湿地，场面极其壮观，务必提前占好观景位。",
+  "photos": [
+   {
+    "src": "assets/photos/b_flying_show_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/b_flying_show_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "飞鸟乐园最震撼的招牌表演！成百上千只鹭鸟、鹈鹕、红鹮、火烈鸟等成群结队从头顶飞过湖面，翅膀扑腾声响彻湿地，场面极其壮观，务必提前占好观景位。",
+  "url": "https://www.chimelong.com/gz/birdspark/exhibition/2509.html",
+  "openHours": "王牌放飞参考场次：11:30 / 15:30（具体以当天园区现场公告为准）",
+  "tags": [
+   "飞鸟乐园",
+   "百鸟飞歌"
+  ],
+  "model": {
+   "type": "amphitheatre"
+  }
+ },
+ {
+  "id": "b_wetland_show",
+  "name": "湿地精灵与飞禽密码",
+  "category": "show",
+  "park": "birds",
+  "zone": "飞鸟乐园",
+  "lat": 113.269575,
+  "lon": 23.027646,
+  "x": -4962.0,
+  "z": -2627.8,
+  "mx": -4984.0,
+  "mz": -2627.8,
+  "spawn": [
+   -4962.0,
+   -2627.8
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "生动有趣的湿地鸟类行为展示课堂，了解鸟类飞翔的奥秘、迁徙的智慧与保育知识。",
+  "photos": [
+   {
+    "src": "assets/photos/b_wetland_show_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/b_wetland_show_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "生动有趣的湿地鸟类行为展示课堂，了解鸟类飞翔的奥秘、迁徙的智慧与保育知识。",
+  "url": "https://www.chimelong.com/gz/birdspark/exhibition/2517.html",
+  "openHours": "湿地精灵参考10:00/14:00；飞禽密码参考16:30",
+  "tags": [
+   "飞鸟乐园",
+   "湿地精灵与飞禽密码"
+  ],
+  "model": {
+   "type": "bird_canopy"
+  }
+ },
+ {
+  "id": "h_chimelong",
+  "name": "长隆酒店（白虎餐厅）",
+  "category": "hotel",
+  "park": "hotel",
+  "zone": "度假酒店",
+  "lat": 113.322474,
+  "lon": 23.004072,
+  "x": 458.4,
+  "z": -8.0,
+  "mx": 436.4,
+  "mz": -8.0,
+  "spawn": [
+   458.4,
+   -8.0
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "长隆度假区核心位置的旗舰生态度假酒店，环抱亚热带园林。招牌“白虎自助餐厅”可以一边享用自助餐一边近距离观赏白虎，还有火烈鸟岛、超大泳池与亲子探趣房型。住客可享一票多园等专属权益（以套餐为准）。",
+  "photos": [
+   {
+    "src": "assets/photos/h_chimelong_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/h_chimelong_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "打算住一晚深度游长隆，三家官方酒店各有特色：长隆酒店是经典之选，有著名的白虎自助餐厅，边用餐边看白虎；长隆熊猫酒店就在大马戏旁边，萌萌、帅帅、酷酷等亲子房型充满童趣，步行去欢乐世界北门和大马戏都很近；香江酒店靠近动物世界北门和105国道，性价比不错。三家酒店都是下午3点入住、次日11点退房，住客可享免费行李寄存和停车授权。",
+  "url": "https://www.chimelong.com/gz/chimelonghotel/",
+  "openHours": "全年营业（入住15:00 / 退房11:00）",
+  "tips": [
+   "入住时间：15:00；退房时间：次日11:00。住客行李贮存免费、停车免费（需提前在前台或礼宾部办理授权）。",
+   "可通过长隆旅游APP/微信小程序预订“酒店+乐园”套票，性价比更高",
+   "生日当天注册会员并在指定餐厅消费可享自助餐净价5折（以会员规则为准）"
+  ],
+  "tags": [
+   "酒店",
+   "住宿",
+   "套票"
+  ],
+  "model": {
+   "type": "chimelong_hotel"
+  },
+  "narrationAudio": "assets/jimeng/narration/hotels_intro.mp3"
+ },
+ {
+  "id": "h_panda",
+  "name": "长隆熊猫酒店",
+  "category": "hotel",
+  "park": "hotel",
+  "zone": "度假酒店",
+  "lat": 113.326419,
+  "lon": 23.008286,
+  "x": 862.7,
+  "z": -476.3,
+  "mx": 855.5,
+  "mz": -503.3,
+  "spawn": [
+   862.7,
+   -476.3
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "以大熊猫三胞胎“萌帅酷”为主题打造的梦幻城堡酒店！拥有萌萌房（粉红可爱）、帅帅房（奔放红调）、酷酷房（活力橙调）与王子家庭房四大主题房型。熊猫自助餐厅萌趣十足，地理位置优越，步行可达欢乐世界北门与长隆国际大马戏。",
+  "photos": [
+   {
+    "src": "assets/photos/h_panda_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/h_panda_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "打算住一晚深度游长隆，三家官方酒店各有特色：长隆酒店是经典之选，有著名的白虎自助餐厅，边用餐边看白虎；长隆熊猫酒店就在大马戏旁边，萌萌、帅帅、酷酷等亲子房型充满童趣，步行去欢乐世界北门和大马戏都很近；香江酒店靠近动物世界北门和105国道，性价比不错。三家酒店都是下午3点入住、次日11点退房，住客可享免费行李寄存和停车授权。",
+  "url": "https://www.chimelong.com/gz/pandahotel/",
+  "openHours": "全年营业（入住15:00 / 退房11:00）",
+  "tips": [
+   "入住时间：15:00；退房时间：次日11:00。住客寄存与停车免费（停车需办理授权）。住客可享提前入园或专属通道等酒店权益（以当期政策为准）。",
+   "可通过长隆旅游APP/微信小程序预订“酒店+乐园”套票，性价比更高",
+   "生日当天注册会员并在指定餐厅消费可享自助餐净价5折（以会员规则为准）"
+  ],
+  "tags": [
+   "酒店",
+   "住宿",
+   "套票"
+  ],
+  "model": {
+   "type": "panda_hotel"
+  },
+  "narrationAudio": "assets/jimeng/narration/hotels_intro.mp3"
+ },
+ {
+  "id": "h_xiangjiang",
+  "name": "长隆香江酒店",
+  "category": "hotel",
+  "park": "hotel",
+  "zone": "度假酒店",
+  "lat": 113.305558,
+  "lon": 23.012052,
+  "x": -1274.9,
+  "z": -894.8,
+  "mx": -1296.9,
+  "mz": -894.8,
+  "spawn": [
+   -1274.9,
+   -894.8
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "位于野生动物世界北门西北侧（近香江大道/105国道），以岭南风情与动物主题结合为特色，性价比突出，适合第二天一早冲野生动物世界北门的家庭。周边餐饮与生活配套丰富。",
+  "photos": [
+   {
+    "src": "assets/photos/h_xiangjiang_1.jpg",
+    "kind": "官网实拍"
+   },
+   {
+    "src": "assets/photos/h_xiangjiang_2.jpg",
+    "kind": "官网实拍"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "打算住一晚深度游长隆，三家官方酒店各有特色：长隆酒店是经典之选，有著名的白虎自助餐厅，边用餐边看白虎；长隆熊猫酒店就在大马戏旁边，萌萌、帅帅、酷酷等亲子房型充满童趣，步行去欢乐世界北门和大马戏都很近；香江酒店靠近动物世界北门和105国道，性价比不错。三家酒店都是下午3点入住、次日11点退房，住客可享免费行李寄存和停车授权。",
+  "url": "https://www.chimelong.com/gz/xjHotel/",
+  "openHours": "全年营业（入住15:00 / 退房11:00）",
+  "tips": [
+   "入住时间：15:00；退房时间：次日11:00。住客行李寄存免费（需礼宾部授权）、停车免费。",
+   "可通过长隆旅游APP/微信小程序预订“酒店+乐园”套票，性价比更高",
+   "生日当天注册会员并在指定餐厅消费可享自助餐净价5折（以会员规则为准）"
+  ],
+  "tags": [
+   "酒店",
+   "住宿",
+   "套票"
+  ],
+  "model": {
+   "type": "hotel_generic"
+  },
+  "narrationAudio": "assets/jimeng/narration/hotels_intro.mp3"
+ },
+ {
+  "id": "t_metro_e",
+  "name": "汉溪长隆地铁站 E出口（推荐）",
+  "category": "transport",
+  "park": "transit",
+  "zone": "地铁广场",
+  "lat": 113.324164,
+  "lon": 22.997179,
+  "x": 631.6,
+  "z": 758.0,
+  "mx": 631.6,
+  "mz": 780.0,
+  "spawn": [
+   631.6,
+   758.0
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "广州地铁3号线与7号线交汇的“汉溪长隆站”E出口。出站即到长隆地铁广场，步行约5分钟到欢乐世界南门，广场旁设有免费穿梭巴士站可前往野生动物世界、大马戏和各酒店。也是广州南站方向（7号线直达，约15–20分钟）抵达长隆的首选出口。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/hero_cover.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "您现在位于汉溪长隆站外的地铁广场。乘坐地铁3号线或7号线，从D出口或E出口出站，步行约三分钟就能到达长隆欢乐世界南门。广场旁是免费穿梭巴士站，可直达野生动物世界、长隆酒店、熊猫酒店和大马戏。如果坐广东城际到广州长隆站，可从E口出站，换乘地铁或接驳巴士进园。",
+  "url": "",
+  "openHours": "地铁运营约06:04–00:03（以广州地铁官方为准）",
+  "narrationAudio": "assets/jimeng/narration/metro_plaza.mp3",
+  "tags": [
+   "地铁",
+   "3号线",
+   "7号线",
+   "交通",
+   "入口"
+  ],
+  "model": {
+   "type": "metro_entrance"
+  }
+ },
+ {
+  "id": "t_metro_d",
+  "name": "汉溪长隆地铁站 D出口",
+  "category": "transport",
+  "park": "transit",
+  "zone": "地铁广场",
+  "lat": 113.324901,
+  "lon": 22.997408,
+  "x": 707.1,
+  "z": 732.6,
+  "mx": 726.2,
+  "mz": 721.6,
+  "spawn": [
+   707.1,
+   732.6
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "汉溪长隆站D出口，与E出口一样直达长隆地铁广场。步行前往欢乐世界南门非常方便，周边有时代芳华里、K11 Select等商业配套可解决用餐。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/hero_cover.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "汉溪长隆站D出口，与E出口一样直达长隆地铁广场。步行前往欢乐世界南门非常方便，周边有时代芳华里、K11 Select等商业配套可解决用餐。",
+  "url": "",
+  "openHours": "地铁运营约06:04–00:03",
+  "tags": [
+   "地铁",
+   "D出口",
+   "交通"
+  ],
+  "model": {
+   "type": "metro_entrance"
+  }
+ },
+ {
+  "id": "t_intercity_e",
+  "name": "城际广州长隆站（E出入口）",
+  "category": "transport",
+  "park": "transit",
+  "zone": "城际车站",
+  "lat": 113.321767,
+  "lon": 22.994508,
+  "x": 386.0,
+  "z": 1054.9,
+  "mx": 394.0,
+  "mz": 1041.0,
+  "spawn": [
+   386.0,
+   1054.9
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "广东城际线“广州长隆站”（位于汉溪长隆站南侧）。官方推荐路线：从E出口离站后，步行至地铁汉溪长隆站A入口方向，通过地铁D/E出口或免费接驳巴士前往各园区与酒店。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/hero_cover.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "广东城际线“广州长隆站”（位于汉溪长隆站南侧）。官方推荐路线：从E出口离站后，步行至地铁汉溪长隆站A入口方向，通过地铁D/E出口或免费接驳巴士前往各园区与酒店。",
+  "url": "",
+  "openHours": "以广东城际当日列车时刻表为准",
+  "tags": [
+   "城际",
+   "轻轨",
+   "交通"
+  ],
+  "model": {
+   "type": "rail_station"
+  }
+ },
+ {
+  "id": "t_shuttle_hub",
+  "name": "度假区免费穿梭巴士站",
+  "category": "transport",
+  "park": "transit",
+  "zone": "地铁广场",
+  "lat": 113.323814,
+  "lon": 22.997454,
+  "x": 595.7,
+  "z": 727.5,
+  "mx": 584.7,
+  "mz": 746.6,
+  "spawn": [
+   595.7,
+   727.5
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "description": "长隆免费穿梭巴士枢纽！在这里可免费乘车往返长隆野生动物世界、欢乐世界、水上乐园、大马戏以及长隆酒店、熊猫酒店等（往返香江酒店、飞鸟乐园的接驳线路以现场线路牌为准）。游玩两个以上园区或住客换园首选，省脚力！",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/hero_cover.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "长隆免费穿梭巴士枢纽！在这里可免费乘车往返长隆野生动物世界、欢乐世界、水上乐园、大马戏以及长隆酒店、熊猫酒店等（往返香江酒店、飞鸟乐园的接驳线路以现场线路牌为准）。游玩两个以上园区或住客换园首选，省脚力！",
+  "url": "",
+  "openHours": "随各园区开园至闭园后时段运行（高峰约15–20分钟一班，以现场为准）",
+  "tags": [
+   "穿梭巴士",
+   "免费",
+   "接驳",
+   "交通"
+  ],
+  "model": {
+   "type": "bus_stop_shelter"
+  }
+ },
+ {
+  "id": "svc_parking_1",
+  "name": "停车场 P1",
+  "category": "service",
+  "park": "transit",
+  "zone": "停车场",
+  "lat": 23.011403,
+  "lon": 113.331712,
+  "x": -9253496.6,
+  "z": -10038299.3,
+  "mx": -9253512.6,
+  "mz": -10038315.3,
+  "spawn": [
+   -9253496.6,
+   -10038299.3
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "度假区停车设施（地图真实停车场轮廓位置之一，编号P1为导览示意编号）。节假日期间周边可能实行交通管控与分流，强烈建议提前通过导航软件查看实时空位，或优先乘坐地铁/穿梭巴士。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/hero_cover.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "度假区停车设施（地图真实停车场轮廓位置之一，编号P1为导览示意编号）。节假日期间周边可能实行交通管控与分流，强烈建议提前通过导航软件查看实时空位，或优先乘坐地铁/穿梭巴士。",
+  "url": "",
+  "openHours": "随园区开放（住宿客人在酒店礼宾部授权可免费停车）",
+  "tags": [
+   "停车",
+   "自驾",
+   "停车场"
+  ],
+  "model": {
+   "type": null
+  }
+ },
+ {
+  "id": "svc_parking_2",
+  "name": "停车场 P2",
+  "category": "service",
+  "park": "transit",
+  "zone": "停车场",
+  "lat": 23.017842,
+  "lon": 113.308331,
+  "x": -9252836.9,
+  "z": -10035700.9,
+  "mx": -9252852.9,
+  "mz": -10035716.9,
+  "spawn": [
+   -9252836.9,
+   -10035700.9
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "度假区停车设施（地图真实停车场轮廓位置之一，编号P2为导览示意编号）。节假日期间周边可能实行交通管控与分流，强烈建议提前通过导航软件查看实时空位，或优先乘坐地铁/穿梭巴士。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/hero_cover.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "度假区停车设施（地图真实停车场轮廓位置之一，编号P2为导览示意编号）。节假日期间周边可能实行交通管控与分流，强烈建议提前通过导航软件查看实时空位，或优先乘坐地铁/穿梭巴士。",
+  "url": "",
+  "openHours": "随园区开放（住宿客人在酒店礼宾部授权可免费停车）",
+  "tags": [
+   "停车",
+   "自驾",
+   "停车场"
+  ],
+  "model": {
+   "type": null
+  }
+ },
+ {
+  "id": "svc_parking_3",
+  "name": "停车场 P3",
+  "category": "service",
+  "park": "transit",
+  "zone": "停车场",
+  "lat": 23.015823,
+  "lon": 113.308263,
+  "x": -9253043.7,
+  "z": -10035693.4,
+  "mx": -9253059.7,
+  "mz": -10035709.4,
+  "spawn": [
+   -9253043.7,
+   -10035693.4
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "度假区停车设施（地图真实停车场轮廓位置之一，编号P3为导览示意编号）。节假日期间周边可能实行交通管控与分流，强烈建议提前通过导航软件查看实时空位，或优先乘坐地铁/穿梭巴士。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/hero_cover.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "度假区停车设施（地图真实停车场轮廓位置之一，编号P3为导览示意编号）。节假日期间周边可能实行交通管控与分流，强烈建议提前通过导航软件查看实时空位，或优先乘坐地铁/穿梭巴士。",
+  "url": "",
+  "openHours": "随园区开放（住宿客人在酒店礼宾部授权可免费停车）",
+  "tags": [
+   "停车",
+   "自驾",
+   "停车场"
+  ],
+  "model": {
+   "type": null
+  }
+ },
+ {
+  "id": "svc_parking_4",
+  "name": "停车场 P4",
+  "category": "service",
+  "park": "transit",
+  "zone": "停车场",
+  "lat": 23.015642,
+  "lon": 113.308928,
+  "x": -9253062.3,
+  "z": -10035767.3,
+  "mx": -9253078.3,
+  "mz": -10035783.3,
+  "spawn": [
+   -9253062.3,
+   -10035767.3
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "度假区停车设施（地图真实停车场轮廓位置之一，编号P4为导览示意编号）。节假日期间周边可能实行交通管控与分流，强烈建议提前通过导航软件查看实时空位，或优先乘坐地铁/穿梭巴士。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/hero_cover.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "度假区停车设施（地图真实停车场轮廓位置之一，编号P4为导览示意编号）。节假日期间周边可能实行交通管控与分流，强烈建议提前通过导航软件查看实时空位，或优先乘坐地铁/穿梭巴士。",
+  "url": "",
+  "openHours": "随园区开放（住宿客人在酒店礼宾部授权可免费停车）",
+  "tags": [
+   "停车",
+   "自驾",
+   "停车场"
+  ],
+  "model": {
+   "type": null
+  }
+ },
+ {
+  "id": "svc_parking_5",
+  "name": "停车场 P5",
+  "category": "service",
+  "park": "transit",
+  "zone": "停车场",
+  "lat": 23.011042,
+  "lon": 113.309418,
+  "x": -9253533.6,
+  "z": -10035821.7,
+  "mx": -9253549.6,
+  "mz": -10035837.7,
+  "spawn": [
+   -9253533.6,
+   -10035821.7
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "度假区停车设施（地图真实停车场轮廓位置之一，编号P5为导览示意编号）。节假日期间周边可能实行交通管控与分流，强烈建议提前通过导航软件查看实时空位，或优先乘坐地铁/穿梭巴士。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/hero_cover.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "度假区停车设施（地图真实停车场轮廓位置之一，编号P5为导览示意编号）。节假日期间周边可能实行交通管控与分流，强烈建议提前通过导航软件查看实时空位，或优先乘坐地铁/穿梭巴士。",
+  "url": "",
+  "openHours": "随园区开放（住宿客人在酒店礼宾部授权可免费停车）",
+  "tags": [
+   "停车",
+   "自驾",
+   "停车场"
+  ],
+  "model": {
+   "type": null
+  }
+ },
+ {
+  "id": "svc_parking_6",
+  "name": "停车场 P6",
+  "category": "service",
+  "park": "transit",
+  "zone": "停车场",
+  "lat": 22.999204,
+  "lon": 113.320183,
+  "x": -9254746.6,
+  "z": -10037018.1,
+  "mx": -9254762.6,
+  "mz": -10037034.1,
+  "spawn": [
+   -9254746.6,
+   -10037018.1
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "度假区停车设施（地图真实停车场轮廓位置之一，编号P6为导览示意编号）。节假日期间周边可能实行交通管控与分流，强烈建议提前通过导航软件查看实时空位，或优先乘坐地铁/穿梭巴士。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/hero_cover.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "度假区停车设施（地图真实停车场轮廓位置之一，编号P6为导览示意编号）。节假日期间周边可能实行交通管控与分流，强烈建议提前通过导航软件查看实时空位，或优先乘坐地铁/穿梭巴士。",
+  "url": "",
+  "openHours": "随园区开放（住宿客人在酒店礼宾部授权可免费停车）",
+  "tags": [
+   "停车",
+   "自驾",
+   "停车场"
+  ],
+  "model": {
+   "type": null
+  }
+ },
+ {
+  "id": "svc_paradise_center",
+  "name": "欢乐世界游客中心/行李寄存",
+  "category": "service",
+  "park": "paradise",
+  "zone": "南门片区",
+  "lat": 113.323884,
+  "lon": 22.999631,
+  "x": 602.9,
+  "z": 485.5,
+  "mx": 591.9,
+  "mz": 504.6,
+  "spawn": [
+   602.9,
+   485.5
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "提供行李寄存（有偿，尺寸超过56cm×36cm×23cm的行李箱建议寄存）、失物招领、婴儿车/轮椅使用服务咨询、医疗与母婴服务指引等。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_paradise.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "提供行李寄存（有偿，尺寸超过56cm×36cm×23cm的行李箱建议寄存）、失物招领、婴儿车/轮椅使用服务咨询、医疗与母婴服务指引等。",
+  "url": "",
+  "openHours": "随园区营业时间开放",
+  "tags": [
+   "寄存",
+   "游客中心",
+   "服务"
+  ],
+  "model": {
+   "type": "service_kiosk"
+  }
+ },
+ {
+  "id": "svc_safari_locker",
+  "name": "动物世界北门寄存柜",
+  "category": "service",
+  "park": "safari",
+  "zone": "北门区外广场",
+  "lat": 113.310597,
+  "lon": 23.009592,
+  "x": -758.6,
+  "z": -621.4,
+  "mx": -752.9182633050507,
+  "mz": -600.1777358033426,
+  "spawn": [
+   -758.6,
+   -621.4
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": true,
+  "description": "北门外广场自助寄存柜：小柜（背包）参考10元/前（含）2小时、超出后5元/小时、每天封顶25元；中柜（18寸以内）等规格以现场收费牌为准。南门广场外同样设有寄存柜。",
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_safari.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "官网实拍",
+  "narrationText": "北门外广场自助寄存柜：小柜（背包）参考10元/前（含）2小时、超出后5元/小时、每天封顶25元；中柜（18寸以内）等规格以现场收费牌为准。南门广场外同样设有寄存柜。",
+  "url": "",
+  "openHours": "随园区营业时间开放",
+  "tags": [
+   "寄存",
+   "北门",
+   "服务"
+  ],
+  "model": {
+   "type": "service_kiosk"
+  }
+ },
+ {
+  "id": "p_happy_theatre",
+  "name": "欢乐剧场",
+  "category": "show",
+  "park": "paradise",
+  "zone": "中心片区",
+  "lat": 113.325064,
+  "lon": 113.325064,
+  "x": 723.8,
+  "z": 138.1,
+  "mx": 745.8,
+  "mz": 130.1,
+  "spawn": [
+   723.8,
+   138.1
+  ],
+  "status": "open",
+  "statusLabel": "开放中",
+  "approx": false,
+  "openHours": "今日演出：12:00 / 14:30 / 17:00 / 19:00（《魔法奇幻之旅》）",
+  "showTimes": [
+   "12:00 魔法奇幻之旅",
+   "14:30 魔法奇幻之旅",
+   "17:00 魔法奇幻之旅",
+   "19:00 魔法奇幻之旅"
+  ],
+  "description": "欢乐的魔术互动剧场！招牌演出《魔法奇幻之旅》由魔术师带来奇幻魔术秀并与观众近距离互动，剧场内可坐着歇脚避晒。",
+  "tips": [
+   "场次固定，建议提前10–15分钟入场占座",
+   "午后14:30场适合饭后放松"
+  ],
+  "photos": [
+   {
+    "src": "assets/jimeng/img/zone_circus.jpg",
+    "kind": "AI主题插画"
+   }
+  ],
+  "photoKind": "AI主题插画",
+  "narrationText": "欢乐剧场每天上演多场魔法奇幻之旅魔术表演。今天场次为十二点、十四点半、十七点和十九点。逛累了来这里坐着看场魔术最舒服！",
+  "tags": [
+   "演出",
+   "魔术",
+   "室内",
+   "亲子"
+  ],
+  "url": "https://www.chimelong.com/gz/chimelongparadise/perform/",
+  "model": {
+   "type": "theatre",
+   "color": 12456508
+  }
+ }
+]
