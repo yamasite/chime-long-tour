@@ -73,7 +73,7 @@ export class AmbientLife {
     this.walkers = [];
 
     this._initRoadTraffic();
-    this._initWalkingVisitors(modelLib);
+    // walking visitors are now handled by TouristCrowd
   }
 
   _initRoadTraffic() {

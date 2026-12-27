@@ -27,7 +27,6 @@ export class Dynamics {
     this._buildCableCarSystem();
     this._populateAnimals();
     this._populateSwansAndBirdsAndBoats();
-    this._populateVisitors();
     this._placeScenicBridges();
   }
 
@@ -282,54 +281,7 @@ export class Dynamics {
   }
 
   _populateAnimals() {
-    const rng = mulberry32(8888);
-    const randomSpot = (cx, cz, rMin, rMax, n, scaleRange = [0.9, 1.15], avoidWater = true) => {
-      const out = [];
-      let tries = 0;
-      while (out.length < n && tries < n * 12) {
-        tries++;
-        const a = rng() * Math.PI * 2;
-        const r = rMin + Math.sqrt(rng()) * (rMax - rMin);
-        const x = cx + Math.cos(a) * r, z = cz + Math.sin(a) * r;
-        if (avoidWater && !this.nav.isWalkable(x, z, 0)) continue;
-        if (out.some(p => Math.hypot(p.x - x, p.z - z) < 3.5)) continue;
-        out.push({ x, z, scale: scaleRange[0] + rng() * (scaleRange[1] - scaleRange[0]), yaw: rng() * Math.PI * 2 });
-      }
-      return out;
-    };
-
-    const pSafari = this.poiMap.get('s_train_station');
-    const savX = pSafari ? pSafari.mx - 90 : -850, savZ = pSafari ? pSafari.mz + 90 : -120;
-    this._placeStaticMerged('giraffe', randomSpot(savX - 40, savZ - 40, 20, 210, 20, [0.85, 1.15]));
-    this._placeStaticMerged('zebra', randomSpot(savX + 20, savZ - 60, 25, 230, 26, [0.95, 1.15]));
-    this._placeStaticMerged('antelope', randomSpot(savX, savZ, 30, 250, 34, [0.9, 1.2]));
-
-    const pG = this.poiMap.get('s_giraffe');
-    if (pG) this._placeStaticMerged('giraffe', randomSpot(pG.mx, pG.mz, 16, 38, 7, [0.85, 1.05]));
-
-    const pE = this.poiMap.get('s_elephant');
-    if (pE) this._placeStaticMerged('elephant', randomSpot(pE.mx, pE.mz, 12, 34, 6, [0.85, 1.1]));
-
-    const pT = this.poiMap.get('s_tiger_hill');
-    if (pT) {
-      this._placeStaticMerged('tiger_white', randomSpot(pT.mx, pT.mz - 4, 8, 28, 4, [0.95, 1.15]));
-      this._placeStaticMerged('tiger_orange', randomSpot(pT.mx, pT.mz - 4, 12, 32, 5, [0.95, 1.15]));
-    }
-
-    const pP = this.poiMap.get('s_panda_land');
-    if (pP) {
-      this._placeStaticMerged('panda', [
-        { x: pP.mx - 6, z: pP.mz + 10, scale: 0.95, yaw: 0.4 },
-        { x: pP.mx + 5, z: pP.mz + 12, scale: 0.9, yaw: -0.5 },
-        { x: pP.mx - 11, z: pP.mz + 15, scale: 0.85, yaw: 1.2 },
-        { x: pP.mx + 11, z: pP.mz + 7, scale: 1.0, yaw: -1.1 },
-        ...randomSpot(pP.mx, pP.mz + 16, 8, 26, 4, [0.85, 1.05])
-      ]);
-    }
-
-    const pK = this.poiMap.get('s_koala');
-    if (pK) this._placeStaticMerged('koala', randomSpot(pK.mx, pK.mz, 14, 24, 4, [0.9, 1.1]));
-
+    // Land mammals & flamingos are animated live by AnimalCrowd; keep iconic T-rex statues in Jurassic Forest
     const pJ = this.poiMap.get('s_jurassic');
     if (pJ) {
       this._placeStaticMerged('dino_trex', [
@@ -339,12 +291,6 @@ export class Dynamics {
         { x: pJ.mx + 24, z: pJ.mz - 18, scale: 0.85, yaw: -1.9 }
       ]);
     }
-
-    // Flamingo flocks (Safari south + Birds Park flamingo island)
-    const pF = this.poiMap.get('s_flamingo');
-    if (pF) this._placeStaticMerged('flamingo', randomSpot(pF.mx, pF.mz, 4, 30, 55, [0.85, 1.1], false));
-    const bF = this.poiMap.get('b_flamingo_island');
-    if (bF) this._placeStaticMerged('flamingo', randomSpot(bF.mx, bF.mz, 4, 32, 48, [0.85, 1.1], false));
   }
 
   _populateSwansAndBirdsAndBoats() {

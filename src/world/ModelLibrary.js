@@ -13,11 +13,12 @@ const GLB_FILES = [
   'haunted_house', 'amphitheatre', 'panda_pavilion', 'koala_pavilion', 'tiger_mountain', 'savanna_shelter',
   'elephant_habitat', 'jurassic_gate', 'reptile_house', 'cable_station', 'train_station_safari',
   'water_funnel', 'boat_dock', 'boat', 'bird_canopy', 'hippo_pool', 'plaza_fountain', 'circus_stage',
-  'flat_ride_building', 'ufo_building', 'visitor_family', 'zodiac_goat', 'bridge_arch', 'guide_tiger'
+  'flat_ride_building', 'ufo_building', 'visitor_family', 'zodiac_goat', 'bridge_arch', 'guide_tiger',
+  'panda_parts', 'giraffe_parts', 'koala_parts', 'elephant_parts', 'tiger_orange_parts', 'tiger_white_parts', 'flamingo_parts', 'zebra_parts', 'antelope_parts'
 ];
 
 
-const PROTECTED_NAMES = new Set(['Spinner', 'Wheel', 'Car', 'Arm', 'Rotor', 'Ship']);
+const PROTECTED_NAMES = new Set(['Spinner', 'Wheel', 'Car', 'Arm', 'Rotor', 'Ship', 'PartBody', 'PartHead']);
 function isProtectedNode(name) {
   return PROTECTED_NAMES.has(name) || /^Cabin_\d+$/.test(name || '');
 }

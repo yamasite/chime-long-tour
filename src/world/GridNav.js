@@ -15,7 +15,10 @@ export class GridNav {
     this._stampArr = new Uint32Array(total);
     this._closedArr = new Uint32Array(total);
     this._stamp = 0;
+    this.clearZones = [];
   }
+
+  addClearZone(r) { this.clearZones.push(r); }
 
   isWalkableCell(gx, gz) {
     if (gx < 0 || gz < 0 || gx >= this.nx || gz >= this.nz) return false;
@@ -24,6 +27,13 @@ export class GridNav {
   }
 
   isWalkable(x, z, radius = 0.8) {
+    for (let i = 0; i < this.clearZones.length; i++) {
+      const zc = this.clearZones[i];
+      const dx = x - zc.x, dz = z - zc.z;
+      if (Math.abs(dx) > zc.hw + zc.hd || Math.abs(dz) > zc.hw + zc.hd) continue;
+      const lx = dx * zc.cos - dz * zc.sin, lz = dx * zc.sin + dz * zc.cos;
+      if (Math.abs(lx) < zc.hw && Math.abs(lz) < zc.hd) return true;
+    }
     const c = this.cell;
     const gx0 = Math.floor((x - this.minX) / c);
     const gz0 = Math.floor((z - this.minZ) / c);

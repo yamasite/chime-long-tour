@@ -230,12 +230,13 @@ builders_hq = [build_panda_hq, build_giraffe_hq, build_koala_hq,
                lambda: build_tiger_hq('orange'), lambda: build_tiger_hq('white'),
                build_coaster_car_hq, build_visitor_family, build_zodiac_goat]
 
-for b in builders_hq:
-    try:
-        clean_scene()
-        b()
-    except Exception as ex:
-        import traceback
-        print('HQ ERROR', getattr(b, '__name__', b), ex, flush=True)
-        traceback.print_exc()
-print('HQ UPGRADE MODELS COMPLETE')
+if __name__ == '__main__':
+    for b in builders_hq:
+        try:
+            clean_scene()
+            b()
+        except Exception as ex:
+            import traceback
+            print('HQ ERROR', getattr(b, '__name__', b), ex, flush=True)
+            traceback.print_exc()
+    print('HQ UPGRADE MODELS COMPLETE')

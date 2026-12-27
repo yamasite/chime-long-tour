@@ -28,6 +28,7 @@ export class PlayerController {
     this.sensitivity = 0.0022;
 
     this.colliders = []; // {x, z, r}
+    this.boxColliders = [];
     this.autoPath = [];
     this.autoPathIndex = 0;
     this.autoWalking = false;
@@ -164,6 +165,8 @@ export class PlayerController {
 
   setColliders(list) { this.colliders = list; }
 
+  addBoxCollider(b) { this.boxColliders.push(b); }
+
   setFlyMode(v) {
     this.flyMode = v;
     this.velocityY = 0;
@@ -238,6 +241,14 @@ export class PlayerController {
       const dx = x - c.x, dz = z - c.z;
       if (Math.abs(dx) > c.r + pr + 1 || Math.abs(dz) > c.r + pr + 1) continue;
       if (dx * dx + dz * dz < (c.r + pr) * (c.r + pr)) return false;
+    }
+    if (!this.flyMode) {
+      for (let i = 0; i < this.boxColliders.length; i++) {
+        const b = this.boxColliders[i];
+        const dx = x - b.x, dz = z - b.z;
+        const lx = dx * b.cos - dz * b.sin, lz = dx * b.sin + dz * b.cos;
+        if (Math.abs(lx) < b.hw + pr && Math.abs(lz) < b.hd + pr) return false;
+      }
     }
     return true;
   }

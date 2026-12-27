@@ -20,6 +20,9 @@ import { SpringFestival } from './world/SpringFestival.js';
 import { KidsFestUI } from './ui/KidsFestUI.js';
 import { RideManager, FeedingManager, MascotCompanion } from './interact/RideAndPlay.js';
 import { AmbientLife } from './world/AmbientLife.js';
+import { Interiors } from './world/Interiors.js';
+import { AnimalCrowd } from './world/AnimalCrowd.js';
+import { TouristCrowd } from './world/TouristCrowd.js';
 
 function pipXY(x, z, poly) {
   let inside = false;
@@ -182,6 +185,10 @@ async function main() {
   const dynamics = new Dynamics(scene, modelLib, nav, mapData, pois, poiMapForDyn);
   const ambientLife = new AmbientLife(scene, modelLib, mapData);
   player.setColliders(modelLib.colliders);
+  const interiors = new Interiors(scene, nav, modelLib, pois, poiMap, player);
+  interiors.build(modelLib, pois, poiMap);
+  const animalCrowd = new AnimalCrowd(scene, modelLib, nav, poiMap);
+  const touristCrowd = new TouristCrowd(scene, mapData, nav, poiMap, interiors.rooms);
 
   // Sound sources for proximity whoosh
   const soundSources = [];
@@ -472,7 +479,21 @@ async function main() {
     setWeather: (mode) => weather.setMode(mode),
     startTour: (startMode = 'metro', aerial = false) => ui.startTour(startMode, aerial)
   };
-  Object.assign(window.__chimelongApp, { rideManager, ambientLife, feedingManager, companion });
+  Object.assign(window.__chimelongApp, { rideManager, ambientLife, feedingManager, companion, interiors, animalCrowd, touristCrowd });
+  ui.ctx.onEnterIndoor = (pid) => {
+    const poi = poiMap.get(pid);
+    if (!poi) return;
+    const room = interiors.rooms.find(r => r.id === pid);
+    if (!room) return;
+    if (rideManager.active) rideManager.stopRide();
+    ui.closePoiDrawer();
+    ui.closeAllModals();
+    if (player.flyMode) player.setFlyMode(false);
+    const [sx, sz] = room.localToWorld(0, 6.2);
+    const [tx, tz] = room.localToWorld(0, -5);
+    player.teleport(sx, sz, tx, tz, { pitch: -0.02 });
+    ui.toast(`🏠 已进入${room.name}，自由走动参观，从正前方大门可返回室外`);
+  };
 
   // Initial render warm-up
   renderer.render(scene, camera);
@@ -526,6 +547,8 @@ async function main() {
         if (d < bestD) { bestD = d; bestP = p; }
       }
       if (bestP) zoneText = `${bestP.zone} · 近「${bestP.name.length > 8 ? bestP.name.slice(0, 8) + '…' : bestP.name}」(${Math.round(bestD)}m)`;
+      const inRoom = interiors.findRoomAt(player.position.x, player.position.z);
+      if (inRoom) zoneText = `🏠 ${inRoom.title}（室内参观中）`;
       window.__chimelongZoneLabel = zoneText;
     }
 
@@ -536,6 +559,9 @@ async function main() {
 
     springFest.update(dt, elapsed, weather.nightFactor || 0);
     ambientLife.update(dt, elapsed, weather.nightFactor || 0);
+    interiors.update(dt, elapsed);
+    animalCrowd.update(dt, elapsed);
+    touristCrowd.update(dt, elapsed);
     if (rideManager.active) {
       rideManager.update(dt, elapsed);
       if (Math.random() < 0.12) {

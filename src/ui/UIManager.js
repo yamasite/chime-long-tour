@@ -318,6 +318,9 @@ export class UIManager {
     this.$('btn-poi-feed').addEventListener('click', () => {
       if (this.currentPoi && this.ctx.onFeedPoi) this.ctx.onFeedPoi(this.currentPoi);
     });
+    this.$('btn-poi-enter').addEventListener('click', () => {
+      if (this.currentPoi && this.ctx.onEnterIndoor) this.ctx.onEnterIndoor(this.currentPoi.id);
+    });
     this.$('btn-companion-toggle').addEventListener('click', (e) => {
       if (this.ctx.onToggleCompanion) e.currentTarget.classList.toggle('active', this.ctx.onToggleCompanion());
     });
@@ -923,6 +926,7 @@ export class UIManager {
     if (p.priorityPass) badges.push(`<span class="info-badge warn">⚡ 支持优先通行/快趣达</span>`);
     if (p.thrill) badges.push(`<span class="info-badge">刺激度 <span class="thrill-stars">${'★'.repeat(p.thrill)}${'☆'.repeat(5 - p.thrill)}</span></span>`);
     if (p.duration) badges.push(`<span class="info-badge">⏱ ${esc(p.duration)}</span>`);
+    if (p.indoor) badges.push(`<span class="info-badge" style="background:#dcfce7;color:#166534">🏠 可步行进入室内参观</span>`);
 
     const showTimesHtml = (p.showTimes && p.showTimes.length)
       ? `<div class="poi-section"><h4>🎭 演出 / 场次安排</h4><div>${p.showTimes.map(t => `<span class="time-chip" style="display:inline-block;margin:3px 4px 0 0;">${esc(t)}</span>`).join('')}</div></div>`
@@ -954,7 +958,9 @@ export class UIManager {
     const rc = this.ctx.canRidePoi ? this.ctx.canRidePoi(p) : null;
     const fc = this.ctx.canFeedPoi ? this.ctx.canFeedPoi(p) : null;
     const extraBox = this.$('poi-extra-actions');
-    if (extraBox) extraBox.classList.toggle('hidden', !rc && !fc);
+    const eBtn = this.$('btn-poi-enter');
+    if (eBtn) eBtn.style.display = p.indoor ? '' : 'none';
+    if (extraBox) extraBox.classList.toggle('hidden', !rc && !fc && !p.indoor);
     const rBtn = this.$('btn-poi-ride');
     if (rBtn) {
       rBtn.style.display = rc ? '' : 'none';
