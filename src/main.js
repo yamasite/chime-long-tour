@@ -26,6 +26,9 @@ import { TouristCrowd } from './world/TouristCrowd.js';
 import { Perimeter } from './world/Perimeter.js';
 import { TerrainField } from './world/TerrainField.js';
 import { ShuttleTour } from './interact/ShuttleTour.js';
+import { GuidedTour } from './interact/GuidedTour.js';
+import { Butterflies } from './world/Butterflies.js';
+import { mergeDirectMeshes, mergeSubtreeStatic } from './utils/StaticMerger.js';
 
 function pipXY(x, z, poly) {
   let inside = false;
@@ -164,6 +167,7 @@ async function main() {
   window.__chimelongExcludeSpots = pois.map(p => [p.mx, p.mz, p.model && p.model.type ? 24 : 8]);
   const worldBuilder = new WorldBuilder(scene, mapData, weather);
   const terrainField = new TerrainField(scene, mapData, pois, worldBuilder.terrainGrassMat);
+  const wbMerge = mergeSubtreeStatic(worldBuilder.group, new Set(), 500);
   player.groundHeightAt = (x, z) => terrainField.getHeight(x, z);
 
   setProgress(44, '正在加载 Blender 精建模型的 55 组地标、游乐设施与动物…');
@@ -183,16 +187,28 @@ async function main() {
   setProgress(85, '正在铺设过山车轨道、缆车索道与森林小火车…');
   const coasterBuilder = new CoasterBuilder(scene, modelLib);
   coasterBuilder.buildAll(pois, mapData);
+  const movingCoasterObjs = new Set();
+  for (const tr of (coasterBuilder.trains || [])) for (const car of (tr.cars || [])) movingCoasterObjs.add(car);
+  const cbMerge = mergeSubtreeStatic(coasterBuilder.group, movingCoasterObjs, 260);
+  console.log('[StaticMerge]', JSON.stringify({ worldBuilder: wbMerge, coaster: cbMerge }));
   await new Promise(r => setTimeout(r, 20));
 
   setProgress(92, '正在放养动物种群、放飞鸟群与启动实时缆车…');
   const poiMapForDyn = poiMap;
   const dynamics = new Dynamics(scene, modelLib, nav, mapData, pois, poiMapForDyn);
+  const dynMoving = new Set();
+  for (const s of (dynamics.swans || [])) dynMoving.add(s.mesh);
+  for (const bt of (dynamics.boats || [])) dynMoving.add(bt.mesh);
+  for (const t of (dynamics.trains || [])) for (const u of (t.units || [])) dynMoving.add(u);
+  for (const c of (dynamics.cableCars || [])) dynMoving.add(c.mesh);
+  const dynMerge = mergeSubtreeStatic(dynamics.group, dynMoving, 320);
   const ambientLife = new AmbientLife(scene, modelLib, mapData);
   player.setColliders(modelLib.colliders);
   const interiors = new Interiors(scene, nav, modelLib, pois, poiMap, player);
   interiors.build(modelLib, pois, poiMap);
   terrainField.flattenExtra(interiors.rooms.map(r => ({ x: r.x, z: r.z, r: 32 })));
+  for (const r of interiors.rooms) mergeDirectMeshes(r.group, { cellSize: 0, namePrefix: 'Room_Batch' });
+  const butterflies = new Butterflies(scene, nav);
   const animalCrowd = new AnimalCrowd(scene, modelLib, nav, poiMap);
   const touristCrowd = new TouristCrowd(scene, mapData, nav, poiMap, interiors.rooms);
   const perimeter = new Perimeter(scene, mapData, pois, player);
@@ -226,11 +242,21 @@ async function main() {
   }
 
   const actions = {
-    onTeleportPoi(poi, openCard = false, aerial = false) {
+    onTeleportPoi(poi, openCard = false, aerial = false, instant = false) {
       actions.onClearNavigation();
       // Ensure ground mode first so teleport computes proper y
       player.setFlyMode(false);
-      player.teleport(poi.x, poi.z, poi.mx, poi.mz);
+      const fromX = player.position.x, fromZ = player.position.z;
+      const smooth = !instant && ui && ui.tourStarted && !aerial;
+      if (!smooth) player.teleport(poi.x, poi.z, poi.mx, poi.mz);
+      else {
+        player.teleport(poi.x, poi.z, poi.mx, poi.mz);
+        player.position.set(fromX, player.groundHeightAt ? player.groundHeightAt(fromX, fromZ) : 0, fromZ);
+        player.startFlightTo(poi.x, poi.z, poi.mx, poi.mz, {
+          pitch: -0.05,
+          onDone: () => { if (ui && !ui.modalOpen) { if (openCard) ui.showPoiCard(poi.id); else ui.toast(`📍 已抵达「${poi.name}」`); } }
+        });
+      }
       if (aerial) {
         player.setFlyMode(true);
         player.pitch = -0.38;
@@ -238,8 +264,7 @@ async function main() {
       if (ui) {
         ui.closeAllModals();
         if (ui.tourStarted) player.enabled = true;
-        if (openCard) ui.showPoiCard(poi.id);
-        else ui.toast(`📍 已抵达「${poi.name}」`);
+        if (!smooth) { if (openCard) ui.showPoiCard(poi.id); else ui.toast(`📍 已抵达「${poi.name}」`); }
       }
     },
     onNavigateToPoi(poi, announce = true) {
@@ -411,6 +436,9 @@ async function main() {
   document.getElementById('ride-hud-exit').addEventListener('click', () => rideManager.stopRide());
   ui.ctx.rideManager = rideManager;
   const shuttleTour = new ShuttleTour(scene, nav, poiMap, player, ui, audio);
+  const guidedTour = new GuidedTour(scene, player, audio, ui, poiMap);
+  document.getElementById('btn-guided-tour').addEventListener('click', () => guidedTour.start());
+  player.onStep = () => audio.playFootstep();
   document.getElementById('btn-shuttle-demo').addEventListener('click', () => shuttleTour.start());
   const isTouchUi = () => ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
   document.getElementById('ride-hud-exit').textContent = isTouchUi() ? '🚪 下车' : '下车（Esc / R）';
@@ -489,12 +517,12 @@ async function main() {
   // Expose debug handle for automated tests
   window.__chimelongApp = {
     scene, camera, renderer, player, weather, audio, ui, nav, pois, poiMap, mapData, modelLib, coasterBuilder, dynamics, springFest, kidsFestUI, rideManager, ambientLife,
-    teleportPoi: (id, openCard = false) => actions.onTeleportPoi(poiMap.get(id), openCard),
+    teleportPoi: (id, openCard = false) => actions.onTeleportPoi(poiMap.get(id), openCard, false, true),
     navigatePoi: (id) => actions.onNavigateToPoi(poiMap.get(id)),
     setWeather: (mode) => weather.setMode(mode),
     startTour: (startMode = 'metro', aerial = false) => ui.startTour(startMode, aerial)
   };
-  Object.assign(window.__chimelongApp, { rideManager, ambientLife, feedingManager, companion, interiors, animalCrowd, touristCrowd, perimeter, terrainField, shuttleTour });
+  Object.assign(window.__chimelongApp, { rideManager, ambientLife, feedingManager, companion, interiors, animalCrowd, touristCrowd, perimeter, terrainField, shuttleTour, guidedTour, butterflies, wbMerge, cbMerge, dynMerge, worldBuilder });
   ui.ctx.onEnterIndoor = (pid) => {
     const poi = poiMap.get(pid);
     if (!poi) return;
@@ -577,6 +605,8 @@ async function main() {
     interiors.update(dt, elapsed);
     animalCrowd.update(dt, elapsed);
     shuttleTour.update(dt, elapsed);
+    guidedTour.update(dt, elapsed);
+    butterflies.update(dt, elapsed, player.position);
     touristCrowd.update(dt, elapsed);
     if (rideManager.active) {
       rideManager.update(dt, elapsed);

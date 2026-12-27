@@ -310,42 +310,53 @@ export class Dynamics {
     const bSwan = this.poiMap.get('b_swan_lake');
     if (bSwan) makeSwanSet(bSwan.mx, bSwan.mz - 30, 35, 14);
 
-    // Procedural flying bird flocks (鹈鹕飞翔 & 百鸟飞歌)
-    const makeBird = (colorHex, scale = 1) => {
-      const g = new THREE.Group();
-      const bodyMat = new THREE.MeshStandardMaterial({ color: colorHex, roughness: 0.6 });
-      const body = new THREE.Mesh(new THREE.SphereGeometry(0.5, 8, 6), bodyMat);
-      body.scale.set(0.6, 0.55, 1.6); // nose along +Z
-      g.add(body);
-      const beak = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.6, 5), new THREE.MeshStandardMaterial({ color: 0xf59e0b }));
-      beak.rotation.x = Math.PI / 2; beak.position.z = 0.9;
-      g.add(beak);
-      const wingGeo = new THREE.BufferGeometry();
-      // triangle wing extending +X
-      wingGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.35, 1.9, 0, -0.2, 0, 0, -0.45], 3));
-      wingGeo.computeVertexNormals();
-      const wingMat = new THREE.MeshStandardMaterial({ color: colorHex, side: THREE.DoubleSide, roughness: 0.7 });
-      const wl = new THREE.Mesh(wingGeo, wingMat);
-      const wr = new THREE.Mesh(wingGeo, wingMat);
-      wr.scale.x = -1;
-      g.add(wl, wr);
-      g.scale.setScalar(scale);
-      return { g, wl, wr };
+    // Procedural flying bird flocks — instanced (3 draw calls total for all birds, still flap wings)
+    const bodyS = new THREE.SphereGeometry(0.5, 8, 6);
+    bodyS.scale(0.6, 0.55, 1.6);
+    const beakG = new THREE.ConeGeometry(0.12, 0.6, 5);
+    beakG.rotateX(Math.PI / 2); beakG.translate(0, 0, 0.9);
+    const prepCol = (geo, r, g, b) => {
+      const ng = geo.index ? geo.toNonIndexed() : geo;
+      for (const k of Object.keys(ng.attributes)) if (!['position', 'normal'].includes(k)) ng.deleteAttribute(k);
+      const cnt = ng.attributes.position.count, arr = new Float32Array(cnt * 3);
+      for (let i = 0; i < cnt; i++) { arr[i * 3] = r; arr[i * 3 + 1] = g; arr[i * 3 + 2] = b; }
+      ng.setAttribute('color', new THREE.BufferAttribute(arr, 3));
+      return ng;
     };
+    const bodyGeo = mergeGeometries([prepCol(bodyS, 1, 1, 1), prepCol(beakG, 0.96, 0.62, 0.12)], false);
+    const wingRGeo = new THREE.BufferGeometry();
+    wingRGeo.setAttribute('position', new THREE.Float32BufferAttribute([0, 0, 0.35, 1.9, 0, -0.2, 0, 0, -0.45], 3));
+    wingRGeo.computeVertexNormals();
+    const wingLGeo = wingRGeo.clone();
+    wingLGeo.scale(-1, 1, 1);
+    wingLGeo.computeVertexNormals();
+    const birdMat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.65 });
+    const wingMat = new THREE.MeshStandardMaterial({ color: 0xffffff, side: THREE.DoubleSide, roughness: 0.7 });
+    this._birdMax = 80;
+    const bodyInst = new THREE.InstancedMesh(bodyGeo, birdMat, this._birdMax);
+    const wlInst = new THREE.InstancedMesh(wingLGeo, wingMat, this._birdMax);
+    const wrInst = new THREE.InstancedMesh(wingRGeo, wingMat, this._birdMax);
+    for (const m of [bodyInst, wlInst, wrInst]) { m.frustumCulled = false; m.count = 0; this.group.add(m); }
+    this._birdInst = { body: bodyInst, wl: wlInst, wr: wrInst, d: new THREE.Object3D(), dl: new THREE.Object3D(), dr: new THREE.Object3D() };
+    this._birdInst.d.add(this._birdInst.dl, this._birdInst.dr);
 
     const makeFlock = (cx, cz, count, radius, baseY, colorHex, scale, speed) => {
-      for (let i = 0; i < count; i++) {
-        const b = makeBird(colorHex, scale);
-        this.group.add(b.g);
+      const col = new THREE.Color(colorHex);
+      for (let i = 0; i < count && this.birds.length < this._birdMax; i++) {
         this.birds.push({
-          ...b, cx, cz, radius: radius * (0.85 + (i % 5) * 0.06),
+          cx, cz, radius: radius * (0.85 + (i % 5) * 0.06),
           angle: (i / count) * Math.PI * 2 + (i % 3) * 0.08,
-          height: baseY + (i % 6) * 1.6,
+          height: baseY + (i % 6) * 1.6, scale, tint: col.clone(),
           speed: speed * (0.95 + (i % 3) * 0.03),
           phase: Math.random() * 10,
           rowOffset: (i % 4 - 1.5) * 3.2
         });
       }
+      for (let k = 0; k < this.birds.length; k++) {
+        const c = this.birds[k].tint;
+        bodyInst.setColorAt(k, c); wlInst.setColorAt(k, c); wrInst.setColorAt(k, c);
+      }
+      for (const m of [bodyInst, wlInst, wrInst]) m.count = this.birds.length;
     };
 
     const bFly = this.poiMap.get('b_flying_show');
@@ -353,7 +364,7 @@ export class Dynamics {
       makeFlock(bFly.mx, bFly.mz, 16, 58, 34, 0xffffff, 1.35, 0.22);
       makeFlock(bFly.mx + 40, bFly.mz - 30, 12, 72, 48, 0xff9eb5, 1.25, 0.19);
     }
-    makeFlock(swx, swz, 15, 85, 32, 0xffffff, 1.45, 0.2); // 鹈鹕飞翔 over 天鹅湖
+    makeFlock(swx, swz, 15, 85, 32, 0xffffff, 1.45, 0.2);
     makeFlock(swx + 20, swz + 40, 8, 65, 44, 0xfef3c7, 1.2, 0.17);
 
     // Tour boats on Birds Park boat lake and 天鹅湖
@@ -422,8 +433,10 @@ export class Dynamics {
       s.mesh.rotation.y = Math.atan2(dx, dz);
     }
 
-    // Birds flying + wing flap
-    for (const b of this.birds) {
+    // Birds flying + wing flap (instanced, 3 draw calls)
+    const bi = this._birdInst;
+    for (let i = 0; i < this.birds.length; i++) {
+      const b = this.birds[i];
       b.angle += b.speed * dt * 0.55;
       const a = b.angle;
       const x = b.cx + Math.cos(a) * b.radius;
@@ -431,12 +444,22 @@ export class Dynamics {
       const y = b.height + Math.sin(t * 1.4 + b.phase) * 2.2;
       const nextX = b.cx + Math.cos(a + 0.05) * b.radius;
       const nextZ = b.cz + Math.sin(a + 0.05) * b.radius * 0.78;
-      b.g.position.set(x, y, z);
-      b.g.lookAt(nextX, y, nextZ);
-      b.g.rotation.z = 0.28; // gentle bank into turn
+      bi.d.position.set(x, y, z);
+      bi.d.lookAt(nextX, y, nextZ);
+      bi.d.rotation.z = 0.28;
+      bi.d.scale.setScalar(b.scale);
       const flap = Math.sin(t * 8.5 + b.phase) * 0.65;
-      b.wl.rotation.z = flap;
-      b.wr.rotation.z = -flap;
+      bi.dl.rotation.z = -flap;
+      bi.dr.rotation.z = flap;
+      bi.d.updateMatrixWorld(true);
+      bi.body.setMatrixAt(i, bi.d.matrixWorld);
+      bi.wl.setMatrixAt(i, bi.dl.matrixWorld);
+      bi.wr.setMatrixAt(i, bi.dr.matrixWorld);
+    }
+    if (bi && this.birds.length) {
+      bi.body.instanceMatrix.needsUpdate = true;
+      bi.wl.instanceMatrix.needsUpdate = true;
+      bi.wr.instanceMatrix.needsUpdate = true;
     }
 
     // Boats on lakes

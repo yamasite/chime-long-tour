@@ -11,6 +11,9 @@ export class PlayerController {
     this.velocityY = 0;
     this.eyeHeight = 1.85;
     this.groundHeightAt = null;
+    this.flight = null;
+    this._stepDist = 0;
+    this.onStep = null;
     this.yaw = 0; // 0 = facing -Z (North)
     this.pitch = -0.04;
     this.roll = 0;
@@ -110,7 +113,7 @@ export class PlayerController {
           this.stopAutoWalk();
         }
         if (e.code === 'Space' && !this.flyMode) {
-          if (this.position.y <= 0.02) this.velocityY = 7.2;
+          if (this.position.y <= (this.groundHeightAt ? this.groundHeightAt(this.position.x, this.position.z) : 0) + 0.05) this.velocityY = 7.2;
         }
       }
     });
@@ -200,6 +203,7 @@ export class PlayerController {
   }
 
   teleport(x, z, tx = null, tz = null, opts = {}) {
+    this.flight = null;
     this.stopAutoWalk();
     if (!this.flyMode) {
       const safe = this.findSafeSpot(x, z);
@@ -278,8 +282,59 @@ export class PlayerController {
     return false;
   }
 
+  startFlightTo(x, z, tx = null, tz = null, opts = {}) {
+    if (this.rideLock) { this.teleport(x, z, tx, tz); return; }
+    if (this.flyMode) this.setFlyMode(false);
+    const sx = this.position.x, sz = this.position.z;
+    const dist = Math.hypot(x - sx, z - sz);
+    if (dist < 5) {
+      this.teleport(x, z, tx, tz);
+      if (opts.onDone) opts.onDone();
+      return;
+    }
+    const targetYaw = (tx !== null && tx !== undefined) ? Math.atan2(-(tx - x), -(tz - z)) : this.yaw;
+    let dy = targetYaw - this.yaw;
+    while (dy > Math.PI) dy -= Math.PI * 2;
+    while (dy < -Math.PI) dy += Math.PI * 2;
+    const groundY = this.groundHeightAt ? this.groundHeightAt(x, z) : 0;
+    this.flight = {
+      sx, sz, x, z, startY: this.position.y, groundY, t: 0,
+      dur: opts.duration || Math.min(4.0, 2.0 + dist / 210),
+      peak: opts.peak || Math.min(92, Math.max(15, 13 + dist * 0.065)),
+      yaw0: this.yaw, dyaw: dy, pitch0: this.pitch, pitch1: opts.pitch ?? -0.04,
+      paused: false, onDone: opts.onDone || null
+    };
+  }
+
   update(dt) {
     if (this.rideLock) return;
+    if (this.flight) {
+      const f = this.flight;
+      const cancelKeys = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'];
+      if (!f.paused && this.enabled && cancelKeys.some(k => this.keys[k])) {
+        this.flight = null;
+      } else {
+        if (!f.paused) f.t += dt;
+        const u = Math.min(1, f.t / f.dur);
+        const e = u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+        const nx = f.sx + (f.x - f.sx) * e, nz = f.sz + (f.z - f.sz) * e;
+        const groundNow = this.groundHeightAt ? this.groundHeightAt(nx, nz) : 0;
+        const arc = Math.pow(Math.sin(Math.PI * u), 0.85) * f.peak;
+        const y = (f.startY + (f.groundY - f.startY) * e) + arc;
+        this.position.set(nx, Math.max(groundNow, y), nz);
+        this.yaw = f.yaw0 + f.dyaw * e;
+        this.pitch = f.pitch0 + (f.pitch1 - f.pitch0) * e - Math.sin(Math.PI * u) * 0.2;
+        this.syncCamera(0);
+        if (u >= 1 && !f.paused) {
+          const cb = f.onDone;
+          this.flight = null;
+          this.position.set(f.x, f.groundY, f.z);
+          this.yaw = f.yaw0 + f.dyaw; this.pitch = f.pitch1;
+          if (cb) cb();
+        }
+        return;
+      }
+    }
     if (!this.enabled) {
       this.syncCamera(0);
       return;
@@ -293,7 +348,7 @@ export class PlayerController {
     // Touch joystick (y negative = up = forward)
     fwd += -this.touchMove.y;
     strafe += this.touchMove.x;
-    if (this.touchJump && !this.flyMode && this.position.y <= 0.02) this.velocityY = 7.2;
+    if (this.touchJump && !this.flyMode && this.position.y <= (this.groundHeightAt ? this.groundHeightAt(this.position.x, this.position.z) : 0) + 0.05) this.velocityY = 7.2;
     if (this.flyMode) {
       if (this.keys['KeyE'] || this.touchJump) upDown += 1;
       if (this.keys['KeyQ']) upDown -= 1;
@@ -307,6 +362,7 @@ export class PlayerController {
       ? this.flySpeed * (sprint ? 2.6 : 1)
       : this.baseSpeed * (sprint ? this.runMultiplier : 1);
 
+    const pxBefore = this.position.x, pzBefore = this.position.z;
     const fx = -Math.sin(this.yaw), fz = -Math.cos(this.yaw);
     const rx = Math.cos(this.yaw), rz = -Math.sin(this.yaw);
 
@@ -370,6 +426,11 @@ export class PlayerController {
       }
     }
 
+    const stepMoved = Math.hypot(this.position.x - pxBefore, this.position.z - pzBefore);
+    if (!this.flyMode && stepMoved > 0.001 && stepMoved < 3) {
+      this._stepDist += stepMoved;
+      if (this._stepDist >= 3.1) { this._stepDist = 0; if (this.onStep) this.onStep(); }
+    }
     this.syncCamera(dt);
   }
 

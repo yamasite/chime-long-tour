@@ -236,6 +236,23 @@ export class AudioManager {
     });
   }
 
+  playFootstep() {
+    if (!this.ctx || !this.noiseBuffer || this.bgmMuted || this.ctx.state !== 'running') return;
+    const t0 = this.ctx.currentTime;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.noiseBuffer;
+    const filt = this.ctx.createBiquadFilter();
+    filt.type = 'bandpass';
+    filt.frequency.value = 520 + Math.random() * 320;
+    filt.Q.value = 1.1;
+    const g = this.ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.linearRampToValueAtTime(0.038 + Math.random() * 0.012, t0 + 0.012);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.085);
+    src.connect(filt); filt.connect(g); g.connect(this.ctx.destination);
+    src.start(t0, Math.random() * 0.8, 0.1);
+  }
+
   playNarration(poi) {
     if (!poi) return;
     if (this.kidMode) {

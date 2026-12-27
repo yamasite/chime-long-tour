@@ -506,3 +506,9 @@ button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   background: #0e7490; color: #fff; font-weight: 800; font-size: 14px; padding: 10px 14px;
   min-height: 44px; border-radius: 22px; white-space: nowrap; touch-action: manipulation;
 }
+
+.qt-btn.guided-cta {
+  background: linear-gradient(135deg, #7c3aed, #ec4899); color: #fff; font-weight: 800; border: none;
+  margin: 0 0 8px; box-shadow: 0 4px 12px rgba(124, 58, 237, 0.3);
+}
+.guided-hud { border-color: rgba(232, 121, 249, 0.8); max-width: 96vw; }
