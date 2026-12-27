@@ -23,6 +23,7 @@ import { AmbientLife } from './world/AmbientLife.js';
 import { Interiors } from './world/Interiors.js';
 import { AnimalCrowd } from './world/AnimalCrowd.js';
 import { TouristCrowd } from './world/TouristCrowd.js';
+import { Perimeter } from './world/Perimeter.js';
 
 function pipXY(x, z, poly) {
   let inside = false;
@@ -189,6 +190,7 @@ async function main() {
   interiors.build(modelLib, pois, poiMap);
   const animalCrowd = new AnimalCrowd(scene, modelLib, nav, poiMap);
   const touristCrowd = new TouristCrowd(scene, mapData, nav, poiMap, interiors.rooms);
+  const perimeter = new Perimeter(scene, mapData, pois, player);
 
   // Sound sources for proximity whoosh
   const soundSources = [];
@@ -485,7 +487,7 @@ async function main() {
     setWeather: (mode) => weather.setMode(mode),
     startTour: (startMode = 'metro', aerial = false) => ui.startTour(startMode, aerial)
   };
-  Object.assign(window.__chimelongApp, { rideManager, ambientLife, feedingManager, companion, interiors, animalCrowd, touristCrowd });
+  Object.assign(window.__chimelongApp, { rideManager, ambientLife, feedingManager, companion, interiors, animalCrowd, touristCrowd, perimeter });
   ui.ctx.onEnterIndoor = (pid) => {
     const poi = poiMap.get(pid);
     if (!poi) return;

@@ -165,7 +165,11 @@ export class PlayerController {
 
   setColliders(list) { this.colliders = list; }
 
-  addBoxCollider(b) { this.boxColliders.push(b); }
+  addBoxCollider(b) {
+    b.ex = b.hw * Math.abs(b.cos) + b.hd * Math.abs(b.sin);
+    b.ez = b.hw * Math.abs(b.sin) + b.hd * Math.abs(b.cos);
+    this.boxColliders.push(b);
+  }
 
   setFlyMode(v) {
     this.flyMode = v;
@@ -246,6 +250,7 @@ export class PlayerController {
       for (let i = 0; i < this.boxColliders.length; i++) {
         const b = this.boxColliders[i];
         const dx = x - b.x, dz = z - b.z;
+        if (Math.abs(dx) > b.ex + pr || Math.abs(dz) > b.ez + pr) continue;
         const lx = dx * b.cos - dz * b.sin, lz = dx * b.sin + dz * b.cos;
         if (Math.abs(lx) < b.hw + pr && Math.abs(lz) < b.hd + pr) return false;
       }
