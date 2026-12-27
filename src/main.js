@@ -18,6 +18,8 @@ import { MapRenderer } from './ui/MapRenderer.js';
 import { UIManager } from './ui/UIManager.js';
 import { SpringFestival } from './world/SpringFestival.js';
 import { KidsFestUI } from './ui/KidsFestUI.js';
+import { RideManager, FeedingManager, MascotCompanion } from './interact/RideAndPlay.js';
+import { AmbientLife } from './world/AmbientLife.js';
 
 function pipXY(x, z, poly) {
   let inside = false;
@@ -129,10 +131,21 @@ async function main() {
     return true;
   });
   // Remove generic extruded buildings sitting in the viewing corridor between POI spawn and its landmark model
+  const parkHutList = [];
   mapData.buildings = (mapData.buildings || []).filter((b) => {
     let bx = 0, bz = 0;
     for (const pt of b.p) { bx += pt[0]; bz += pt[1]; }
     bx /= b.p.length; bz /= b.p.length;
+    // Inside theme parks replace plain grey city-box buildings with themed pitched-roof shops/huts at real centroids
+    const inParadise = pipXY(bx, bz, mapData.parks.paradise.p);
+    const inSafari = pipXY(bx, bz, mapData.parks.safari.p);
+    const inBirds = pipXY(bx, bz, mapData.parks.birds.p);
+    if (inParadise || inSafari || inBirds) {
+      const xs = b.p.map(pt => pt[0]), zs = b.p.map(pt => pt[1]);
+      const spanX = Math.max(...xs) - Math.min(...xs), spanZ = Math.max(...zs) - Math.min(...zs);
+      parkHutList.push({ x: bx, z: bz, w: Math.min(14, Math.max(8, spanX * 0.65)), d: Math.min(12, Math.max(7, spanZ * 0.65)), h: b.h });
+      return false;
+    }
     for (const p of pois) {
       if (!p.model || !p.model.type) continue;
       const segLen = Math.hypot(p.mx - p.x, p.mz - p.z);
@@ -141,6 +154,7 @@ async function main() {
     }
     return true;
   });
+  window.__parkHutSpots = parkHutList;
   window.__chimelongExcludeSpots = pois.map(p => [p.mx, p.mz, p.model && p.model.type ? 24 : 8]);
   const worldBuilder = new WorldBuilder(scene, mapData, weather);
 
@@ -166,6 +180,7 @@ async function main() {
   setProgress(92, '正在放养动物种群、放飞鸟群与启动实时缆车…');
   const poiMapForDyn = poiMap;
   const dynamics = new Dynamics(scene, modelLib, nav, mapData, pois, poiMapForDyn);
+  const ambientLife = new AmbientLife(scene, modelLib, mapData);
   player.setColliders(modelLib.colliders);
 
   // Sound sources for proximity whoosh
@@ -367,7 +382,62 @@ async function main() {
   const springFest = new SpringFestival(scene, modelLib, mapData, camera, () => audio.playFireworkBoom());
   const kidsFestUI = new KidsFestUI({ audio, player, weather, ui, poiMap, actions }, springFest, kidNarrData);
   window.__kidsFestUI = kidsFestUI;
-  if (window.__chimelongApp) window.__chimelongApp.kidsFestUI = kidsFestUI;
+  if (window.__chimelongApp) { window.__chimelongApp.kidsFestUI = kidsFestUI; window.__chimelongApp.rideManager = rideManager; window.__chimelongApp.ambientLife = ambientLife; window.__chimelongApp.feedingManager = feedingManager; window.__chimelongApp.companion = companion; }
+
+  // Ride HUD element
+  const rideHud = document.createElement('div');
+  rideHud.className = 'ride-hud-bar hidden';
+  rideHud.innerHTML = '<div><div class="ride-hud-title" id="ride-hud-title">乘坐中</div><div class="ride-hud-status" id="ride-hud-status"></div></div><button class="ride-hud-exit" id="ride-hud-exit">下车（Esc / R）</button>';
+  document.getElementById('app').appendChild(rideHud);
+
+  const rideManager = new RideManager({ scene, camera, player, pois, poiMap, modelLib, coasterBuilder, dynamics, audio, ui });
+  const feedingManager = new FeedingManager({ scene, camera, player, pois, poiMap, dynamics, audio, ui });
+  const companion = new MascotCompanion({ scene, camera, player, modelLib, audio });
+  window.__rideMgrActive = () => rideManager.active;
+  document.getElementById('ride-hud-exit').addEventListener('click', () => rideManager.stopRide());
+  rideManager.onStateChange = (st) => {
+    rideHud.classList.toggle('hidden', !st.active);
+    document.getElementById('crosshair').classList.toggle('hidden', st.active);
+    if (st.active) {
+      document.getElementById('ride-hud-title').textContent = '🎢 正在乘坐：' + st.name;
+      document.getElementById('ride-hud-status').textContent = st.sub || '';
+    }
+  };
+  ui.ctx.canRidePoi = (p) => rideManager.canRide(p);
+  ui.ctx.canFeedPoi = (p) => feedingManager.canFeedPoi(p);
+  ui.ctx.onRidePoi = (p) => {
+    audio.stopNarration();
+    ui.closePoiDrawer(); ui.closeAllModals();
+    actions.onClearNavigation();
+    rideManager.startRide(p);
+  };
+  ui.ctx.onFeedPoi = (p) => { feedingManager.throwFood(p); };
+  ui.ctx.onToggleCompanion = () => {
+    const on = companion.toggle();
+    ui.toast(on ? '🐯 小隆吉祥物来陪你啦！它会跟在你身旁走，按 C 让它摆好姿势合影' : '小隆先回去休息啦（已关闭陪伴）');
+    return on;
+  };
+  ui.ctx.onPosePhoto = () => {
+    companion.poseForPhoto();
+    ui.toast('📸 小隆已经在镜头前摆好姿势啦！快点击底部「📸 拍明信片」保存合影（12秒内有效）', 6500);
+  };
+  ui.ctx.onFeedNearby = () => {
+    const spot = feedingManager.nearestFeedSpot(45);
+    if (spot) feedingManager.throwFood(spot);
+    else ui.toast('请走近天鹅湖、长颈鹿广场、亚洲象园或火烈鸟岛等投喂点附近（40米内）再投喂哦');
+  };
+  ui.ctx.onQuickRideKey = () => {
+    if (rideManager.active) { rideManager.stopRide(); return; }
+    // find nearest rideable POI within 35m
+    let best = null, bestD = 38;
+    for (const p of pois) {
+      if (!rideManager.canRide(p)) continue;
+      const d = Math.hypot(p.x - player.position.x, p.z - player.position.z);
+      if (d < bestD) { bestD = d; best = p; }
+    }
+    if (best) ui.ctx.onRidePoi(best);
+    else ui.toast('附近 35 米内暂无可乘坐设施（去火箭过山车、转马、摩天轮或缆车/小火车站试试）');
+  };
 
   // Park & zone detection
   function detectLocation(x, z) {
@@ -396,12 +466,13 @@ async function main() {
 
   // Expose debug handle for automated tests
   window.__chimelongApp = {
-    scene, camera, renderer, player, weather, audio, ui, nav, pois, poiMap, mapData, modelLib, coasterBuilder, dynamics, springFest, kidsFestUI,
+    scene, camera, renderer, player, weather, audio, ui, nav, pois, poiMap, mapData, modelLib, coasterBuilder, dynamics, springFest, kidsFestUI, rideManager, ambientLife,
     teleportPoi: (id, openCard = false) => actions.onTeleportPoi(poiMap.get(id), openCard),
     navigatePoi: (id) => actions.onNavigateToPoi(poiMap.get(id)),
     setWeather: (mode) => weather.setMode(mode),
     startTour: (startMode = 'metro', aerial = false) => ui.startTour(startMode, aerial)
   };
+  Object.assign(window.__chimelongApp, { rideManager, ambientLife, feedingManager, companion });
 
   // Initial render warm-up
   renderer.render(scene, camera);
@@ -444,7 +515,7 @@ async function main() {
 
     if (elapsed - lastZoneCheck > 0.4) {
       lastZoneCheck = elapsed;
-      const info = detectLocation(player.position.x, player.position.z);
+      const info = rideManager.active ? detectLocation(camera.position.x, camera.position.z) : detectLocation(player.position.x, player.position.z);
       currentParkKey = info.parkKey;
       audio.setActivePark(currentParkKey);
       let zoneText = info.parkLabel;
@@ -464,6 +535,20 @@ async function main() {
     }
 
     springFest.update(dt, elapsed, weather.nightFactor || 0);
+    ambientLife.update(dt, elapsed, weather.nightFactor || 0);
+    if (rideManager.active) {
+      rideManager.update(dt, elapsed);
+      if (Math.random() < 0.12) {
+        const statusEl = document.getElementById('ride-hud-status');
+        if (statusEl && rideManager.current) {
+          if (rideManager.current.kind === 'coaster') statusEl.textContent = `第 ${rideManager.laps} 圈 · 速度 ${Math.round(65 + Math.sin(elapsed * 3) * 18)} km/h · 按 Esc 下车`;
+          else if (rideManager.current.kind === 'ferris') statusEl.textContent = `正在升至高空观景 · 当前高度约 ${Math.round(camera.position.y)}m`;
+          else statusEl.textContent = (rideManager.current.sub || '享受沿途风景') + ' · 按 Esc 下车';
+        }
+      }
+    }
+    feedingManager.update(dt);
+    companion.update(dt, elapsed);
     kidsFestUI.update(elapsed);
     const nightF = weather.nightFactor || 0;
     renderState.useComposer = nightF > 0.3;

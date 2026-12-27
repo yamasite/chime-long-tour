@@ -472,3 +472,17 @@ button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
   .bottom-tool { padding: 7px 9px; font-size: 11px; }
   .controls-mini-hint { display: none; }
 }
+
+.poi-extra-actions { display: flex; gap: 8px; padding: 8px 14px 0; background: #fff; }
+.poi-extra-btn { flex: 1; padding: 10px 8px; border-radius: 11px; font-size: 13px; font-weight: 800; color: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+.poi-extra-btn.ride { background: linear-gradient(135deg, #7c3aed, #a855f7); }
+.poi-extra-btn.feed { background: linear-gradient(135deg, #16a34a, #4ade80); }
+.ride-hud-bar {
+  position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 75;
+  display: flex; align-items: center; gap: 16px; padding: 10px 16px;
+  background: rgba(17, 25, 45, 0.88); backdrop-filter: blur(12px); border: 1.5px solid rgba(168, 85, 247, 0.6);
+  border-radius: 40px; box-shadow: 0 12px 32px rgba(0,0,0,0.4); color: #fff; max-width: 94vw;
+}
+.ride-hud-title { font-size: 14px; font-weight: 900; color: #fde047; white-space: nowrap; }
+.ride-hud-status { font-size: 12px; color: #c4b5fd; white-space: nowrap; }
+.ride-hud-exit { background: #ef4444; color: #fff; font-weight: 800; font-size: 12px; padding: 7px 14px; border-radius: 20px; white-space: nowrap; }

@@ -261,6 +261,7 @@ export class PlayerController {
   }
 
   update(dt) {
+    if (this.rideLock) return;
     if (!this.enabled) {
       this.syncCamera(0);
       return;

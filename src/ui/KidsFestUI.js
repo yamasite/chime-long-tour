@@ -143,7 +143,7 @@ export class KidsFestUI {
             <button id="btn-toggle-kidmode" class="btn-act ${isKid ? 'green' : 'primary'}" style="font-size:14px;padding:10px 18px;">
               ${isKid ? '✅ 童趣讲解已开启（点击切回成人导游版）' : '🔊 开启童趣讲解模式'}
             </button>
-            <button id="btn-play-kid-welcome" class="btn-act blue">▶ 试听小隆姐姐打招呼</button>
+            <button id="btn-play-kid-welcome" class="btn-act blue">▶ 试听小隆姐姐打招呼</button><button id="btn-kid-companion" class="btn-act" style="background:#fef3c7;color:#92400e;">🐯 开启小隆陪伴</button><button id="btn-kid-pose" class="btn-act" style="background:#fce7f3;color:#9d174d;">📸 与小隆摆姿势合影</button>
           </div>
         </div>
         <div class="card-block">
@@ -164,6 +164,18 @@ export class KidsFestUI {
       body.querySelector('#btn-play-kid-welcome').addEventListener('click', () => {
         const clip = this.ctx.audio.kidAllClips['kid_welcome'];
         if (clip) this.ctx.audio.playNarration({ id: '_kid_welcome', name: '小隆姐姐欢迎词', narrationAudio: clip.audio, narrationText: clip.text });
+      });
+      body.querySelector('#btn-kid-companion').addEventListener('click', () => {
+        const uic = this.ctx.ui.ctx;
+        if (uic && uic.onToggleCompanion) {
+          const on = uic.onToggleCompanion();
+          body.querySelector('#btn-kid-companion').textContent = on ? '✅ 小隆正在陪伴你（点击关闭）' : '🐯 开启小隆陪伴';
+        }
+      });
+      body.querySelector('#btn-kid-pose').addEventListener('click', () => {
+        this.closeModal();
+        const uic = this.ctx.ui.ctx;
+        if (uic && uic.onPosePhoto) uic.onPosePhoto();
       });
       body.querySelectorAll('.kid-jump').forEach(b => b.addEventListener('click', () => {
         const poi = this.ctx.poiMap.get(b.dataset.pid);
@@ -304,7 +316,8 @@ export class KidsFestUI {
     this.ctx.audio.playChime();
     // Show celebratory floating badge toast
     const el = document.createElement('div');
-    el.style.cssText = 'position:fixed;top:32%;left:50%;transform:translate(-50%,-50%);z-index:280;background:linear-gradient(135deg,#fef08a,#fde047);border:4px solid #f59e0b;border-radius:24px;padding:22px 34px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.4);animation:toastIn 0.35s ease;pointer-events:none;';
+    el.className = 'badge-unlock-pop';
+    el.style.cssText = 'position:fixed;top:126px;left:50%;transform:translateX(-50%);z-index:280;background:linear-gradient(135deg,#fef08a,#fde047);border:3px solid #f59e0b;border-radius:20px;padding:12px 22px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,0.4);animation:toastIn 0.35s ease;pointer-events:none;';
     el.innerHTML = `<div style="font-size:64px;">${b.icon}</div><div style="font-size:22px;font-weight:900;color:#92400e;margin-top:6px;">🎉 获得新徽章：${esc(b.title)}！</div><div style="font-size:14px;color:#78350f;margin-top:4px;">已收集 ${this.unlocked.size}/${BADGES.length} 枚 · 在「🧒 儿童新春」里查看</div>`;
     document.body.appendChild(el);
     setTimeout(() => { el.style.transition = 'opacity 0.5s'; el.style.opacity = '0'; setTimeout(() => el.remove(), 520); }, 3400);
@@ -314,6 +327,7 @@ export class KidsFestUI {
   update(elapsed) {
     this.syncVisibility();
     // Badge proximity check every 0.5s when touring
+    if (window.__photoPoseActive) return;
     if (!this.ctx.ui.tourStarted || elapsed - this._lastBadgeCheck < 0.5) return;
     this._lastBadgeCheck = elapsed;
     const p = this.ctx.player.position;

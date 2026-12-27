@@ -451,14 +451,28 @@ export class Dynamics {
     }
 
     // Swans gliding
+    const nowSec = performance.now() / 1000;
     for (const s of this.swans) {
       const a = s.angleOff + t * s.speed;
-      const x = s.cx + Math.cos(a) * s.r;
-      const z = s.cz + Math.sin(a) * s.r;
-      s.mesh.position.set(x, 0.06, z);
-      // heading tangent
-      const dx = -Math.sin(a) * Math.sign(s.speed);
-      const dz = Math.cos(a) * Math.sign(s.speed);
+      const baseX = s.cx + Math.cos(a) * s.r;
+      const baseZ = s.cz + Math.sin(a) * s.r;
+      if (s._curX === undefined) { s._curX = baseX; s._curZ = baseZ; }
+      let dx, dz;
+      if (s.feedTarget && s.feedTarget.until > nowSec) {
+        // Swim smoothly toward feeding spot and linger in small circle there
+        const tx = s.feedTarget.x + Math.cos(t * 0.35 + s.phase || t) * 3.5;
+        const tz = s.feedTarget.z + Math.sin(t * 0.35 + s.phase || t) * 3.5;
+        const ddx = tx - s._curX, ddz = tz - s._curZ;
+        const dist = Math.hypot(ddx, ddz) || 1;
+        const step = Math.min(dist, dt * (dist > 12 ? 5.2 : 2.0));
+        s._curX += ddx / dist * step; s._curZ += ddz / dist * step;
+        dx = ddx; dz = ddz;
+      } else {
+        s._curX += (baseX - s._curX) * Math.min(1, dt * 0.8);
+        s._curZ += (baseZ - s._curZ) * Math.min(1, dt * 0.8);
+        dx = -Math.sin(a) * Math.sign(s.speed); dz = Math.cos(a) * Math.sign(s.speed);
+      }
+      s.mesh.position.set(s._curX, 0.06, s._curZ);
       s.mesh.rotation.y = Math.atan2(dx, dz);
     }
 

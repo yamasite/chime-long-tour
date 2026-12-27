@@ -228,6 +228,7 @@ export class WorldBuilder {
     this._buildParkFencesAndDecor();
     this._buildThemeParkDensity();
     this._buildShrubsFurnitureAndHills();
+    this._buildParkHutsCrosswalksAndMounds();
   }
 
   _toShapeMeters(pts) { return pts; }
@@ -893,6 +894,131 @@ export class WorldBuilder {
     hg.setIndex(idx); hg.computeVertexNormals();
     const hills = new THREE.Mesh(hg, new THREE.MeshBasicMaterial({ color: 0x6e93a6, side: THREE.DoubleSide, fog: true }));
     this.group.add(hills);
+  }
+
+  _buildParkHutsCrosswalksAndMounds() {
+    const addVC = (geos, g, hex, matrix) => {
+      if (matrix) g.applyMatrix4(matrix);
+      const col = new THREE.Color(hex);
+      const cnt = g.attributes.position.count;
+      const cols = new Float32Array(cnt * 3);
+      for (let i = 0; i < cnt; i++) { cols[i*3] = col.r; cols[i*3+1] = col.g; cols[i*3+2] = col.b; }
+      g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+      const ng = g.index ? g.toNonIndexed() : g;
+      for (const k of Object.keys(ng.attributes)) if (!['position','normal','color'].includes(k)) ng.deleteAttribute(k);
+      geos.push(ng);
+    };
+
+    // Themed pitched-roof shops replacing generic urban boxes inside parks
+    const spots = window.__parkHutSpots || [];
+    const hutGeos = [];
+    const roofPal = [0xd9483b, 0x2a9d8f, 0x3b82f6, 0xf59e0b, 0x8b5cf6, 0xec4899];
+    const wallPal = [0xfff7e6, 0xfef3c7, 0xe0f2fe, 0xffe4e6, 0xf3e8ff];
+    spots.forEach((sp, idx) => {
+      const w = Math.min(16, Math.max(8, sp.w || 11)), d = Math.min(13, Math.max(7, sp.d || 9));
+      const h = Math.min(5.2, Math.max(3.4, (sp.h || 6) * 0.55));
+      const dummy = new THREE.Object3D();
+      dummy.position.set(sp.x, 0, sp.z);
+      dummy.rotation.y = sp.yaw || (idx * 0.7) % 6.28;
+      dummy.updateMatrix();
+      const m = dummy.matrix;
+      const body = new THREE.BoxGeometry(w, h, d); body.translate(0, h / 2, 0);
+      addVC(hutGeos, body, wallPal[idx % wallPal.length], m);
+      // pitched roof two slabs
+      const rl = new THREE.BoxGeometry(w * 0.62, 0.28, d + 1.2);
+      rl.rotateZ(0.46); rl.translate(-w * 0.24, h + w * 0.13, 0);
+      const rr = new THREE.BoxGeometry(w * 0.62, 0.28, d + 1.2);
+      rr.rotateZ(-0.46); rr.translate(w * 0.24, h + w * 0.13, 0);
+      const rc = roofPal[idx % roofPal.length];
+      addVC(hutGeos, rl, rc, m); addVC(hutGeos, rr, rc, m);
+      // ridge beam
+      const ridge = new THREE.BoxGeometry(0.35, 0.32, d + 1.3); ridge.translate(0, h + w * 0.265, 0);
+      addVC(hutGeos, ridge, 0xfffbeb, m);
+      // entrance awning & window strip on front (-Z local)
+      const aw = new THREE.BoxGeometry(w * 0.78, 0.18, 1.8); aw.rotateX(-0.18); aw.translate(0, h * 0.74, -d / 2 - 0.8);
+      addVC(hutGeos, aw, rc, m);
+      const win = new THREE.BoxGeometry(w * 0.72, h * 0.38, 0.12); win.translate(0, h * 0.44, -d / 2 - 0.06);
+      addVC(hutGeos, win, 0x2f5d78, m);
+    });
+    if (hutGeos.length) {
+      const hm = new THREE.Mesh(mergeGeometries(hutGeos, false), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82 }));
+      hm.castShadow = true; hm.receiveShadow = true;
+      this.group.add(hm);
+    }
+
+    // Zebra crosswalks on public major roads outside park boundaries
+    const parks = Object.values(this.mapData.parks).map(o => o.p);
+    const pip = (x, z, ring) => {
+      let inside = false;
+      for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+        const xi = ring[i][0], zi = ring[i][1], xj = ring[j][0], zj = ring[j][1];
+        if (((zi > z) !== (zj > z)) && (x < (xj - xi) * (z - zi) / ((zj - zi) || 1e-12) + xi)) inside = !inside;
+      }
+      return inside;
+    };
+    const crossGeos = [];
+    for (const r of this.mapData.roads) {
+      if (r.k > 1 || r.p.length < 4) continue;
+      for (let i = 1; i < r.p.length - 1; i += 3) {
+        const [x, z] = r.p[i];
+        let inP = false;
+        for (const poly of parks) if (pip(x, z, poly)) { inP = true; break; }
+        if (inP) continue;
+        const [x2, z2] = r.p[i + 1];
+        const dx = x2 - x, dz = z2 - z, l = Math.hypot(dx, dz) || 1;
+        const nx = -dz / l, nz = dx / l;
+        const w = r.w || 10;
+        for (let s = -w / 2 + 0.6; s < w / 2 - 0.5; s += 1.4) {
+          const g = new THREE.PlaneGeometry(0.65, 3.4);
+          g.rotateX(-Math.PI / 2);
+          // orient stripe across road direction: plane local Z along dir
+          g.rotateY(Math.atan2(dx, dz));
+          g.translate(x + nx * s, 0.24, z + nz * s);
+          crossGeos.push(g.toNonIndexed());
+        }
+      }
+    }
+    if (crossGeos.length) {
+      this.group.add(new THREE.Mesh(mergeGeometries(crossGeos, false), new THREE.MeshBasicMaterial({ color: 0xf8fafc })));
+    }
+
+    // Gentle rolling grassy mounds (wooded 青龙山 & outer green zones) with soft edge blending
+    const moundGeos = [];
+    const mounds = [
+      { x: -960, z: -430, rx: 95, rz: 80, h: 11 },
+      { x: -1030, z: -290, rx: 85, rz: 70, h: 9 },
+      { x: -920, z: -520, rx: 80, rz: 65, h: 13 },
+      { x: -1180, z: -120, rx: 110, rz: 90, h: 10 },
+      { x: -1080, z: 380, rx: 90, rz: 70, h: 7 },
+      { x: -520, z: -40, rx: 75, rz: 60, h: 6 }
+    ];
+    for (const md of mounds) {
+      const g = new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2);
+      const pos = g.attributes.position;
+      for (let vi = 0; vi < pos.count; vi++) {
+        const vx = pos.getX(vi), vy = pos.getY(vi), vz = pos.getZ(vi);
+        const ripple = 1 + 0.12 * Math.sin(vx * 5 + vz * 3) * (1 - vy);
+        pos.setXYZ(vi, vx * md.rx * ripple, vy * md.h, vz * md.rz * ripple);
+      }
+      g.computeVertexNormals();
+      g.translate(md.x, -0.35, md.z);
+      const cols = new Float32Array(pos.count * 3);
+      const c1 = new THREE.Color(0x5d9a4d), c2 = new THREE.Color(0x84b86a);
+      for (let vi = 0; vi < pos.count; vi++) {
+        const k = Math.min(1, Math.max(0, pos.getY(vi) / md.h));
+        const cc = c1.clone().lerp(c2, k);
+        cols[vi*3] = cc.r; cols[vi*3+1] = cc.g; cols[vi*3+2] = cc.b;
+      }
+      g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+      const ng = g.toNonIndexed();
+      for (const k of Object.keys(ng.attributes)) if (!['position','normal','color'].includes(k)) ng.deleteAttribute(k);
+      moundGeos.push(ng);
+    }
+    if (moundGeos.length) {
+      const mm = new THREE.Mesh(mergeGeometries(moundGeos, false), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95 }));
+      mm.receiveShadow = true;
+      this.group.add(mm);
+    }
   }
 
   update(dt, elapsed, weather) {

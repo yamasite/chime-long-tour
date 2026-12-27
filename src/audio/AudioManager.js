@@ -143,6 +143,99 @@ export class AudioManager {
     src.start(now); src.stop(now + 1.2);
   }
 
+
+  startRideAmbience(kind = 'coaster') {
+    this.stopRideAmbience();
+    if (!this.ctx) return;
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+    this.rideKind = kind;
+    this.rideLastNote = 0;
+    this.rideNoteIdx = 0;
+    if (kind === 'coaster' || kind === 'pendulum' || kind === 'pirate' || kind === 'cable' || kind === 'train') {
+      const src = this.ctx.createBufferSource();
+      src.buffer = this.noiseBuffer;
+      src.loop = true;
+      const bp = this.ctx.createBiquadFilter();
+      bp.type = 'bandpass';
+      bp.Q.value = 0.9;
+      bp.frequency.value = 400;
+      const g = this.ctx.createGain();
+      g.gain.value = 0.05;
+      src.connect(bp); bp.connect(g); g.connect(this.ctx.destination);
+      src.start();
+      this.rideWindSrc = src;
+      this.rideWindFilter = bp;
+      this.rideWindGain = g;
+    }
+  }
+
+  updateRideAmbience(windLevel = 0.3, speed = 10) {
+    if (!this.ctx) return;
+    if (this.rideWindGain) {
+      this.rideWindGain.gain.setTargetAtTime(Math.min(0.4, 0.03 + windLevel * 0.3), this.ctx.currentTime, 0.12);
+      this.rideWindFilter.frequency.setTargetAtTime(260 + windLevel * 1600, this.ctx.currentTime, 0.12);
+    }
+    const nowMs = performance.now();
+    if (this.rideKind === 'carousel' && nowMs - this.rideLastNote > 290) {
+      // gentle music-box melody
+      const melody = [523.25, 659.25, 783.99, 1046.5, 987.77, 783.99, 659.25, 587.33];
+      const f = melody[this.rideNoteIdx % melody.length];
+      this.rideNoteIdx++;
+      this.rideLastNote = nowMs;
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      const t0 = this.ctx.currentTime;
+      g.gain.setValueAtTime(0.001, t0);
+      g.gain.linearRampToValueAtTime(0.09, t0 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.55);
+      o.connect(g); g.connect(this.ctx.destination);
+      o.start(t0); o.stop(t0 + 0.6);
+    } else if (this.rideKind === 'train' && nowMs - this.rideLastNote > Math.max(220, 460 - speed * 18)) {
+      // soft rhythmic chug
+      this.rideLastNote = nowMs;
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(90, this.ctx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(45, this.ctx.currentTime + 0.09);
+      g.gain.setValueAtTime(0.001, this.ctx.currentTime);
+      g.gain.linearRampToValueAtTime(0.12, this.ctx.currentTime + 0.01);
+      g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.12);
+      o.connect(g); g.connect(this.ctx.destination);
+      o.start(); o.stop(this.ctx.currentTime + 0.14);
+    } else if (this.rideKind === 'coaster' && nowMs - this.rideLastNote > Math.max(65, 240 - windLevel * 170)) {
+      // subtle coaster wheel track clack
+      this.rideLastNote = nowMs;
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = 'square'; o.frequency.value = 180;
+      g.gain.setValueAtTime(0.018, this.ctx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.025);
+      o.connect(g); g.connect(this.ctx.destination);
+      o.start(); o.stop(this.ctx.currentTime + 0.03);
+    }
+  }
+
+  stopRideAmbience() {
+    if (this.rideWindSrc) {
+      try { this.rideWindSrc.stop(); } catch (_) {}
+      this.rideWindSrc = null;
+      this.rideWindGain = null;
+    }
+    this.rideKind = null;
+  }
+
+  playFeedSound() {
+    if (!this.ctx) return;
+    [659.25, 880, 1174.66].forEach((f, i) => {
+      const o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = 'sine'; o.frequency.value = f;
+      const t0 = this.ctx.currentTime + i * 0.09;
+      g.gain.setValueAtTime(0.001, t0);
+      g.gain.linearRampToValueAtTime(0.12, t0 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.001, t0 + 0.3);
+      o.connect(g); g.connect(this.ctx.destination);
+      o.start(t0); o.stop(t0 + 0.32);
+    });
+  }
+
   playNarration(poi) {
     if (!poi) return;
     if (this.kidMode) {

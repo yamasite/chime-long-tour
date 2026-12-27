@@ -312,6 +312,18 @@ export class UIManager {
       this.closeAllModals();
       this.ctx.onNavigateToPoi(poi);
     });
+    this.$('btn-poi-ride').addEventListener('click', () => {
+      if (this.currentPoi && this.ctx.onRidePoi) this.ctx.onRidePoi(this.currentPoi);
+    });
+    this.$('btn-poi-feed').addEventListener('click', () => {
+      if (this.currentPoi && this.ctx.onFeedPoi) this.ctx.onFeedPoi(this.currentPoi);
+    });
+    this.$('btn-companion-toggle').addEventListener('click', (e) => {
+      if (this.ctx.onToggleCompanion) e.currentTarget.classList.toggle('active', this.ctx.onToggleCompanion());
+    });
+    this.$('btn-feed-action').addEventListener('click', () => {
+      if (this.ctx.onFeedNearby) this.ctx.onFeedNearby();
+    });
     this.$('btn-poi-teleport').addEventListener('click', () => {
       if (!this.currentPoi) return;
       const poi = this.currentPoi;
@@ -437,6 +449,12 @@ export class UIManager {
         if (!this.modalOpen) this.ctx.onToggleFly();
       } else if (e.code === 'KeyH') {
         this.showHelpToast();
+      } else if (e.code === 'KeyR' && !this.modalOpen && !(window.__rideMgrActive && window.__rideMgrActive())) {
+        if (this.ctx.onQuickRideKey) this.ctx.onQuickRideKey();
+      } else if (e.code === 'KeyT' && !this.modalOpen) {
+        if (this.ctx.onFeedNearby) this.ctx.onFeedNearby();
+      } else if (e.code === 'KeyC' && !this.modalOpen) {
+        if (this.ctx.onPosePhoto) this.ctx.onPosePhoto();
       } else if (e.code === 'Escape') {
         if (window.__kidsFestUI && window.__kidsFestUI.modalOpen) { window.__kidsFestUI.closeModal(); return; }
         if (this.modalOpen) this.closeAllModals();
@@ -931,6 +949,19 @@ export class UIManager {
       ${tagsHtml}
       ${p.url ? `<a class="poi-ext-link" href="${esc(p.url)}" target="_blank" rel="noopener">🔗 查看长隆官网详情页 ↗</a>` : ''}
     `;
+
+    // Contextual interactive ride & feed buttons
+    const rc = this.ctx.canRidePoi ? this.ctx.canRidePoi(p) : null;
+    const fc = this.ctx.canFeedPoi ? this.ctx.canFeedPoi(p) : null;
+    const extraBox = this.$('poi-extra-actions');
+    if (extraBox) extraBox.classList.toggle('hidden', !rc && !fc);
+    const rBtn = this.$('btn-poi-ride');
+    if (rBtn) {
+      rBtn.style.display = rc ? '' : 'none';
+      rBtn.textContent = rc ? (rc.kind === 'cable' || rc.kind === 'train' ? '🚡 乘坐观光（第一人称）' : '🎢 乘坐体验（第一人称）') : '';
+    }
+    const fBtn = this.$('btn-poi-feed');
+    if (fBtn) { fBtn.style.display = fc ? '' : 'none'; }
 
     // Update narrate button state
     const playing = this.ctx.audio.currentNarratingPoiId === p.id && (this.ctx.audio.narrationAudio || this.ctx.audio.isSpeakingFallback);
@@ -1490,7 +1521,10 @@ export class UIManager {
       this.beaconRing.scale.setScalar(pulse);
     }
 
-    if (this.tourStarted && !this.modalOpen) {
+    if (window.__rideMgrActive && window.__rideMgrActive()) {
+      const tip = this.$('interaction-tip');
+      if (!tip.classList.contains('hidden')) tip.classList.add('hidden');
+    } else if (this.tourStarted && !this.modalOpen) {
       // Only search nearest POI every 0.2s instead of scanning 122 POIs every frame
       if (!this._lastNearCheck || elapsed - this._lastNearCheck > 0.2) {
         this._lastNearCheck = elapsed;
@@ -1503,11 +1537,12 @@ export class UIManager {
         this._nearbyDistRounded = Math.round(bestD);
         const tip = this.$('interaction-tip');
         const drawerHidden = this.$('poi-drawer').classList.contains('hidden');
-        const key = best && drawerHidden ? `${best.id}_${this._nearbyDistRounded}` : '';
+        const key = best && drawerHidden ? `${best.id}_${this._nearbyDistRounded}_${this.ctx.canRidePoi ? 1 : 0}` : '';
         if (tip.__lastKey !== key) {
           tip.__lastKey = key;
           if (best && drawerHidden) {
-            tip.innerHTML = `<kbd>E</kbd> 查看「${esc(best.name)}」详情与讲解 · 距你 ${this._nearbyDistRounded}m`;
+            const rideHint = (this.ctx.canRidePoi && this.ctx.canRidePoi(best) && this._nearbyDistRounded < 38) ? ' · <kbd>R</kbd> 乘坐体验' : '';
+            tip.innerHTML = `<kbd>E</kbd> 查看「${esc(best.name)}」详情与讲解 · 距你 ${this._nearbyDistRounded}m${rideHint}`;
             tip.classList.remove('hidden');
           } else {
             tip.classList.add('hidden');

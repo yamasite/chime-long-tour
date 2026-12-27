@@ -186,17 +186,19 @@ export class CoasterBuilder {
     this.modelLib = modelLib;
     this.group = new THREE.Group();
     this.scene.add(this.group);
-    this.trains = []; // { curve, cars, speed, spacing, offset, kind, baseY, phase }
+    this.trains = [];
+    this.curvesByPoiId = {};
+    this._lastCurve = null;
   }
 
   buildAll(pois, mapData) {
     for (const p of pois) {
       const t = p.model && p.model.type;
       if (!t) continue;
-      if (t === 'rocket_coaster') this._buildRocket(p);
-      else if (t === 'circus_coaster') this._buildCircusCoaster(p);
-      else if (t === 'launch_coaster') this._buildLaunchCoaster(p);
-      else if (t === 'family_coaster') this._buildFamilyCoaster(p);
+      if (t === 'rocket_coaster') { this._buildRocket(p); this.curvesByPoiId[p.id] = this._lastCurve; }
+      else if (t === 'circus_coaster') { this._buildCircusCoaster(p); this.curvesByPoiId[p.id] = this._lastCurve; }
+      else if (t === 'launch_coaster') { this._buildLaunchCoaster(p); this.curvesByPoiId[p.id] = this._lastCurve; }
+      else if (t === 'family_coaster') { this._buildFamilyCoaster(p); this.curvesByPoiId[p.id] = this._lastCurve; }
       else if (t === 'log_flume') this._buildLogFlume(p);
       else if (t === 'vertical_coaster_wip') this._buildVerticalWIP(p);
       else if (t === 'water_coaster') this._buildWaterCoaster(p);
@@ -296,6 +298,7 @@ export class CoasterBuilder {
     }
 
     this.group.add(g);
+    this._lastCurve = curve;
     return curve;
   }
 
