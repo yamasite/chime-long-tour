@@ -24,6 +24,8 @@ import { Interiors } from './world/Interiors.js';
 import { AnimalCrowd } from './world/AnimalCrowd.js';
 import { TouristCrowd } from './world/TouristCrowd.js';
 import { Perimeter } from './world/Perimeter.js';
+import { TerrainField } from './world/TerrainField.js';
+import { ShuttleTour } from './interact/ShuttleTour.js';
 
 function pipXY(x, z, poly) {
   let inside = false;
@@ -161,6 +163,8 @@ async function main() {
   window.__parkHutSpots = parkHutList;
   window.__chimelongExcludeSpots = pois.map(p => [p.mx, p.mz, p.model && p.model.type ? 24 : 8]);
   const worldBuilder = new WorldBuilder(scene, mapData, weather);
+  const terrainField = new TerrainField(scene, mapData, pois, worldBuilder.terrainGrassMat);
+  player.groundHeightAt = (x, z) => terrainField.getHeight(x, z);
 
   setProgress(44, '正在加载 Blender 精建模型的 55 组地标、游乐设施与动物…');
   const modelLib = new ModelLibrary(scene);
@@ -188,6 +192,7 @@ async function main() {
   player.setColliders(modelLib.colliders);
   const interiors = new Interiors(scene, nav, modelLib, pois, poiMap, player);
   interiors.build(modelLib, pois, poiMap);
+  terrainField.flattenExtra(interiors.rooms.map(r => ({ x: r.x, z: r.z, r: 32 })));
   const animalCrowd = new AnimalCrowd(scene, modelLib, nav, poiMap);
   const touristCrowd = new TouristCrowd(scene, mapData, nav, poiMap, interiors.rooms);
   const perimeter = new Perimeter(scene, mapData, pois, player);
@@ -405,6 +410,8 @@ async function main() {
   window.__rideMgrActive = () => rideManager.active;
   document.getElementById('ride-hud-exit').addEventListener('click', () => rideManager.stopRide());
   ui.ctx.rideManager = rideManager;
+  const shuttleTour = new ShuttleTour(scene, nav, poiMap, player, ui, audio);
+  document.getElementById('btn-shuttle-demo').addEventListener('click', () => shuttleTour.start());
   const isTouchUi = () => ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
   document.getElementById('ride-hud-exit').textContent = isTouchUi() ? '🚪 下车' : '下车（Esc / R）';
   rideManager.onStateChange = (st) => {
@@ -487,7 +494,7 @@ async function main() {
     setWeather: (mode) => weather.setMode(mode),
     startTour: (startMode = 'metro', aerial = false) => ui.startTour(startMode, aerial)
   };
-  Object.assign(window.__chimelongApp, { rideManager, ambientLife, feedingManager, companion, interiors, animalCrowd, touristCrowd, perimeter });
+  Object.assign(window.__chimelongApp, { rideManager, ambientLife, feedingManager, companion, interiors, animalCrowd, touristCrowd, perimeter, terrainField, shuttleTour });
   ui.ctx.onEnterIndoor = (pid) => {
     const poi = poiMap.get(pid);
     if (!poi) return;
@@ -569,6 +576,7 @@ async function main() {
     ambientLife.update(dt, elapsed, weather.nightFactor || 0);
     interiors.update(dt, elapsed);
     animalCrowd.update(dt, elapsed);
+    shuttleTour.update(dt, elapsed);
     touristCrowd.update(dt, elapsed);
     if (rideManager.active) {
       rideManager.update(dt, elapsed);

@@ -3,26 +3,96 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { mulberry32 } from '../utils.js';
 
 function makeGrassTexture() {
+  // Brighter, higher-detail neutral grass blade sheet designed to multiply with meadow vertex colors
   const c = document.createElement('canvas');
   c.width = 512; c.height = 512;
   const ctx = c.getContext('2d');
-  ctx.fillStyle = '#7da95e';
+  ctx.fillStyle = '#eef5e6';
   ctx.fillRect(0, 0, 512, 512);
   const rng = mulberry32(77);
-  for (let i = 0; i < 5200; i++) {
-    const x = rng() * 512, y = rng() * 512, r = 1 + rng() * 8;
-    const g = 135 + Math.floor(rng() * 40);
-    ctx.fillStyle = `rgba(${95 + Math.floor(rng() * 25)}, ${g}, ${62 + Math.floor(rng() * 22)}, 0.16)`;
+  for (let i = 0; i < 9000; i++) {
+    const x = rng() * 512, y = rng() * 512, r = 1 + rng() * 5;
+    const v = 195 + Math.floor(rng() * 45);
+    ctx.fillStyle = `rgba(${v - 14}, ${v}, ${v - 26}, 0.22)`;
     ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+  // Fine grass blade strokes (visible from ground level, mip-averaged cleanly from air)
+  for (let i = 0; i < 9000; i++) {
+    const x = rng() * 512, y = rng() * 512, len = 3 + rng() * 6;
+    ctx.strokeStyle = rng() < 0.5 ? 'rgba(150, 175, 130, 0.28)' : 'rgba(255, 255, 245, 0.32)';
+    ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x + (rng() - 0.5) * 3, y - len); ctx.stroke();
   }
   const tex = new THREE.CanvasTexture(c);
   tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
   tex.repeat.set(2200, 2200);
   tex.colorSpace = THREE.SRGBColorSpace;
-  tex.anisotropy = 4;
+  tex.anisotropy = 8;
   return tex;
 }
 
+function makeAsphaltTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#6b737e'; ctx.fillRect(0, 0, 256, 256);
+  const rng = mulberry32(321);
+  for (let i = 0; i < 7000; i++) {
+    const v = 86 + Math.floor(rng() * 56);
+    ctx.fillStyle = `rgba(${v},${v + 3},${v + 8},0.42)`;
+    ctx.fillRect(rng() * 256, rng() * 256, 1.4, 1.4);
+  }
+  // Subtle tire-polished tracks
+  for (const ux of [62, 194]) {
+    const g = ctx.createLinearGradient(ux - 22, 0, ux + 22, 0);
+    g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, 'rgba(255,255,255,0.06)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.fillRect(ux - 22, 0, 44, 256);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makePaverTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#b9a688'; ctx.fillRect(0, 0, 256, 256);
+  const rng = mulberry32(654);
+  const pal = ['#eadbc2', '#e5d2b6', '#efe1ca', '#e2ceb0', '#ebdcc4'];
+  const bw = 64, bh = 32;
+  for (let row = 0; row < 8; row++) {
+    const off = (row % 2) * (bw / 2);
+    for (let col = -1; col < 5; col++) {
+      const x = col * bw + off, y = row * bh;
+      ctx.fillStyle = pal[Math.floor(rng() * pal.length)];
+      ctx.fillRect(x + 2, y + 2, bw - 4, bh - 4);
+      ctx.fillStyle = 'rgba(120,100,75,0.08)';
+      ctx.fillRect(x + 2, y + bh - 6, bw - 4, 4);
+    }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+
+function makeSlabTexture() {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  ctx.fillStyle = '#9aa1ab'; ctx.fillRect(0, 0, 256, 256);
+  ctx.strokeStyle = '#7c838e'; ctx.lineWidth = 3;
+  ctx.strokeRect(1, 1, 126, 126); ctx.strokeRect(129, 1, 126, 126);
+  ctx.strokeRect(1, 129, 126, 126); ctx.strokeRect(129, 129, 126, 126);
+  const rng = mulberry32(99);
+  for (let i = 0; i < 3500; i++) {
+    ctx.fillStyle = `rgba(60,70,80,${0.05 + rng() * 0.08})`;
+    ctx.fillRect(rng() * 256, rng() * 256, 2, 2);
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
 
 function makeGrassBumpTexture() {
   const c = document.createElement('canvas');
@@ -149,15 +219,18 @@ function flatPolygonGeo(pts, y = 0) {
   const geo = new THREE.ShapeGeometry(shape);
   geo.rotateX(-Math.PI / 2);
   geo.translate(0, y, 0);
+  const uv = geo.attributes.uv;
+  if (uv) for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / 6.5, uv.getY(i) / 6.5);
   return geo;
 }
 
-function ribbonGeo(pts, width, y) {
+function ribbonGeo(pts, width, y, tileLen = 10) {
   if (pts.length < 2) return null;
   const verts = [];
   const uvs = [];
   const indices = [];
   const hw = width / 2;
+  let cumLen = 0;
   for (let i = 0; i < pts.length; i++) {
     const p0 = pts[Math.max(0, i - 1)];
     const p1 = pts[Math.min(pts.length - 1, i + 1)];
@@ -169,7 +242,10 @@ function ribbonGeo(pts, width, y) {
     const x = pts[i][0], z = pts[i][1];
     verts.push(x - px * hw, y, z - pz * hw);
     verts.push(x + px * hw, y, z + pz * hw);
-    uvs.push(0, i, 1, i);
+    const prevPt = pts[Math.max(0, i - 1)];
+    const cumD = i === 0 ? 0 : Math.hypot(x - prevPt[0], z - prevPt[1]);
+    cumLen += cumD;
+    uvs.push(0, cumLen / tileLen, 1, cumLen / tileLen);
     if (i < pts.length - 1) {
       const b = i * 2;
       indices.push(b, b + 2, b + 1, b + 1, b + 2, b + 3);
@@ -235,16 +311,24 @@ export class WorldBuilder {
 
   _buildTerrain() {
     const grassTex = makeGrassTexture();
+    const metricGrassTex = grassTex.clone(); metricGrassTex.repeat.set(1, 1); metricGrassTex.needsUpdate = true;
     const grassBump = makeGrassBumpTexture();
+    const metricBumpTex = grassBump.clone(); metricBumpTex.repeat.set(1, 1); metricBumpTex.needsUpdate = true;
+    this._metricGrassTex = metricGrassTex;
     this.grassBump = grassBump;
-    const groundMat = new THREE.MeshStandardMaterial({ color: 0x9ec07f, map: grassTex, bumpMap: grassBump, bumpScale: 0.35, roughness: 0.95, metalness: 0.0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
+    const groundMat = new THREE.MeshStandardMaterial({ color: 0xa5c98b, map: grassTex, roughness: 0.95, metalness: 0.0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
     this.weather.registerMaterial('ground', groundMat);
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(24000, 24000), groundMat);
     ground.rotation.x = -Math.PI / 2;
-    ground.position.y = -0.06;
+    ground.position.y = -0.14;
     ground.receiveShadow = true;
     this.group.add(ground);
 
+    const terrainTex = grassTex.clone();
+    terrainTex.needsUpdate = true;
+    terrainTex.repeat.set(1, 1);
+    this.terrainGrassMat = new THREE.MeshStandardMaterial({ color: 0xffffff, map: terrainTex, bumpMap: grassBump, bumpScale: 0.16, vertexColors: true, roughness: 0.94, metalness: 0.0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
+    this.weather.registerMaterial('ground', this.terrainGrassMat);
     // Park zone ground tints
     const parkTint = {
       paradise: 0xb5cc90,
@@ -270,7 +354,7 @@ export class WorldBuilder {
     for (const [k, obj] of Object.entries(this.mapData.parks)) {
       if (!obj || !obj.p) continue;
       const col = parkTint2[k] || 0xa4c48c;
-      const mat = new THREE.MeshStandardMaterial({ color: col, map: k === 'paradise' ? paverTex : grassTex, bumpMap: grassBump, bumpScale: k === 'paradise' ? 0.08 : 0.25, roughness: 0.88, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -8 });
+      const mat = new THREE.MeshStandardMaterial({ color: col, map: k === 'paradise' ? paverTex : metricGrassTex, bumpMap: metricBumpTex, bumpScale: k === 'paradise' ? 0.08 : 0.2, roughness: 0.88, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -8 });
       this.weather.registerMaterial('ground', mat);
       const geo = flatPolygonGeo(obj.p, yi);
       yi += 0.01;
@@ -290,7 +374,7 @@ export class WorldBuilder {
     }
     if (greenGeos.length) {
       const merged = mergeGeometries(greenGeos, false);
-      const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, map: grassTex, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -12 });
+      const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, map: metricGrassTex, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -12 });
       this.weather.registerMaterial('ground', mat);
       const mesh = new THREE.Mesh(merged, mat);
       mesh.receiveShadow = true;
@@ -335,7 +419,8 @@ export class WorldBuilder {
     const groups = [[], [], [], []];
     const lineGeos = [];
     for (const r of this.mapData.roads) {
-      const g = ribbonGeo(r.p, r.w, 0.14 + r.k * 0.02);
+      const tileLen = r.k === 3 ? 4.2 : (r.k === 2 ? 6 : 12);
+      const g = ribbonGeo(r.p, r.w, 0.14 + r.k * 0.02, tileLen);
       if (g) groups[r.k].push(g);
       if (r.k <= 1) {
         // dashed center lines
@@ -357,7 +442,11 @@ export class WorldBuilder {
     groups.forEach((arr, k) => {
       if (!arr.length) return;
       const merged = mergeGeometries(arr, false);
-      const mat = new THREE.MeshStandardMaterial({ color: colors[k], roughness: k === 3 ? 0.88 : 0.82, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -(20 + k * 4) });
+      if (!this._roadTexs) this._roadTexs = { asphalt: makeAsphaltTexture(), paver: makePaverTexture(), slab: makeSlabTexture() };
+      const rt = this._roadTexs;
+      const map = k === 3 ? rt.paver : (k === 2 ? rt.slab : rt.asphalt);
+      const tint = k === 0 ? 0xd2d8e0 : (k === 1 ? 0xe2e6ec : 0xffffff);
+      const mat = new THREE.MeshStandardMaterial({ color: tint, map, roughness: k === 3 ? 0.88 : 0.8, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -(20 + k * 4) });
       this.weather.registerMaterial('ground', mat);
       const m = new THREE.Mesh(merged, mat);
       m.receiveShadow = true;

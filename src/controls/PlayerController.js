@@ -10,6 +10,7 @@ export class PlayerController {
     this.position = new THREE.Vector3(-130, 0, 850); // feet position
     this.velocityY = 0;
     this.eyeHeight = 1.85;
+    this.groundHeightAt = null;
     this.yaw = 0; // 0 = facing -Z (North)
     this.pitch = -0.04;
     this.roll = 0;
@@ -179,7 +180,7 @@ export class PlayerController {
       if (this.pitch > 0.3) this.pitch = -0.35;
       this.eyeHeight = 0;
     } else {
-      this.position.y = 0;
+      this.position.y = this.groundHeightAt ? this.groundHeightAt(this.position.x, this.position.z) : 0;
       this.eyeHeight = 1.85;
       this.pitch = Math.max(-0.4, Math.min(0.2, this.pitch));
     }
@@ -204,7 +205,8 @@ export class PlayerController {
       const safe = this.findSafeSpot(x, z);
       x = safe[0]; z = safe[1];
     }
-    this.position.set(x, this.flyMode ? Math.max(opts.flyY || 55, 10) : 0, z);
+    const gy = (!this.flyMode && this.groundHeightAt) ? this.groundHeightAt(x, z) : 0;
+    this.position.set(x, this.flyMode ? Math.max(opts.flyY || 55, 10) : gy, z);
     this.velocityY = 0;
     if (tx !== null && tz !== null) {
       const dx = tx - x, dz = tz - z;
@@ -323,9 +325,10 @@ export class PlayerController {
       this.position.y = clamp(this.position.y + upDown * speed * 0.7 * dt, 8, 650);
     } else {
       // Gravity & jump
+      const gy = this.groundHeightAt ? this.groundHeightAt(this.position.x, this.position.z) : 0;
       this.velocityY -= 20 * dt;
       this.position.y += this.velocityY * dt;
-      if (this.position.y < 0) { this.position.y = 0; this.velocityY = 0; }
+      if (this.position.y < gy || (this.velocityY <= 0 && this.position.y - gy < 0.45)) { this.position.y = gy; this.velocityY = 0; }
     }
 
     // Auto-walk along path
