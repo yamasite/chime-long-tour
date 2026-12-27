@@ -213,7 +213,7 @@ export class CoasterBuilder {
     const g = new THREE.Group();
 
     // Rails: offset curves -> TubeGeometry
-    const nSamples = Math.min(900, Math.max(260, Math.round(curve.length / 1.2)));
+    const nSamples = Math.min(420, Math.max(180, Math.round(curve.length / 2.2)));
     const leftPts = [], rightPts = [], spinePts = [];
     for (let i = 0; i <= nSamples; i++) {
       const u = i / nSamples;
@@ -225,10 +225,10 @@ export class CoasterBuilder {
       rightPts.push(p.clone().addScaledVector(right, 0.78));
       spinePts.push(p.clone().addScaledVector(up, -0.62));
     }
-    const makeTube = (ptsArr, radius, colorOrRainbow, rough = 0.35, metal = 0.45) => {
+    const makeTube = (ptsArr, radius, colorOrRainbow, rough = 0.35, metal = 0.45, radialSegs = 7) => {
       const closedArr = closed ? ptsArr.slice(0, -1) : ptsArr;
       const c3 = new THREE.CatmullRomCurve3(closedArr, closed);
-      const tube = new THREE.TubeGeometry(c3, nSamples, radius, 7, closed);
+      const tube = new THREE.TubeGeometry(c3, nSamples, radius, Math.min(radialSegs, 6), closed);
       if (colorOrRainbow === 'rainbow') {
         const uvAttr = tube.attributes.uv;
         const cols = new Float32Array(uvAttr.count * 3);
@@ -244,10 +244,10 @@ export class CoasterBuilder {
       return new THREE.Mesh(tube, new THREE.MeshStandardMaterial({ color: colorOrRainbow, roughness: rough, metalness: metal }));
     };
 
-    g.add(makeTube(leftPts, opts.railRadius || 0.31, opts.rainbow ? 'rainbow' : (opts.railColor || 0xe11d48)));
+    g.add(makeTube(leftPts, opts.railRadius || 0.30, opts.rainbow ? 'rainbow' : (opts.railColor || 0xe11d48)));
     g.add(makeTube(rightPts, opts.railRadius || 0.31, opts.rainbow ? 'rainbow' : (opts.railColor || 0xe11d48)));
     if (opts.spine !== false) {
-      g.add(makeTube(spinePts, 0.36, opts.spineColor || 0x1e3a8a, 0.5, 0.35));
+      g.add(makeTube(spinePts, 0.58, opts.spineColor || 0x1e3a8a, 0.42, 0.4, 4));
     }
 
     // Cross ties (instanced boxes oriented by frame)
@@ -279,7 +279,7 @@ export class CoasterBuilder {
       if (p.y < 3.2) continue;
       const h = p.y - 0.7;
       if (h < 2.5) continue;
-      const cg = new THREE.CylinderGeometry(0.32, 0.48, h, 8);
+      const cg = new THREE.CylinderGeometry(0.3, 0.42, h, 6);
       cg.translate(p.x, h / 2, p.z);
       colGeos.push(cg);
       const foot = new THREE.BoxGeometry(2.0, 0.5, 2.0);
@@ -574,6 +574,41 @@ export class CoasterBuilder {
     this.modelLib.addConstructionHoarding(cx, cz, 62, '升级改造施工区域');
   }
 
+
+  _mergeUntexturedMeshes(rootGroup) {
+    const buckets = new Map();
+    rootGroup.updateMatrixWorld(true);
+    const inv = new THREE.Matrix4().copy(rootGroup.matrixWorld).invert();
+    const meshes = [];
+    rootGroup.traverse(o => { if (o.isMesh && !o.material.map) meshes.push(o); });
+    for (const m of meshes) {
+      if (!buckets.has('VC')) buckets.set('VC', []);
+      const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+      const rel = new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld);
+      g.applyMatrix4(rel);
+      for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
+      if (!g.attributes.normal) g.computeVertexNormals();
+      const c = m.material.color || new THREE.Color(0xffffff);
+      const cnt = g.attributes.position.count;
+      const cols = new Float32Array(cnt * 3);
+      for (let i = 0; i < cnt; i++) { cols[i*3] = c.r; cols[i*3+1] = c.g; cols[i*3+2] = c.b; }
+      g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+      buckets.get('VC').push(g);
+    }
+    // Remove only untextured meshes from their old parents
+    const toRemove = [];
+    rootGroup.traverse(o => { if (o.isMesh && !o.material.map) toRemove.push(o); });
+    for (const m of toRemove) if (m.parent) m.parent.remove(m);
+    for (const geos of buckets.values()) {
+      if (!geos.length) continue;
+      const merged = mergeGeometries(geos, false);
+      if (!merged) continue;
+      const mesh = new THREE.Mesh(merged, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.65 }));
+      mesh.castShadow = true; mesh.receiveShadow = true;
+      rootGroup.add(mesh);
+    }
+  }
+
   _makeSignBoardTexture(text, bgHex) {
     const c = document.createElement('canvas');
     c.width = 640; c.height = 160;
@@ -642,6 +677,7 @@ export class CoasterBuilder {
         st.add(post);
       }
     }
+    this._mergeUntexturedMeshes(st);
     this.group.add(st);
 
     // Grand entrance arch sign facing POI marker (placed 16m toward spawn from station canopy)
@@ -670,6 +706,7 @@ export class CoasterBuilder {
     boardBack.position.set(0, 5.85, -0.58);
     boardBack.rotation.y = Math.PI;
     arch.add(board, boardBack);
+    this._mergeUntexturedMeshes(arch);
     this.group.add(arch);
   }
 

@@ -1448,31 +1448,36 @@ export class UIManager {
     }
     this.$('nav-status-bar').classList.remove('hidden');
     this.$('nav-target-name').textContent = '🎯 ' + poiName + (this.activeRoute ? ` · 第 ${this.activeRoute.stepIdx + 1}/${this.activeRoute.route.steps.length} 站` : '');
-    this.$('nav-target-dist').textContent = distM !== undefined ? `步行路径距离约 ${formatDist(distM)}${hasRoute ? ' · 跟随蓝色路线前往' : ''}` : '';
+    this._setTextCached(this.$('nav-target-dist'), distM !== undefined ? `步行路径距离约 ${formatDist(distM)}${hasRoute ? ' · 跟随蓝色路线前往' : ''}` : '');
     const nextBtn = this.$('btn-next-stop');
     if (this.activeRoute) nextBtn.classList.remove('hidden');
     else nextBtn.classList.add('hidden');
   }
 
   setAutoWalkButton(active) {
+    if (this._autoBtnState === active) return;
+    this._autoBtnState = active;
     const b = this.$('btn-autowalk');
     b.textContent = active ? '🚶 自动带路中（点击暂停）' : '🚶 自动带路';
     b.classList.toggle('active', !!active);
   }
 
-  updateHUD(playerPos, yaw, currentPark, currentZoneLabel, dt, elapsed) {
-    // Location pill
-    this.$('hud-current-park').textContent = PARK_NAMES[currentPark] || '广州长隆旅游度假区';
-    this.$('hud-current-zone').textContent = currentZoneLabel || '';
-    const w = this.ctx.weather.getInfo();
-    this.$('hud-clock').textContent = `🕒 ${w.simHourText}${w.timeOverridden ? '·模拟' : ''}`;
+  _setTextCached(el, val) {
+    if (!el) return;
+    if (el.__lastVal !== val) { el.textContent = val; el.__lastVal = val; }
+  }
 
-    // Minimap (throttle to ~30fps)
-    if (elapsed - this.lastMinimapUpdate > 0.05) {
+  updateHUD(playerPos, yaw, currentPark, currentZoneLabel, dt, elapsed) {
+    // Dirty-checked DOM writes only (no per-frame layout thrashing)
+    this._setTextCached(this.$('hud-current-park'), PARK_NAMES[currentPark] || '广州长隆旅游度假区');
+    this._setTextCached(this.$('hud-current-zone'), currentZoneLabel || '');
+    const w = this.ctx.weather.getInfo();
+    this._setTextCached(this.$('hud-clock'), `🕒 ${w.simHourText}${w.timeOverridden ? '·模拟' : ''}`);
+
+    if (elapsed - this.lastMinimapUpdate > 0.06) {
       const mBar = this.ctx.mapRenderer.drawMinimap(this.$('minimap-canvas'), playerPos, yaw, this.currentNavPath, this.currentNavTarget, this.ctx.pois);
-      this.$('minimap-scale').textContent = `${mBar}m`;
+      this._setTextCached(this.$('minimap-scale'), `${mBar}m`);
       this.lastMinimapUpdate = elapsed;
-      // update labels ~5Hz
       this._updateLabels(playerPos);
       if (this.modalOpen === 'map-modal' && this.activeMapTab === 'live') {
         this.ctx.mapRenderer.renderBigMap(this.$('bigmap-canvas'), playerPos, yaw, this.currentNavPath, this.currentNavTarget, this.ctx.mapRenderer.visiblePois());
@@ -1485,23 +1490,33 @@ export class UIManager {
       this.beaconRing.scale.setScalar(pulse);
     }
 
-    // Nearest POI prompt within 45m (only when no modal open)
     if (this.tourStarted && !this.modalOpen) {
-      let best = null, bestD = 42;
-      for (const p of this.ctx.pois) {
-        const d = Math.hypot(p.x - playerPos.x, p.z - playerPos.z);
-        if (d < bestD) { bestD = d; best = p; }
-      }
-      this.nearbyPoi = best;
-      const tip = this.$('interaction-tip');
-      if (best && this.$('poi-drawer').classList.contains('hidden')) {
-        tip.innerHTML = `<kbd>E</kbd> 查看「${esc(best.name)}」详情与讲解 · 距你 ${Math.round(bestD)}m`;
-        tip.classList.remove('hidden');
-      } else {
-        tip.classList.add('hidden');
+      // Only search nearest POI every 0.2s instead of scanning 122 POIs every frame
+      if (!this._lastNearCheck || elapsed - this._lastNearCheck > 0.2) {
+        this._lastNearCheck = elapsed;
+        let best = null, bestD = 42;
+        for (const p of this.ctx.pois) {
+          const d = Math.hypot(p.x - playerPos.x, p.z - playerPos.z);
+          if (d < bestD) { bestD = d; best = p; }
+        }
+        this.nearbyPoi = best;
+        this._nearbyDistRounded = Math.round(bestD);
+        const tip = this.$('interaction-tip');
+        const drawerHidden = this.$('poi-drawer').classList.contains('hidden');
+        const key = best && drawerHidden ? `${best.id}_${this._nearbyDistRounded}` : '';
+        if (tip.__lastKey !== key) {
+          tip.__lastKey = key;
+          if (best && drawerHidden) {
+            tip.innerHTML = `<kbd>E</kbd> 查看「${esc(best.name)}」详情与讲解 · 距你 ${this._nearbyDistRounded}m`;
+            tip.classList.remove('hidden');
+          } else {
+            tip.classList.add('hidden');
+          }
+        }
       }
     } else {
-      this.$('interaction-tip').classList.add('hidden');
+      const tip = this.$('interaction-tip');
+      if (!tip.classList.contains('hidden')) { tip.classList.add('hidden'); tip.__lastKey = ''; }
     }
   }
 

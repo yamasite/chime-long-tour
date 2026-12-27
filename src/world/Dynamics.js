@@ -28,6 +28,7 @@ export class Dynamics {
     this._populateAnimals();
     this._populateSwansAndBirdsAndBoats();
     this._populateVisitors();
+    this._placeScenicBridges();
   }
 
   _placeStaticMerged(name, placements) {
@@ -243,6 +244,21 @@ export class Dynamics {
     }
   }
 
+
+
+  _placeScenicBridges() {
+    // Graceful wooden arch bridges placed across scenic lake narrows (visual landmarks beside walkways)
+    const bridgeDefs = [
+      // Near 天鹅湖 western shore (spanning across a bay)
+      { x: -760, z: -355, yaw: 0.9, scale: 1.05 },
+      // Near Birds Park boat lake / Swan lake edge
+      { x: -4780, z: -3050, yaw: -0.4, scale: 1.0 }
+    ];
+    for (const b of bridgeDefs) {
+      // Lift bridge ends to ground level (bridge ends at y~0.45 local -> place at y=-0.3 so deck approaches ground)
+      const inst = this.modelLib.placeInstance('bridge_arch', b.x, b.z, { y: -0.35, yaw: b.yaw, scale: b.scale, parent: this.group });
+    }
+  }
 
   _populateVisitors() {
     const rng = mulberry32(20270206);

@@ -64,11 +64,14 @@ uniform vec3 uMoonDir;
 uniform vec3 uSunColor;
 uniform vec3 uCloudLit;
 uniform vec3 uCloudShadow;
+uniform vec3 uFogColor;
+uniform vec3 uGroundBounce;
 uniform float uNight;
 uniform float uCloudCover;
 uniform float uTime;
 uniform float uLightning;
 uniform float uSunStrength;
+uniform float uSunsetGlow;
 
 float hash21(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -98,56 +101,69 @@ float fbm(vec2 p) {
 
 void main() {
   vec3 dir = normalize(vDir);
+  vec3 sd = normalize(uSunDir);
   float y = dir.y;
-  // Sky base gradient
-  float t1 = smoothstep(-0.05, 0.42, y);
+  float sunDot = max(dot(dir, sd), 0.0);
+
+  // Sky base gradient with smooth atmospheric horizon blend to fog color
+  float t1 = smoothstep(-0.02, 0.48, y);
   vec3 sky = mix(uHorizonColor, uTopColor, t1);
-  if (y < 0.0) sky = mix(uHorizonColor, uBottomColor, clamp(-y * 4.0, 0.0, 1.0));
+  // Localized warm sunset scattering halo near setting sun
+  float sunHaloLow = pow(sunDot, 5.0) * exp(-abs(y - 0.04) * 5.5) * uSunsetGlow;
+  sky += vec3(1.0, 0.42, 0.12) * sunHaloLow * (1.0 - uCloudCover * 0.55) * 0.42;
+  sky += uSunColor * pow(sunDot, 16.0) * 0.22 * uSunStrength * (1.0 - uCloudCover * 0.8) * (1.0 - uNight);
+
+  if (y < 0.02) {
+    float g = smoothstep(0.02, -0.25, y);
+    sky = mix(sky, uGroundBounce, g);
+  }
 
   // Stars at night
-  if (uNight > 0.05 && y > 0.02) {
-    vec3 sd = dir * 320.0;
-    vec2 cell = floor(sd.xz / max(0.35, dir.y + 0.45));
-    float h = hash21(cell + floor(sd.xy * 0.13));
-    if (h > 0.994) {
-      vec2 f = fract(sd.xz / max(0.35, dir.y + 0.45)) - 0.5;
-      float star = smoothstep(0.28, 0.0, length(f)) * (0.65 + 0.35 * sin(uTime * 3.0 + h * 100.0));
-      sky += vec3(0.9, 0.95, 1.0) * star * uNight * (1.0 - uCloudCover * 0.92) * smoothstep(0.02, 0.2, y) * 2.5;
+  if (uNight > 0.05 && y > 0.03) {
+    vec3 sdv = dir * 320.0;
+    vec2 cell = floor(sdv.xz / max(0.35, dir.y + 0.45));
+    float h = hash21(cell + floor(sdv.xy * 0.13));
+    if (h > 0.993) {
+      vec2 f = fract(sdv.xz / max(0.35, dir.y + 0.45)) - 0.5;
+      float star = smoothstep(0.26, 0.0, length(f)) * (0.7 + 0.3 * sin(uTime * 3.0 + h * 100.0));
+      sky += vec3(0.92, 0.96, 1.0) * star * uNight * (1.0 - uCloudCover * 0.92) * smoothstep(0.03, 0.18, y) * 2.2;
     }
   }
 
-  // Sun disc & glow
-  float sunDot = max(dot(dir, normalize(uSunDir)), 0.0);
-  float sunMask = (1.0 - uCloudCover * 0.88) * uSunStrength * (1.0 - uNight);
-  sky += uSunColor * pow(sunDot, 8.0) * 0.28 * sunMask;
-  sky += uSunColor * pow(sunDot, 220.0) * 1.6 * sunMask;
-  sky += vec3(1.0, 0.96, 0.85) * smoothstep(0.9991, 0.9997, sunDot) * sunMask * 2.5;
+  // Sun disc & corona
+  float sunMask = (1.0 - uCloudCover * 0.85) * uSunStrength * (1.0 - uNight);
+  sky += uSunColor * pow(sunDot, 10.0) * 0.3 * sunMask;
+  sky += uSunColor * pow(sunDot, 260.0) * 2.0 * sunMask;
+  sky += vec3(1.0, 0.97, 0.88) * smoothstep(0.9991, 0.9997, sunDot) * sunMask * 4.0;
 
-  // Moon at night
+  // Moon disc & soft halo
   float moonDot = max(dot(dir, normalize(uMoonDir)), 0.0);
-  sky += vec3(0.55, 0.65, 0.85) * pow(moonDot, 30.0) * 0.25 * uNight * (1.0 - uCloudCover);
-  sky += vec3(0.92, 0.95, 1.0) * smoothstep(0.9992, 0.9996, moonDot) * uNight * (1.0 - uCloudCover) * 1.4;
+  sky += vec3(0.5, 0.62, 0.85) * pow(moonDot, 24.0) * 0.35 * uNight * (1.0 - uCloudCover * 0.8);
+  sky += vec3(0.94, 0.96, 1.0) * smoothstep(0.9991, 0.9996, moonDot) * uNight * (1.0 - uCloudCover * 0.85) * 2.0;
 
-  // Volumetric-looking cloud layer on projected plane
+  // Multi-tone cumulus clouds with silver lining
   if (y > -0.02) {
-    float safeY = max(y, 0.025);
-    vec2 cp = dir.xz / safeY * 1.35 + vec2(uTime * 0.006, uTime * 0.003);
+    float safeY = max(y, 0.04);
+    vec2 cp = dir.xz / safeY * 1.25 + vec2(uTime * 0.0055, uTime * 0.0028);
     float n = fbm(cp);
-    float threshold = mix(0.58, 0.20, uCloudCover);
-    float cloud = smoothstep(threshold, threshold + 0.24, n) * smoothstep(-0.01, 0.07, y);
-    // second detail layer for puffy shading
-    float shadeN = fbm(cp * 1.9 + 4.0);
-    float shadeFactor = smoothstep(0.25, 0.85, shadeN);
-    vec3 cloudCol = mix(uCloudLit, uCloudShadow, shadeFactor * (0.35 + uCloudCover * 0.65));
-    // blend with sky
-    sky = mix(sky, cloudCol, clamp(cloud * (0.75 + uCloudCover * 0.25), 0.0, 1.0));
-    // overcast blanket at high coverage
-    float blanket = smoothstep(0.72, 1.0, uCloudCover) * smoothstep(-0.02, 0.35, y);
-    sky = mix(sky, uCloudShadow, blanket * 0.55);
+    float threshold = mix(0.59, 0.19, uCloudCover);
+    float cloud = smoothstep(threshold, threshold + 0.22, n) * smoothstep(-0.01, 0.13, y);
+    float shadeN = fbm(cp * 1.8 + 4.2);
+    float shadeFactor = smoothstep(0.22, 0.86, shadeN);
+    vec3 cloudCol = mix(uCloudLit, uCloudShadow, shadeFactor * (0.28 + uCloudCover * 0.62));
+    // Silver lining rim when cloud edge faces sun
+    float silver = pow(sunDot, 10.0) * (1.0 - cloud) * smoothstep(threshold - 0.06, threshold + 0.08, n);
+    cloudCol += vec3(1.0, 0.96, 0.86) * silver * uSunStrength * (1.0 - uNight) * 0.55;
+    sky = mix(sky, cloudCol, clamp(cloud * (0.78 + uCloudCover * 0.22), 0.0, 1.0));
+    float blanket = smoothstep(0.74, 1.0, uCloudCover) * smoothstep(-0.02, 0.35, y);
+    sky = mix(sky, uCloudShadow, blanket * 0.5);
+    // Horizon mist softening above horizon so cloud bottom melts into haze
+    sky = mix(uFogColor, sky, smoothstep(-0.02, 0.09, y));
+  } else {
+    sky = mix(uFogColor, sky, smoothstep(-0.12, 0.0, y));
   }
 
-  // Lightning flash
-  sky += vec3(0.8, 0.88, 1.0) * uLightning * 0.85;
+  sky += vec3(0.8, 0.88, 1.0) * uLightning * 0.9;
   gl_FragColor = vec4(sky, 1.0);
 }
 `;
@@ -268,10 +284,10 @@ export class WeatherManager {
     this.sun.castShadow = true;
     this.sun.shadow.mapSize.set(2048, 2048);
     const sc = this.sun.shadow.camera;
-    sc.left = -120; sc.right = 120; sc.top = 120; sc.bottom = -120;
-    sc.near = 10; sc.far = 900;
-    this.sun.shadow.bias = -0.0004;
-    this.sun.shadow.normalBias = 0.5;
+    sc.left = -175; sc.right = 175; sc.top = 175; sc.bottom = -175;
+    sc.near = 10; sc.far = 1300;
+    this.sun.shadow.bias = -0.00015;
+    this.sun.shadow.normalBias = 0.45;
     this.scene.add(this.sun);
     this.scene.add(this.sun.target);
     // Moon fill directional for night
@@ -298,7 +314,10 @@ export class WeatherManager {
       uCloudCover: { value: 0.12 },
       uTime: { value: 0 },
       uLightning: { value: 0 },
-      uSunStrength: { value: 1 }
+      uSunStrength: { value: 1 },
+      uFogColor: { value: new THREE.Color(0xcfe6ff) },
+      uGroundBounce: { value: new THREE.Color(0x5d6e46) },
+      uSunsetGlow: { value: 0 }
     };
     this.skyMat = new THREE.ShaderMaterial({
       vertexShader: SKY_VERT, fragmentShader: SKY_FRAG,
@@ -309,6 +328,14 @@ export class WeatherManager {
     this.skyMesh.frustumCulled = false;
     this.scene.add(this.skyMesh);
     this.scene.fog = new THREE.FogExp2(0xcfe6ff, 0.00032);
+
+    // Sky-driven IBL environment (bakes current sky shader into PMREM so metal/glass/water reflect real sky!)
+    this.envScene = new THREE.Scene();
+    const envSphere = new THREE.Mesh(new THREE.SphereGeometry(80, 32, 20), this.skyMat);
+    this.envScene.add(envSphere);
+    this.pmrem = new THREE.PMREMGenerator(this.renderer);
+    this._envRT = null;
+    this._pmremTimer = 99;
   }
 
   _initPrecipitation() {
@@ -632,6 +659,9 @@ export class WeatherManager {
     } else this.lightningVal = 0;
     u.uLightning.value = this.lightningVal;
     this.flashLight.intensity = this.lightningVal * 4.0;
+    u.uFogColor.value.copy(horC);
+    u.uSunsetGlow.value = sunsetFactor;
+    u.uGroundBounce.value.setHex(0x5f7048).multiplyScalar(1 - overcastDim * 0.35).lerp(new THREE.Color(0x111b2a), nightFactor);
 
     // Fog & lighting
     const fogDensity = 0.00028 + this.curFogAdd + nightFactor * 0.00012 + this.curCloud * 0.00008;
@@ -641,16 +671,16 @@ export class WeatherManager {
     // Directional sun/moon light follows player so shadows stay crisp nearby
     const camP = this.camera.position;
     this.skyMesh.position.set(camP.x, 0, camP.z);
-    this.sun.position.set(camP.x + sunDir.x * 260, Math.max(60, sunDir.y * 360), camP.z + sunDir.z * 260);
+    this.sun.position.set(camP.x + sunDir.x * 440, Math.max(95, sunDir.y * 520), camP.z + sunDir.z * 440);
     this.sun.target.position.set(camP.x, 0, camP.z);
     this.sun.target.updateMatrixWorld();
-    this.sun.color.setHex(0xfff4da).lerp(new THREE.Color(0xffaa66), sunsetFactor * 0.8);
-    const sunDayInt = (1 - nightFactor) * (2.4 * (1 - overcastDim * 0.85)) + 0.18 * (1 - nightFactor);
+    this.sun.color.setHex(0xffeed2).lerp(new THREE.Color(0xffab5e), sunsetFactor * 0.85);
+    const sunDayInt = (1 - nightFactor) * (2.75 * (1 - overcastDim * 0.86)) + 0.2 * (1 - nightFactor);
     this.sun.intensity = sunDayInt;
     this.sun.castShadow = nightFactor < 0.85 && overcastDim < 0.82;
 
     this.moonLight.intensity = nightFactor * (0.55 - this.curCloud * 0.25);
-    this.hemi.intensity = lerp(1.15, 0.56, nightFactor) * (1 - overcastDim * 0.22);
+    this.hemi.intensity = lerp(1.05, 0.56, nightFactor) * (1 - overcastDim * 0.22);
     this.hemi.color.copy(horC).lerp(new THREE.Color(0xffffff), 0.4);
     this.hemi.groundColor.setHex(0x5a7352).lerp(new THREE.Color(0x162030), nightFactor * 0.8);
     this.ambient.intensity = lerp(0.16, 0.28, nightFactor);
@@ -717,6 +747,21 @@ export class WeatherManager {
     this.windStrength = clamp(this.curWind / 22, 0.2, 2.6);
     this.nightFactor = nightFactor;
     this.simHourValue = simHour;
+
+    // Periodic Sky IBL refresh (smooth reflections following weather & time of day)
+    this._pmremTimer += dt;
+    if (this._pmremTimer > 5.0 && this.pmrem) {
+      this._pmremTimer = 0;
+      try {
+        const rt = this.pmrem.fromScene(this.envScene, 0, 0.5, 300);
+        if (this._envRT) this._envRT.dispose();
+        this._envRT = rt;
+        this.scene.environment = rt.texture;
+      } catch (e) {
+        // keep previous environment on failure
+      }
+    }
+    this.scene.environmentIntensity = lerp(0.9, 0.36, nightFactor) * (1 - overcastDim * 0.25);
 
     // Periodically refresh live data (every 10 min)
     this.clockAccum += dt;

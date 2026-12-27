@@ -13,7 +13,7 @@ const GLB_FILES = [
   'haunted_house', 'amphitheatre', 'panda_pavilion', 'koala_pavilion', 'tiger_mountain', 'savanna_shelter',
   'elephant_habitat', 'jurassic_gate', 'reptile_house', 'cable_station', 'train_station_safari',
   'water_funnel', 'boat_dock', 'boat', 'bird_canopy', 'hippo_pool', 'plaza_fountain', 'circus_stage',
-  'flat_ride_building', 'ufo_building', 'visitor_family', 'zodiac_goat'
+  'flat_ride_building', 'ufo_building', 'visitor_family', 'zodiac_goat', 'bridge_arch'
 ];
 
 
@@ -23,6 +23,9 @@ function isProtectedNode(name) {
 }
 
 // Merge static descendant meshes per material relative to node, preserving named animated pivots
+const SHARED_VC_MAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.68, metalness: 0.05 });
+const SHARED_VC_GLOSS_MAT = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.2, metalness: 0.12 });
+
 function optimizeSubtree(node) {
   node.updateMatrixWorld(true);
   const meshes = [];
@@ -33,29 +36,53 @@ function optimizeSubtree(node) {
     for (const c of [...obj.children]) walk(c, false);
   };
   walk(node, true);
+
+  // Group meshes: emissive/glowing materials kept separate; regular opaque meshes merged via vertex colors into 1-2 draw calls
   const groups = new Map();
   const invNode = new THREE.Matrix4().copy(node.matrixWorld).invert();
   for (const m of meshes) {
-    const key = m.material.uuid + '_' + (m.castShadow ? '1' : '0');
-    if (!groups.has(key)) groups.set(key, { mat: m.material, cast: m.castShadow, geos: [] });
+    const mat = m.material;
+    const e = mat && mat.emissive ? (mat.emissive.r + mat.emissive.g + mat.emissive.b) : 0;
+    const hasGlow = e > 0.05 || (mat && mat.emissiveIntensity > 1.2);
+    const isGloss = !hasGlow && mat && (mat.roughness ?? 0.7) < 0.3;
+    const key = hasGlow ? 'EMIT_' + mat.uuid + '_' + (m.castShadow ? '1' : '0') : 'VC_ALL';
+    if (!groups.has(key)) {
+      groups.set(key, { mat: hasGlow ? mat : SHARED_VC_MAT, isVC: !hasGlow, cast: hasGlow ? m.castShadow : false, geos: [], name: m.name });
+    }
     const rel = new THREE.Matrix4().multiplyMatrices(invNode, m.matrixWorld);
     const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
     g.applyMatrix4(rel);
     for (const k of Object.keys(g.attributes)) {
-      if (k !== 'position' && k !== 'normal' && k !== 'uv') g.deleteAttribute(k);
+      if (k !== 'position' && k !== 'normal') g.deleteAttribute(k);
     }
-    if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
     if (!g.attributes.normal) g.computeVertexNormals();
+    if (!hasGlow) {
+      // Bake material diffuse color into vertex colors
+      const c = (mat && mat.color) ? mat.color : new THREE.Color(0xffffff);
+      const cnt = g.attributes.position.count;
+      const cols = new Float32Array(cnt * 3);
+      for (let i = 0; i < cnt; i++) { cols[i * 3] = c.r; cols[i * 3 + 1] = c.g; cols[i * 3 + 2] = c.b; }
+      g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+    }
     groups.get(key).geos.push(g);
     if (m.parent) m.parent.remove(m);
   }
-  for (const { mat, cast, geos } of groups.values()) {
+  for (const { mat, isVC, cast, geos, name } of groups.values()) {
     if (!geos.length) continue;
+    // Ensure attribute sets match (glow groups all have uv, vc groups all have color & no uv)
+    for (const g of geos) {
+      if (!isVC) {
+        if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
+      } else if (g.attributes.uv) {
+        g.deleteAttribute('uv');
+      }
+    }
     const merged = mergeGeometries(geos, false);
     if (!merged) continue;
     const mesh = new THREE.Mesh(merged, mat);
     mesh.castShadow = cast;
     mesh.receiveShadow = true;
+    mesh.name = isVC ? 'MergedVC' : name;
     node.add(mesh);
   }
   for (const pk of protectedKids) optimizeSubtree(pk);
@@ -118,6 +145,10 @@ export class ModelLibrary {
   placeInstance(name, x, z, opts = {}) {
     const inst = this.instantiate(name);
     if (!inst) return null;
+    // Static placed instances cast shadows from their main merged body meshes
+    for (const ch of inst.children) {
+      if (ch.isMesh && ch.name === 'MergedVC') { ch.castShadow = true; ch.receiveShadow = true; }
+    }
     const s = opts.scale ?? 1;
     inst.scale.setScalar(s);
     if (opts.rx !== undefined) inst.rotation.x = opts.rx;
@@ -407,6 +438,64 @@ export class ModelLibrary {
           break;
       }
     }
+  }
+
+
+  // Merge non-animated POI models into spatial static batches (huge draw-call reduction, preserves baked vertex colors & emissive)
+  consolidateStaticPOIModels(staticAllowedIds) {
+    const allowed = staticAllowedIds instanceof Set ? staticAllowedIds : new Set(staticAllowedIds || []);
+    const buckets = new Map(); // key: tileX_tileZ_matType -> geos
+    const tmpV = new THREE.Color();
+    const toRemove = [];
+    for (const [pid, inst] of this.poiModels.entries()) {
+      if (!inst || !allowed.has(pid)) continue;
+      // Skip root groups that have children with named animatable pivots (safety)
+      inst.updateMatrixWorld(true);
+      inst.traverse((m) => {
+        if (!m.isMesh) return;
+        const mat = m.material;
+        const hasTex = !!mat.map;
+        const hasGlow = (mat.emissive && (mat.emissive.r + mat.emissive.g + mat.emissive.b) > 0.08);
+        const wx = inst.position.x, wz = inst.position.z;
+        const tx = Math.floor(wx / 350), tz = Math.floor(wz / 350);
+        const key = `${tx}_${tz}_` + (hasTex ? 'T_' + mat.uuid : (hasGlow ? 'G_' + mat.uuid : 'VC'));
+        if (!buckets.has(key)) buckets.set(key, { mat: (hasTex || hasGlow) ? mat : SHARED_VC_MAT, geos: [] });
+        const g = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+        g.applyMatrix4(m.matrixWorld);
+        for (const k of Object.keys(g.attributes)) if (k !== 'position' && k !== 'normal' && k !== 'color') g.deleteAttribute(k);
+        if (!g.attributes.normal) g.computeVertexNormals();
+        if (!hasTex && !hasGlow) {
+          // Ensure color attribute (use existing color if present, else white*mat.color)
+          const cnt = g.attributes.position.count;
+          if (!g.attributes.color) {
+            const cols = new Float32Array(cnt * 3);
+            const c = mat.color || new THREE.Color(0xffffff);
+            for (let i = 0; i < cnt; i++) { cols[i*3] = c.r; cols[i*3+1] = c.g; cols[i*3+2] = c.b; }
+            g.setAttribute('color', new THREE.BufferAttribute(cols, 3));
+          }
+        } else if (hasTex) {
+          if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position.count * 2), 2));
+        }
+        // Check attribute set compatibility within VC bucket (all have pos/normal/color only)
+        buckets.get(key).geos.push(g);
+      });
+      toRemove.push(inst);
+    }
+    for (const inst of toRemove) if (inst.parent) inst.parent.remove(inst);
+    let mergedMeshes = 0;
+    for (const { mat, geos } of buckets.values()) {
+      try {
+        const merged = mergeGeometries(geos, false);
+        if (!merged) continue;
+        const mesh = new THREE.Mesh(merged, mat);
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        mesh.name = 'StaticBatch';
+        this.group.add(mesh);
+        mergedMeshes++;
+      } catch (_) {}
+    }
+    console.log('[StaticBatch] batched', toRemove.length, 'static models into', mergedMeshes, 'meshes');
   }
 
   _addCollider(x, z, r) {

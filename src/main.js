@@ -4,6 +4,7 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
 import { assetUrl, PARK_NAMES, formatDist, clamp } from './utils.js';
 import { GridNav } from './world/GridNav.js';
 import { PlayerController } from './controls/PlayerController.js';
@@ -48,7 +49,7 @@ async function main() {
   const renderer = new THREE.WebGLRenderer({
     canvas, antialias: true, powerPreference: 'high-performance', preserveDrawingBuffer: true
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
   renderer.setSize(window.innerWidth, window.innerHeight);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -65,23 +66,24 @@ async function main() {
   scene.environment = pmrem.fromScene(envScene, 0.04).texture;
   scene.environmentIntensity = 0.45;
 
-  // Night lighting bloom post-processing (only active at night to keep daytime crisp & fast)
+  // Night bloom post-processing composer (daytime uses native canvas MSAA directly for free hardware AA & 60fps)
   const composer = new EffectComposer(renderer);
   composer.addPass(new RenderPass(scene, camera));
-  const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.42, 0.5, 1.08);
+  const bloomPass = new UnrealBloomPass(new THREE.Vector2(window.innerWidth / 2, window.innerHeight / 2), 0.38, 0.55, 1.08);
   composer.addPass(bloomPass);
   composer.addPass(new OutputPass());
-  const useComposer = { active: false };
+  composer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5) * 0.72);
+  const renderState = { useComposer: false };
   const renderFrame = () => {
-    if (useComposer.active) composer.render();
+    if (renderState.useComposer) composer.render();
     else renderer.render(scene, camera);
   };
-
   window.addEventListener('resize', () => {
     camera.aspect = window.innerWidth / window.innerHeight;
     camera.updateProjectionMatrix();
     renderer.setSize(window.innerWidth, window.innerHeight);
     composer.setSize(window.innerWidth, window.innerHeight);
+    setFxaaRes();
   });
 
   setProgress(6, '正在加载园区真实地理坐标与景点数据库…');
@@ -151,6 +153,10 @@ async function main() {
   setProgress(80, '正在组装地标建筑与动态游乐设施…');
   await new Promise(r => setTimeout(r, 20));
   modelLib.populatePOIModels(pois);
+  // Static batching for non-animated models (big draw-call win)
+  const ANIM_TYPES = new Set(['carousel', 'ferris_wheel', 'pendulum', 'drop_tower', 'drop_small', 'pirate_ship', 'swing_chair', 'kiddie_ride', 'balloon_ride', 'water_pool_feature', 'launch_coaster', 'circus_coaster', 'rocket_coaster', 'family_coaster', 'log_flume', 'vertical_coaster_wip', 'water_coaster']);
+  const staticIds = new Set(pois.filter(p => p.model && p.model.type && !ANIM_TYPES.has(p.model.type)).map(p => p.id));
+  modelLib.consolidateStaticPOIModels(staticIds);
 
   setProgress(85, '正在铺设过山车轨道、缆车索道与森林小火车…');
   const coasterBuilder = new CoasterBuilder(scene, modelLib);
@@ -433,6 +439,7 @@ async function main() {
         ui.setNavigationUI(activeNavTarget.name, dist, true);
       }
     }
+    // UI auto-walk button updates internally only when state changes
     ui.setAutoWalkButton(player.autoWalking);
 
     if (elapsed - lastZoneCheck > 0.4) {
@@ -459,8 +466,8 @@ async function main() {
     springFest.update(dt, elapsed, weather.nightFactor || 0);
     kidsFestUI.update(elapsed);
     const nightF = weather.nightFactor || 0;
-    useComposer.active = nightF > 0.28;
-    if (useComposer.active) bloomPass.strength = 0.42 * nightF;
+    renderState.useComposer = nightF > 0.3;
+    if (renderState.useComposer) bloomPass.strength = 0.32 * nightF;
     renderFrame();
   }
   animate();
