@@ -237,7 +237,7 @@ export class WorldBuilder {
     const grassTex = makeGrassTexture();
     const grassBump = makeGrassBumpTexture();
     this.grassBump = grassBump;
-    const groundMat = new THREE.MeshStandardMaterial({ color: 0x9ec07f, map: grassTex, bumpMap: grassBump, bumpScale: 0.35, roughness: 0.95, metalness: 0.0 });
+    const groundMat = new THREE.MeshStandardMaterial({ color: 0x9ec07f, map: grassTex, bumpMap: grassBump, bumpScale: 0.35, roughness: 0.95, metalness: 0.0, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 2 });
     this.weather.registerMaterial('ground', groundMat);
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(24000, 24000), groundMat);
     ground.rotation.x = -Math.PI / 2;
@@ -253,7 +253,7 @@ export class WorldBuilder {
       birds: 0x94c486,
       circus: 0xd0c9bf
     };
-    let yi = 0.01;
+    let yi = 0.07;
     // Theme park pavement texture for Paradise avenues
     const pc = document.createElement('canvas');
     pc.width = 128; pc.height = 128;
@@ -270,7 +270,7 @@ export class WorldBuilder {
     for (const [k, obj] of Object.entries(this.mapData.parks)) {
       if (!obj || !obj.p) continue;
       const col = parkTint2[k] || 0xa4c48c;
-      const mat = new THREE.MeshStandardMaterial({ color: col, map: k === 'paradise' ? paverTex : grassTex, bumpMap: grassBump, bumpScale: k === 'paradise' ? 0.08 : 0.25, roughness: 0.88 });
+      const mat = new THREE.MeshStandardMaterial({ color: col, map: k === 'paradise' ? paverTex : grassTex, bumpMap: grassBump, bumpScale: k === 'paradise' ? 0.08 : 0.25, roughness: 0.88, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -8 });
       this.weather.registerMaterial('ground', mat);
       const geo = flatPolygonGeo(obj.p, yi);
       yi += 0.01;
@@ -283,14 +283,14 @@ export class WorldBuilder {
     const greenGeos = [];
     for (const g of this.mapData.green) {
       try {
-        const geo = flatPolygonGeo(g.p, 0.085);
+        const geo = flatPolygonGeo(g.p, 0.11);
         addVertexColor(geo, g.g === 'forest' ? 0x6ea256 : 0x8ab96b);
         greenGeos.push(geo);
       } catch (_) {}
     }
     if (greenGeos.length) {
       const merged = mergeGeometries(greenGeos, false);
-      const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, map: grassTex });
+      const mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.94, map: grassTex, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -12 });
       this.weather.registerMaterial('ground', mat);
       const mesh = new THREE.Mesh(merged, mat);
       mesh.receiveShadow = true;
@@ -300,11 +300,11 @@ export class WorldBuilder {
     // Parking asphalt lots
     const lotGeos = [];
     for (const pl of this.mapData.parking || []) {
-      try { lotGeos.push(flatPolygonGeo(pl.p, 0.05)); } catch (_) {}
+      try { lotGeos.push(flatPolygonGeo(pl.p, 0.04)); } catch (_) {}
     }
     if (lotGeos.length) {
       const merged = mergeGeometries(lotGeos, false);
-      const mat = new THREE.MeshStandardMaterial({ color: 0x737b85, roughness: 0.85 });
+      const mat = new THREE.MeshStandardMaterial({ color: 0x737b85, roughness: 0.85, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -4 });
       this.weather.registerMaterial('ground', mat);
       this.group.add(new THREE.Mesh(merged, mat));
     }
@@ -315,7 +315,7 @@ export class WorldBuilder {
     this.waterTextures.push(tex);
     const geos = [];
     for (const w of this.mapData.waters) {
-      try { geos.push(flatPolygonGeo(w.p, 0.12)); } catch (_) {}
+      try { geos.push(flatPolygonGeo(w.p, 0.13)); } catch (_) {}
     }
     if (geos.length) {
       const merged = mergeGeometries(geos, false);
@@ -324,7 +324,7 @@ export class WorldBuilder {
       this.waterMat = new THREE.MeshPhysicalMaterial({
         color: 0x289cc9, normalMap: normalTex, normalScale: new THREE.Vector2(0.65, 0.65),
         roughness: 0.08, metalness: 0.05, clearcoat: 1.0, clearcoatRoughness: 0.08,
-        reflectivity: 0.65, envMapIntensity: 1.5
+        reflectivity: 0.65, envMapIntensity: 1.5, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -16
       });
       const mesh = new THREE.Mesh(merged, this.waterMat);
       this.group.add(mesh);
@@ -335,7 +335,7 @@ export class WorldBuilder {
     const groups = [[], [], [], []];
     const lineGeos = [];
     for (const r of this.mapData.roads) {
-      const g = ribbonGeo(r.p, r.w, r.k === 3 ? 0.2 : 0.12 + r.k * 0.02);
+      const g = ribbonGeo(r.p, r.w, 0.14 + r.k * 0.02);
       if (g) groups[r.k].push(g);
       if (r.k <= 1) {
         // dashed center lines
@@ -347,7 +347,7 @@ export class WorldBuilder {
             const t0 = s / segL, t1 = (s + 4) / segL;
             const ax = x0 + (x1 - x0) * t0, az = z0 + (z1 - z0) * t0;
             const bx = x0 + (x1 - x0) * t1, bz = z0 + (z1 - z0) * t1;
-            const lg = ribbonGeo([[ax, az], [bx, bz]], 0.28, 0.19 + r.k * 0.02);
+            const lg = ribbonGeo([[ax, az], [bx, bz]], 0.28, 0.23 + r.k * 0.01);
             if (lg) lineGeos.push(lg);
           }
         }
@@ -357,14 +357,14 @@ export class WorldBuilder {
     groups.forEach((arr, k) => {
       if (!arr.length) return;
       const merged = mergeGeometries(arr, false);
-      const mat = new THREE.MeshStandardMaterial({ color: colors[k], roughness: k === 3 ? 0.88 : 0.82 });
+      const mat = new THREE.MeshStandardMaterial({ color: colors[k], roughness: k === 3 ? 0.88 : 0.82, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -(20 + k * 4) });
       this.weather.registerMaterial('ground', mat);
       const m = new THREE.Mesh(merged, mat);
       m.receiveShadow = true;
       this.group.add(m);
     });
     if (lineGeos.length) {
-      const lm = new THREE.Mesh(mergeGeometries(lineGeos, false), new THREE.MeshBasicMaterial({ color: 0xf8fafc }));
+      const lm = new THREE.Mesh(mergeGeometries(lineGeos, false), new THREE.MeshBasicMaterial({ color: 0xf8fafc, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -40 }));
       this.group.add(lm);
     }
   }

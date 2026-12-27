@@ -26,7 +26,7 @@ export class GridNav {
     return (this.bits[i >> 3] & (1 << (i & 7))) !== 0;
   }
 
-  isWalkable(x, z, radius = 0.8) {
+  _inClearZone(x, z) {
     for (let i = 0; i < this.clearZones.length; i++) {
       const zc = this.clearZones[i];
       const dx = x - zc.x, dz = z - zc.z;
@@ -34,6 +34,18 @@ export class GridNav {
       const lx = dx * zc.cos - dz * zc.sin, lz = dx * zc.sin + dz * zc.cos;
       if (Math.abs(lx) < zc.hw && Math.abs(lz) < zc.hd) return true;
     }
+    return false;
+  }
+
+  _cellWalkable(gx, gz) {
+    if (this.isWalkableCell(gx, gz)) return true;
+    if (gx < 0 || gz < 0 || gx >= this.nx || gz >= this.nz) return false;
+    const [wx, wz] = this.toWorld(gx, gz);
+    return this._inClearZone(wx, wz);
+  }
+
+  isWalkable(x, z, radius = 0.8) {
+    if (this._inClearZone(x, z)) return true;
     const c = this.cell;
     const gx0 = Math.floor((x - this.minX) / c);
     const gz0 = Math.floor((z - this.minZ) / c);
@@ -104,11 +116,11 @@ export class GridNav {
     const [tgx0, tgz0] = this.toCell(tx, tz);
     const tStart = this.toWorld(sgx, sgz);
     let tgx = tgx0, tgz = tgz0;
-    if (!this.isWalkableCell(tgx, tgz)) {
+    if (!this._cellWalkable(tgx, tgz)) {
       const near = this.findNearestWalkable(tx, tz, 14);
       [tgx, tgz] = this.toCell(near[0], near[1]);
     }
-    if (!this.isWalkableCell(sgx, sgz) || !this.isWalkableCell(tgx, tgz)) return [];
+    if (!this._cellWalkable(sgx, sgz) || !this._cellWalkable(tgx, tgz)) return [];
     if (this.hasLineOfSight(sx, sz, tx, tz)) return [[tx, tz]];
 
     const nx = this.nx;
@@ -163,8 +175,8 @@ export class GridNav {
       for (let k = 0; k < 8; k++) {
         const [dx, dz, cost] = dirs[k];
         const nx2 = cx + dx, nz2 = cz + dz;
-        if (!this.isWalkableCell(nx2, nz2)) continue;
-        if (dx !== 0 && dz !== 0 && (!this.isWalkableCell(cx + dx, cz) || !this.isWalkableCell(cx, cz + dz))) continue;
+        if (!this._cellWalkable(nx2, nz2)) continue;
+        if (dx !== 0 && dz !== 0 && (!this._cellWalkable(cx + dx, cz) || !this._cellWalkable(cx, cz + dz))) continue;
         const ni = nz2 * nx + nx2;
         if (closedArr[ni] === ST) continue;
         const ng = gScore[cur] + cost;

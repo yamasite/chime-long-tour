@@ -63,7 +63,7 @@ async function main() {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(66, window.innerWidth / window.innerHeight, 0.25, 20000);
+  const camera = new THREE.PerspectiveCamera(66, window.innerWidth / window.innerHeight, 0.45, 18000);
 
   // Environment reflections for GLB PBR materials
   const pmrem = new THREE.PMREMGenerator(renderer);
