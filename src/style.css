@@ -425,6 +425,15 @@ button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 }
 .touch-right-btns { position: absolute; bottom: 96px; right: 24px; display: flex; gap: 10px; pointer-events: auto; }
 .touch-btn { width: 54px; height: 54px; border-radius: 50%; background: rgba(255,255,255,0.8); font-weight: 800; font-size: 16px; box-shadow: var(--shadow); touch-action: none; }
+.touch-quick-ride {
+  position: absolute; bottom: 166px; right: 22px; pointer-events: auto; touch-action: manipulation;
+  padding: 13px 20px; border-radius: 30px; border: 2px solid rgba(255,255,255,0.85);
+  background: linear-gradient(135deg, #7c3aed, #ec4899); color: #fff; font-weight: 900; font-size: 15px;
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.45); white-space: nowrap;
+}
+.touch-controls.riding .joystick-zone,
+.touch-controls.riding .touch-right-btns,
+.touch-controls.riding #touch-quick-ride { display: none !important; }
 
 /* Weather modal specifics */
 .w-live-card { background: linear-gradient(135deg, #0ea5e9, #2563eb); color: #fff; border-radius: 18px; padding: 20px; margin-bottom: 16px; }
@@ -478,11 +487,11 @@ button:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .poi-extra-btn.ride { background: linear-gradient(135deg, #7c3aed, #a855f7); }
 .poi-extra-btn.feed { background: linear-gradient(135deg, #16a34a, #4ade80); }
 .ride-hud-bar {
-  position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 75;
-  display: flex; align-items: center; gap: 16px; padding: 10px 16px;
+  position: fixed; top: 76px; left: 50%; transform: translateX(-50%); z-index: 95;
+  display: flex; align-items: center; gap: 14px; padding: 10px 16px; flex-wrap: wrap; justify-content: center;
   background: rgba(17, 25, 45, 0.88); backdrop-filter: blur(12px); border: 1.5px solid rgba(168, 85, 247, 0.6);
   border-radius: 40px; box-shadow: 0 12px 32px rgba(0,0,0,0.4); color: #fff; max-width: 94vw;
 }
 .ride-hud-title { font-size: 14px; font-weight: 900; color: #fde047; white-space: nowrap; }
 .ride-hud-status { font-size: 12px; color: #c4b5fd; white-space: nowrap; }
-.ride-hud-exit { background: #ef4444; color: #fff; font-weight: 800; font-size: 12px; padding: 7px 14px; border-radius: 20px; white-space: nowrap; }
+.ride-hud-exit { background: #ef4444; color: #fff; font-weight: 800; font-size: 15px; padding: 11px 20px; min-height: 44px; border-radius: 24px; white-space: nowrap; touch-action: manipulation; box-shadow: 0 4px 12px rgba(239,68,68,0.4); }

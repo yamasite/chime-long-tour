@@ -1508,6 +1508,16 @@ export class UIManager {
     // Dirty-checked DOM writes only (no per-frame layout thrashing)
     this._setTextCached(this.$('hud-current-park'), PARK_NAMES[currentPark] || '广州长隆旅游度假区');
     this._setTextCached(this.$('hud-current-zone'), currentZoneLabel || '');
+    const qrBtn = this.$('touch-quick-ride');
+    if (qrBtn) {
+      const rideOpen = !!(this.ctx.rideManager && this.ctx.rideManager.active);
+      const showQr = !!(this._isTouch() && this.nearbyRidePoi && !rideOpen && this.$('poi-drawer').classList.contains('hidden') && !this.modalOpen);
+      qrBtn.classList.toggle('hidden', !showQr);
+      if (showQr) {
+        const nm = this.nearbyRidePoi.name;
+        qrBtn.textContent = '🎢 乘坐「' + (nm.length > 7 ? nm.slice(0, 7) : nm) + '」';
+      }
+    }
     const w = this.ctx.weather.getInfo();
     this._setTextCached(this.$('hud-clock'), `🕒 ${w.simHourText}${w.timeOverridden ? '·模拟' : ''}`);
 
@@ -1530,6 +1540,8 @@ export class UIManager {
     if (window.__rideMgrActive && window.__rideMgrActive()) {
       const tip = this.$('interaction-tip');
       if (!tip.classList.contains('hidden')) tip.classList.add('hidden');
+      tip.__lastKey = '';
+      this.nearbyRidePoi = null;
     } else if (this.tourStarted && !this.modalOpen) {
       // Only search nearest POI every 0.2s instead of scanning 122 POIs every frame
       if (!this._lastNearCheck || elapsed - this._lastNearCheck > 0.2) {
@@ -1547,8 +1559,13 @@ export class UIManager {
         if (tip.__lastKey !== key) {
           tip.__lastKey = key;
           if (best && drawerHidden) {
-            const rideHint = (this.ctx.canRidePoi && this.ctx.canRidePoi(best) && this._nearbyDistRounded < 38) ? ' · <kbd>R</kbd> 乘坐体验' : '';
-            tip.innerHTML = `<kbd>E</kbd> 查看「${esc(best.name)}」详情与讲解 · 距你 ${this._nearbyDistRounded}m${rideHint}`;
+            const rideable = this.ctx.canRidePoi && this.ctx.canRidePoi(best) && this._nearbyDistRounded < 38;
+            const touchMode = this._isTouch();
+            this.nearbyRidePoi = rideable ? best : null;
+            const rideHint = rideable ? (touchMode ? ' · 点下方紫色「🎢 乘坐」或右侧「🎢 乘坐」按钮' : ' · <kbd>R</kbd> 乘坐体验') : '';
+            tip.innerHTML = touchMode
+              ? `👆 轻点查看「${esc(best.name)}」详情${rideable ? '并乘坐' : ''} · 距你 ${this._nearbyDistRounded}m`
+              : `<kbd>E</kbd> 查看「${esc(best.name)}」详情与讲解 · 距你 ${this._nearbyDistRounded}m${rideHint}`;
             tip.classList.remove('hidden');
           } else {
             tip.classList.add('hidden');
@@ -1615,6 +1632,16 @@ export class UIManager {
       e.preventDefault();
       if (this.nearbyPoi) this.showPoiCard(this.nearbyPoi.id);
     }, { passive: false });
+    const qr = this.$('touch-quick-ride');
+    if (qr) qr.addEventListener('click', (e) => {
+      e.preventDefault(); e.stopPropagation();
+      const target = this.nearbyRidePoi || this.nearbyPoi;
+      if (target && this.ctx.onRidePoi) this.ctx.onRidePoi(target);
+    });
+    const tipEl = this.$('interaction-tip');
+    if (tipEl) tipEl.addEventListener('click', () => {
+      if (this._isTouch() && this.nearbyPoi && !this.ctx.rideManager?.active) this.showPoiCard(this.nearbyPoi.id);
+    });
   }
 }
 

@@ -27,6 +27,33 @@ export class RideManager {
     this._tmpV2 = new THREE.Vector3();
     this._m4 = new THREE.Matrix4();
 
+    this.lookYaw = 0;
+    this.lookPitch = 0;
+    this._lookPointer = null;
+    this._lastTapTime = 0;
+    const canvas = this.ctx.player.canvas;
+    if (canvas) {
+      canvas.style.touchAction = 'none';
+      canvas.addEventListener('pointerdown', (e) => {
+        if (!this.active) return;
+        if (e.pointerType !== 'mouse' && e.isPrimary === false) return;
+        this._lookPointer = { id: e.pointerId, x: e.clientX, y: e.clientY };
+        const now = performance.now();
+        if (now - this._lastTapTime < 300) { this.lookYaw = 0; this.lookPitch = 0; }
+        this._lastTapTime = now;
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!this.active || !this._lookPointer || e.pointerId !== this._lookPointer.id) return;
+        const dx = e.clientX - this._lookPointer.x, dy = e.clientY - this._lookPointer.y;
+        this._lookPointer.x = e.clientX; this._lookPointer.y = e.clientY;
+        this.lookYaw = Math.max(-2.5, Math.min(2.5, this.lookYaw - dx * 0.0045));
+        this.lookPitch = Math.max(-0.85, Math.min(0.85, this.lookPitch - dy * 0.0038));
+      });
+      const clearPtr = (e) => { if (this._lookPointer && e.pointerId === this._lookPointer.id) this._lookPointer = null; };
+      window.addEventListener('pointerup', clearPtr);
+      window.addEventListener('pointercancel', clearPtr);
+    }
+
     window.addEventListener('keydown', (e) => {
       if (this.active && e.code === 'Escape') {
         e.preventDefault();
@@ -79,6 +106,7 @@ export class RideManager {
 
     this.current = cfg;
     this.active = true;
+    this.lookYaw = 0; this.lookPitch = 0; this._lookPointer = null;
     this.t = 0;
     this.u = 0.04;
     this.laps = 1;
@@ -255,6 +283,10 @@ export class RideManager {
       this.ctx.audio.updateRideAmbience(0.1, 4);
     }
 
+    if (this.lookYaw || this.lookPitch) {
+      cam.rotateY(this.lookYaw);
+      cam.rotateX(this.lookPitch);
+    }
     if (Math.abs(cam.fov - targetFov) > 0.1) {
       cam.fov += (targetFov - cam.fov) * Math.min(1, dt * 5);
       cam.updateProjectionMatrix();

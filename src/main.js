@@ -402,12 +402,18 @@ async function main() {
   const companion = new MascotCompanion({ scene, camera, player, modelLib, audio });
   window.__rideMgrActive = () => rideManager.active;
   document.getElementById('ride-hud-exit').addEventListener('click', () => rideManager.stopRide());
+  ui.ctx.rideManager = rideManager;
+  const isTouchUi = () => ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+  document.getElementById('ride-hud-exit').textContent = isTouchUi() ? '🚪 下车' : '下车（Esc / R）';
   rideManager.onStateChange = (st) => {
     rideHud.classList.toggle('hidden', !st.active);
     document.getElementById('crosshair').classList.toggle('hidden', st.active);
+    document.getElementById('touch-controls').classList.toggle('riding', st.active);
+    document.getElementById('ride-hud-exit').textContent = isTouchUi() ? '🚪 下车' : '下车（Esc / R）';
     if (st.active) {
-      document.getElementById('ride-hud-title').textContent = '🎢 正在乘坐：' + st.name;
+      document.getElementById('ride-hud-title').textContent = (st.kind === 'coaster' ? '🎢 正在乘坐：' : '🎡 正在体验：') + st.name;
       document.getElementById('ride-hud-status').textContent = st.sub || '';
+      if (isTouchUi()) ui.toast('🎢 已发车！手指按住画面左右拖动可以转头看风景（双击复位），点顶部红色「🚪 下车」结束', 6500);
     }
   };
   ui.ctx.canRidePoi = (p) => rideManager.canRide(p);
@@ -567,9 +573,9 @@ async function main() {
       if (Math.random() < 0.12) {
         const statusEl = document.getElementById('ride-hud-status');
         if (statusEl && rideManager.current) {
-          if (rideManager.current.kind === 'coaster') statusEl.textContent = `第 ${rideManager.laps} 圈 · 速度 ${Math.round(65 + Math.sin(elapsed * 3) * 18)} km/h · 按 Esc 下车`;
+          if (rideManager.current.kind === 'coaster') statusEl.textContent = `第 ${rideManager.laps} 圈 · 速度 ${Math.round(65 + Math.sin(elapsed * 3) * 18)} km/h · ${isTouchUi() ? '点上方「下车」结束' : '按 Esc 下车'}`;
           else if (rideManager.current.kind === 'ferris') statusEl.textContent = `正在升至高空观景 · 当前高度约 ${Math.round(camera.position.y)}m`;
-          else statusEl.textContent = (rideManager.current.sub || '享受沿途风景') + ' · 按 Esc 下车';
+          else statusEl.textContent = (rideManager.current.sub || '享受沿途风景') + (isTouchUi() ? ' · 点上方「下车」结束' : ' · 按 Esc 下车');
         }
       }
     }
